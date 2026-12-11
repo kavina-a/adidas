@@ -11,7 +11,7 @@ import { siteConfig } from "@/site.config";
 
 export const metadata: Metadata = {
   title: "About and contact",
-  description: `Sold by ${siteConfig.storeName}. Independent Adidas reseller in ${siteConfig.owner.location}.`,
+  description: `Sold by ${siteConfig.storeName}. Independent reseller in ${siteConfig.owner.location}.`,
   alternates: { canonical: "/about" },
 };
 

@@ -18,6 +18,7 @@ export interface CardData {
   id: string;
   slug: string;
   name: string;
+  brand?: string;
   category?: Category;
   gender?: Gender;
   line?: string;
@@ -32,7 +33,7 @@ export interface CardData {
   bundlePriceLKR?: number;
   negotiable?: boolean;
   retailCurrency?: Currency;
-  /** First adidas.* link, if the listing has one. */
+  /** First original-product page, if the listing has one. */
   retailUrl?: string;
   price: PriceInfo;
   /** Effective status: "sold" whenever every listed size has zero stock. */

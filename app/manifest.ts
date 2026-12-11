@@ -6,7 +6,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: siteConfig.storeName,
     short_name: siteConfig.shortName,
-    description: "Adidas at Sri Lankan prices. Order on WhatsApp.",
+    description: "Quality pre-loved and new items at friendly prices. Order on WhatsApp.",
     start_url: "/",
     display: "standalone",
     background_color: "#0f1a1a",

@@ -1,6 +1,6 @@
 /**
- * Approximate Adidas size conversions, shown in the size guide.
- * [YOU FILL] Check these against the Adidas chart for your items before launch;
+ * Approximate size conversions, shown in the size guide.
+ * [YOU FILL] Check these against the brand chart for your items before launch;
  * fit varies by model, which is why the guide says "approximate".
  */
 export const shoeSizes = [
@@ -24,6 +24,6 @@ export const clothingSizes = [
 
 export const sizeGuideNotes = [
   "Measure your foot from heel to longest toe, then match the cm column.",
-  "Between sizes? Go up half a size in running shoes, stay true to size in Originals.",
+  "Between sizes? Go up half a size in running shoes, stay true to size in casual shoes.",
   "Not sure? Message me with your usual size in another brand and I'll help.",
 ];

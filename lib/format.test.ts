@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { compareSizeLabels, formatAED, formatAskingPrice, formatDate, formatLKR, formatMoney, sizeHint, withBrand } from "./format";
+import { compareSizeLabels, formatAED, formatAskingPrice, formatDate, formatLKR, formatMoney, sizeHint } from "./format";
 
 describe("money formatting", () => {
   it("formats rupees with separators and no decimals", () => {
@@ -54,9 +54,3 @@ describe("sizes", () => {
   });
 });
 
-describe("withBrand", () => {
-  it("adds Adidas once", () => {
-    expect(withBrand("Samba OG")).toBe("Adidas Samba OG");
-    expect(withBrand("Adidas Samba OG")).toBe("Adidas Samba OG");
-  });
-});

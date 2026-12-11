@@ -18,7 +18,8 @@ export function Footer() {
       <div className="mx-auto grid max-w-7xl gap-10 md:grid-cols-[1.2fr_1fr_1fr]">
         <div>
           <p className="font-condensed text-4xl leading-none">{siteConfig.storeName}</p>
-          <p className="mt-3 max-w-sm text-sm text-white/75">{siteConfig.replyTime}</p>
+          <p className="mt-3 max-w-sm text-sm text-white/75">{copy.footer.tagline}</p>
+          <p className="mt-2 max-w-sm text-sm text-white/65">{siteConfig.replyTime}</p>
           <a
             href={textUrl(`Hi ${siteConfig.storeName}! `)}
             target="_blank"

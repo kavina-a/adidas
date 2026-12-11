@@ -1,5 +1,5 @@
 import { compareSizeLabels } from "./format";
-import type { Category, Gender } from "./schema";
+import { CATEGORIES, type Category, type Gender } from "./schema";
 import type { CardData } from "./types";
 
 export type SortKey = "newest" | "price-asc" | "price-desc" | "saving";
@@ -42,7 +42,7 @@ export const DEFAULT_FILTERS: ShopFilters = {
   sort: "newest",
 };
 
-const CATEGORY_SET = new Set(["shoes", "clothing", "bags", "accessories"]);
+const CATEGORY_SET = new Set<string>(CATEGORIES);
 const GENDER_SET = new Set(["men", "women", "unisex", "kids"]);
 const SORT_SET = new Set<string>(["newest", "price-asc", "price-desc", "saving"]);
 
@@ -115,7 +115,7 @@ export function matchesQuery(p: CardData, q: string): boolean {
   const terms = norm(q).split(/\s+/).filter(Boolean);
   if (terms.length === 0) return true;
   const haystack = norm(
-    [p.name, p.colour ?? "", p.articleNo ?? "", p.line ?? "", p.category ?? "", p.gender ?? "", ...p.tags].join(" "),
+    [p.name, p.brand ?? "", p.colour ?? "", p.articleNo ?? "", p.line ?? "", p.category ?? "", p.gender ?? "", ...p.tags].join(" "),
   );
   return terms.every((t) => haystack.includes(t));
 }

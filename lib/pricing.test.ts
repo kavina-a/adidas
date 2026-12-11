@@ -68,11 +68,11 @@ describe("computePrice", () => {
   });
 
   it("labels foreign prices in their own currency with the rupee equivalent", () => {
-    expect(price(100, "USD", 24500).retailLabel).toBe("Adidas: $100 (about Rs 30,000)");
-    expect(price(90, "GBP", 24900).retailLabel).toBe("Adidas: £90 (about Rs 34,200)");
-    expect(price(60, "EUR", 14900).retailLabel).toBe("Adidas: €60 (about Rs 19,800)");
-    expect(price(3999, "INR", 12000).retailLabel).toBe("Adidas: ₹3,999 (about Rs 14,396)");
-    expect(price(36000, "LKR", 28500).retailLabel).toBe("Adidas: Rs 36,000");
+    expect(price(100, "USD", 24500).retailLabel).toBe("Original: $100 (about Rs 30,000)");
+    expect(price(90, "GBP", 24900).retailLabel).toBe("Original: £90 (about Rs 34,200)");
+    expect(price(60, "EUR", 14900).retailLabel).toBe("Original: €60 (about Rs 19,800)");
+    expect(price(3999, "INR", 12000).retailLabel).toBe("Original: ₹3,999 (about Rs 14,396)");
+    expect(price(36000, "LKR", 28500).retailLabel).toBe("Original: Rs 36,000");
   });
 
   it("is safe if the official price converts to zero", () => {
