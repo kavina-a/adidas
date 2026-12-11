@@ -3,8 +3,8 @@ import path from "node:path";
 import rawProducts from "@/data/products.json";
 import blurMap from "@/data/blur.generated.json";
 import { isProductionMode, siteConfig } from "@/site.config";
-import { computePrice } from "./pricing";
-import { validateProducts, type Product, type Status } from "./schema";
+import { computeSaving, EMPTY_PRICE } from "./pricing";
+import { isAdidasHost, validateProducts, type Product, type Status } from "./schema";
 import type { CardData } from "./types";
 
 /**
@@ -47,14 +47,7 @@ function load(): Loaded {
     }
   }
 
-  const now = Date.now();
   for (const p of products) {
-    const ageDays = (now - Date.parse(p.retail.checkedAt)) / 86_400_000;
-    if (ageDays > siteConfig.priceStaleDays) {
-      console.warn(
-        `[catalog] "${p.slug}": official price last checked ${Math.floor(ageDays)} days ago (${p.retail.checkedAt}). Re-check it on adidas.`,
-      );
-    }
     for (const img of p.images) {
       if (!existsSync(path.join(process.cwd(), "public", img.src))) {
         console.warn(`[catalog] "${p.slug}": image file missing: public${img.src}`);
@@ -75,15 +68,24 @@ export function getProduct(slug: string): Product | undefined {
   return getProducts().find((p) => p.slug === slug);
 }
 
-/** Sold whenever every size is out of stock, whatever the status field says. */
+/** Sold whenever every listed size is out of stock. An item with no size listed is not treated as sold. */
 export function effectiveStatus(p: Pick<Product, "status" | "sizes">): Status {
-  if (p.sizes.every((s) => s.stock <= 0)) return "sold";
+  if (p.sizes.length > 0 && p.sizes.every((s) => s.stock <= 0)) return "sold";
   return p.status;
+}
+
+export function firstAdidasUrl(p: Product): string | undefined {
+  return p.dubai?.sourceLinks?.find((u) => isAdidasHost(u));
 }
 
 export function toCardData(p: Product): CardData {
   const cover = p.images[0];
   const blur = (blurMap as Record<string, string>)[cover.src] ?? DEFAULT_BLUR;
+  const dubaiLkr = p.dubai?.priceLkr ?? null;
+  const price =
+    p.priceLKR != null && dubaiLkr != null
+      ? computeSaving(p.priceLKR, dubaiLkr, siteConfig.badgeMinPct)
+      : EMPTY_PRICE;
   return {
     id: p.id,
     slug: p.slug,
@@ -96,10 +98,11 @@ export function toCardData(p: Product): CardData {
     condition: p.condition,
     cover: { src: cover.src, alt: cover.alt, blur },
     sizes: p.sizes,
-    priceLKR: p.priceLKR,
-    retailCurrency: p.retail.currency,
-    retailUrl: p.retail.url,
-    price: computePrice(p, siteConfig.fxRates, siteConfig.badgeMinPct),
+    quantity: p.quantity,
+    priceLKR: p.priceLKR ?? null,
+    bundlePriceLKR: p.bundlePriceLKR,
+    retailUrl: firstAdidasUrl(p),
+    price,
     status: effectiveStatus(p),
     featured: !!p.featured,
     addedAt: p.addedAt,
@@ -124,7 +127,10 @@ export function getRelated(slug: string, limit = 8): CardData[] {
     .filter((c) => c.slug !== slug && c.status !== "sold")
     .map((c) => ({
       c,
-      score: (c.category === current.category ? 2 : 0) + (c.gender === current.gender ? 1 : 0) + (c.line === current.line ? 0.5 : 0),
+      score:
+        (c.category && c.category === current.category ? 2 : 0) +
+        (c.gender && c.gender === current.gender ? 1 : 0) +
+        (c.line && c.line === current.line ? 0.5 : 0),
     }))
     .sort((a, b) => b.score - a.score)
     .slice(0, limit)
@@ -134,7 +140,7 @@ export function getRelated(slug: string, limit = 8): CardData[] {
 export function categoryCounts(): Record<string, number> {
   const out: Record<string, number> = {};
   for (const c of getCards()) {
-    if (c.status === "sold") continue;
+    if (c.status === "sold" || !c.category) continue;
     out[c.category] = (out[c.category] ?? 0) + 1;
   }
   return out;

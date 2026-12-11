@@ -3,7 +3,7 @@ import path from "node:path";
 import { ImageResponse } from "next/og";
 import sharp from "sharp";
 import { getProduct, getProducts, toCardData } from "@/lib/catalog";
-import { formatLKR } from "@/lib/format";
+import { formatAskingPrice, formatLKR } from "@/lib/format";
 import { siteConfig } from "@/site.config";
 
 export const alt = "Product preview";
@@ -39,11 +39,11 @@ export default async function OgImage({ params }: { params: Promise<{ slug: stri
           <div style={{ display: "flex", fontSize: 28, fontWeight: 700, color: "#c6d87d" }}>{siteConfig.storeName}</div>
           <div style={{ display: "flex", flexDirection: "column" }}>
             <div style={{ display: "flex", fontSize: 72, fontWeight: 700, lineHeight: 1.0, textTransform: "uppercase" }}>{p.name}</div>
-            <div style={{ display: "flex", fontSize: 28, color: "#b8c4c4", marginTop: 12 }}>{p.colour}</div>
+            {p.colour ? <div style={{ display: "flex", fontSize: 28, color: "#b8c4c4", marginTop: 12 }}>{p.colour}</div> : null}
           </div>
           <div style={{ display: "flex", flexDirection: "column" }}>
             <div style={{ display: "flex", alignItems: "center" }}>
-              <div style={{ display: "flex", fontSize: 76, fontWeight: 700 }}>{formatLKR(p.priceLKR)}</div>
+              <div style={{ display: "flex", fontSize: 76, fontWeight: 700 }}>{formatAskingPrice(p.priceLKR ?? null)}</div>
               {c.price.showBadge ? (
                 <div style={{ display: "flex", marginLeft: 24, background: "#f07a54", color: "#0f1a1a", fontSize: 36, fontWeight: 700, padding: "6px 22px", borderRadius: 999 }}>
                   -{c.price.savingPct}%
@@ -52,7 +52,7 @@ export default async function OgImage({ params }: { params: Promise<{ slug: stri
             </div>
             {c.price.showStrike ? (
               <div style={{ display: "flex", fontSize: 30, color: "#c6d87d", marginTop: 8 }}>
-                Save {formatLKR(c.price.savingLKR)} vs Adidas
+                Save {formatLKR(c.price.savingLKR)} vs Dubai
               </div>
             ) : null}
             <div style={{ display: "flex", fontSize: 18, color: "#8aa0a0", marginTop: 22 }}>Independent reseller. Not affiliated with adidas AG.</div>

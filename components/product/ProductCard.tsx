@@ -8,7 +8,7 @@ import { HeartButton } from "@/components/ui/HeartButton";
 import { cn } from "@/components/ui/cn";
 import { quickAdd, toggleCompare, isPurchasable } from "@/lib/actions";
 import { copy } from "@/lib/copy";
-import { formatLKR, sizeHint } from "@/lib/format";
+import { formatAskingPrice, formatLKR, sizeHint } from "@/lib/format";
 import { enquiryUrl } from "@/lib/links";
 import { badgeText } from "@/lib/pricing";
 import { useStore } from "@/lib/store";
@@ -60,7 +60,7 @@ export function ProductCard({ product: p, priority = false, heading: Heading = "
         ) : null}
         <HeartButton product={p} className="absolute right-1.5 top-1.5" />
         {p.demo ? <Tag tone="light" className="absolute bottom-2 right-2">DEMO</Tag> : null}
-        {!sold && !reserved && left <= 2 ? (
+        {!sold && !reserved && p.sizes.length > 0 && left > 0 && left <= 2 ? (
           <Tag className="absolute bottom-2 left-2">{copy.card.onlyLeft(left)}</Tag>
         ) : null}
       </div>
@@ -69,10 +69,10 @@ export function ProductCard({ product: p, priority = false, heading: Heading = "
         <Heading className="font-condensed text-[1.35rem] leading-[1.05]">
           <Link href={href}>{p.name}</Link>
         </Heading>
-        <p className="mt-0.5 truncate text-xs text-muted">{p.colour}</p>
+        {p.colour ? <p className="mt-0.5 truncate text-xs text-muted">{p.colour}</p> : null}
 
         <div className="mt-2 flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-          <span className={cn("font-ui text-[1.15rem] font-extrabold leading-none", sold && "text-muted")}>{formatLKR(p.priceLKR)}</span>
+          <span className={cn("font-ui text-[1.15rem] font-extrabold leading-none", sold && "text-muted")}>{formatAskingPrice(p.priceLKR)}</span>
           {p.price.showStrike ? (
             <s className="font-ui text-xs font-medium text-muted" aria-label={`Adidas price ${formatLKR(p.price.retailLKR)}`}>
               {formatLKR(p.price.retailLKR)}

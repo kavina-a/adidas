@@ -13,6 +13,7 @@
     "validate:data": "tsx scripts/validate-data.ts",
     "images": "tsx scripts/process-images.ts",
     "import": "tsx scripts/import-products.ts",
+    "ingest": "tsx scripts/ingest-pack.ts",
     "check": "npm run lint && npm run typecheck && npm run test && npm run validate:data"
   },
   "dependencies": {

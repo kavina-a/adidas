@@ -20,7 +20,7 @@ const isoDate = z
   .regex(/^\d{4}-\d{2}-\d{2}/, "must be an ISO date such as 2026-12-01")
   .refine((v) => !Number.isNaN(Date.parse(v)), "is not a real calendar date");
 
-/** Adidas pages only: adidas.com, adidas.co.uk, adidas.in, ... */
+/** Adidas pages only: adidas.com, adidas.co.uk, adidas.in, adidas.ae, ... */
 export function isAdidasHost(url: string): boolean {
   try {
     const host = new URL(url).hostname.toLowerCase();
@@ -49,33 +49,51 @@ const ImageSchema = z.object({
   alt: z.string().min(3, "alt text is required (describe the photo)"),
 });
 
+const ComparisonSchema = z.object({
+  label: z.string().min(1),
+  priceLkr: z.number().int().positive().nullable().optional(),
+  url: z
+    .union([z.url("must be a full web address"), z.null()])
+    .optional(),
+});
+
+const DubaiSchema = z.object({
+  priceAed: z.number().positive().nullable().optional(),
+  priceLkr: z.number().int().positive().nullable().optional(),
+  salePriceAed: z.number().positive().nullable().optional(),
+  salePriceLkr: z.number().int().positive().nullable().optional(),
+  tagWasAed: z.number().positive().optional(),
+  tagNowAed: z.number().positive().optional(),
+  note: z.string().min(1).optional(),
+  sourceLinks: z.array(z.url("must be a full web address")).optional(),
+});
+
 export const ProductSchema = z.object({
   id: z.string().min(1),
   slug: z
     .string()
     .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "must be lowercase letters, numbers and dashes only"),
   name: z.string().min(2),
-  category: z.enum(CATEGORIES),
-  gender: z.enum(GENDERS),
+  category: z.enum(CATEGORIES).optional(),
+  gender: z.enum(GENDERS).optional(),
   line: z.string().min(1).optional(),
-  colour: z.string().min(1),
+  colour: z.string().min(1).optional(),
   articleNo: z.string().min(1).optional(),
-  condition: z.enum(CONDITIONS),
-  description: z.string().min(10, "write at least a sentence"),
+  condition: z.string().min(1).optional(),
+  description: z.string().min(1).optional(),
   images: z.array(ImageSchema).min(1, "needs at least one image (the first is the cover)"),
   sizes: z
     .array(SizeSchema)
-    .min(1, "needs at least one size (use 'One size' for caps and bags)")
+    .default([])
     .refine((s) => new Set(s.map((x) => x.label)).size === s.length, "size labels must be unique"),
-  retail: z.object({
-    amount: z.number().positive("official price must be above 0"),
-    currency: z.enum(CURRENCIES),
-    url: z
-      .url("must be a full web address")
-      .refine(isAdidasHost, "must be an adidas.<tld> page (e.g. https://www.adidas.com/...)"),
-    checkedAt: isoDate,
-  }),
-  priceLKR: z.number().int("price must be a whole number of rupees").positive(),
+  quantity: z.number().int().positive().optional(),
+  /** Our selling price. Null/omitted means the visitor sees "Price on request". */
+  priceLKR: z.number().int("price must be a whole number of rupees").positive().nullable().optional(),
+  /** Both-together price when more than one of the same item is held. */
+  bundlePriceLKR: z.number().int().positive().optional(),
+  dubai: DubaiSchema.optional(),
+  sriLankaComparisons: z.array(ComparisonSchema).optional(),
+  fbListingUrl: z.url("must be a full web address").optional(),
   status: z.enum(STATUSES),
   featured: z.boolean().optional(),
   addedAt: isoDate,
@@ -85,6 +103,8 @@ export const ProductSchema = z.object({
 
 export type Product = z.infer<typeof ProductSchema>;
 export type Size = Product["sizes"][number];
+export type DubaiPrice = NonNullable<Product["dubai"]>;
+export type SriLankaComparison = NonNullable<Product["sriLankaComparisons"]>[number];
 
 export interface ValidationResult {
   products: Product[];

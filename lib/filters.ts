@@ -114,7 +114,9 @@ const norm = (s: string) => s.toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g
 export function matchesQuery(p: CardData, q: string): boolean {
   const terms = norm(q).split(/\s+/).filter(Boolean);
   if (terms.length === 0) return true;
-  const haystack = norm([p.name, p.colour, p.articleNo ?? "", p.line ?? "", p.category, p.gender, ...p.tags].join(" "));
+  const haystack = norm(
+    [p.name, p.colour ?? "", p.articleNo ?? "", p.line ?? "", p.category ?? "", p.gender ?? "", ...p.tags].join(" "),
+  );
   return terms.every((t) => haystack.includes(t));
 }
 
@@ -128,12 +130,12 @@ export function applyFilters(products: CardData[], f: ShopFilters, now: number =
   const newCutoff = now - NEW_IN_DAYS * 86_400_000;
   return products.filter((p) => {
     if (f.hideSold && p.status === "sold") return false;
-    if (f.categories.length && !f.categories.includes(p.category)) return false;
-    if (f.genders.length && !matchesGender(p.gender, f.genders)) return false;
+    if (f.categories.length && !(p.category && f.categories.includes(p.category))) return false;
+    if (f.genders.length && !(p.gender && matchesGender(p.gender, f.genders))) return false;
     if (f.lines.length && !(p.line && f.lines.includes(p.line))) return false;
     if (f.sizes.length && !p.sizes.some((s) => s.stock > 0 && f.sizes.includes(s.label))) return false;
-    if (f.minPrice !== null && p.priceLKR < f.minPrice) return false;
-    if (f.maxPrice !== null && p.priceLKR > f.maxPrice) return false;
+    if (f.minPrice !== null && (p.priceLKR == null || p.priceLKR < f.minPrice)) return false;
+    if (f.maxPrice !== null && (p.priceLKR == null || p.priceLKR > f.maxPrice)) return false;
     if (f.minDiscount && !(p.price.showStrike && p.price.savingPct >= f.minDiscount)) return false;
     if (f.newIn && Date.parse(p.addedAt) < newCutoff) return false;
     if (!matchesQuery(p, f.q)) return false;
@@ -147,8 +149,8 @@ const STATUS_RANK = { available: 0, reserved: 1, sold: 2 } as const;
 export function sortProducts(products: CardData[], sort: SortKey): CardData[] {
   const by: Record<SortKey, (a: CardData, b: CardData) => number> = {
     newest: (a, b) => Date.parse(b.addedAt) - Date.parse(a.addedAt),
-    "price-asc": (a, b) => a.priceLKR - b.priceLKR,
-    "price-desc": (a, b) => b.priceLKR - a.priceLKR,
+    "price-asc": (a, b) => (a.priceLKR ?? Number.POSITIVE_INFINITY) - (b.priceLKR ?? Number.POSITIVE_INFINITY),
+    "price-desc": (a, b) => (b.priceLKR ?? Number.NEGATIVE_INFINITY) - (a.priceLKR ?? Number.NEGATIVE_INFINITY),
     saving: (a, b) => (b.price.showStrike ? b.price.savingPct : -1) - (a.price.showStrike ? a.price.savingPct : -1),
   };
   return [...products].sort((a, b) => {

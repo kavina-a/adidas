@@ -54,9 +54,9 @@ export const siteConfig = {
     name: "Kavina",
     /** [YOU FILL] Drop a photo at /public/about/owner.jpg and set this to "/about/owner.jpg". */
     photo: null as string | null,
-    bio: "I'm an independent reseller based in Sri Lanka. I pick up a small number of Adidas pieces at a time, check them carefully, and sell them at friendlier Sri Lankan prices.",
+    bio: "I'm a private seller in Ratmalana, Sri Lanka. I buy genuine Adidas pieces in Dubai and resell them here — one-off stock, with the Dubai/adidas UAE price shown next to mine when I have it.",
     /** [YOU FILL] */
-    location: "Colombo, Sri Lanka",
+    location: "Ratmalana, Sri Lanka",
     instagram: null as string | null,
   },
   /** [YOU FILL] */

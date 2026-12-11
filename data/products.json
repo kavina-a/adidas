@@ -1,912 +1,434 @@
 [
   {
-    "id": "samba-og-cloud-white",
-    "slug": "samba-og-cloud-white",
-    "name": "Samba OG",
-    "category": "shoes",
-    "gender": "unisex",
-    "line": "Originals",
-    "colour": "Cloud White / Core Black",
-    "articleNo": "TODO-ARTICLE-NO",
-    "condition": "new-with-tags",
-    "description": "Demo listing. The classic low-profile terrace shoe with a soft leather upper and gum rubber sole. Replace this text with your own description.",
+    "id": "M003",
+    "slug": "ultrabounce-grey",
+    "name": "Adidas Ultrabounce Running Shoes – Grey, UK 8.5 / US 9",
+    "status": "available",
+    "addedAt": "2026-12-11",
     "images": [
       {
-        "src": "/products/samba-og-cloud-white/1.webp",
-        "alt": "Samba OG, demo placeholder image 1 of 3"
+        "src": "/products/ultrabounce-grey/1.webp",
+        "alt": "Adidas Ultrabounce Running Shoes – Grey, UK 8.5 / US 9, photo 1 of 3"
       },
       {
-        "src": "/products/samba-og-cloud-white/2.webp",
-        "alt": "Samba OG, demo placeholder image 2 of 3"
+        "src": "/products/ultrabounce-grey/2.webp",
+        "alt": "Adidas Ultrabounce Running Shoes – Grey, UK 8.5 / US 9, photo 2 of 3"
       },
       {
-        "src": "/products/samba-og-cloud-white/3.webp",
-        "alt": "Samba OG, demo placeholder image 3 of 3"
+        "src": "/products/ultrabounce-grey/3.webp",
+        "alt": "Adidas Ultrabounce Running Shoes – Grey, UK 8.5 / US 9, photo 3 of 3"
       }
     ],
     "sizes": [
       {
-        "label": "UK 5",
-        "eu": "37 ⅔",
-        "uk": "5",
-        "us": "5.5",
-        "cm": 23.7,
-        "stock": 0
-      },
-      {
-        "label": "UK 6",
-        "eu": "39 ⅓",
-        "uk": "6",
-        "us": "6.5",
-        "cm": 24.5,
+        "label": "US 9 / UK 8.5 / EU 42⅔ / JP 270",
         "stock": 1
-      },
-      {
-        "label": "UK 7",
-        "eu": "40 ⅔",
-        "uk": "7",
-        "us": "7.5",
-        "cm": 25.4,
-        "stock": 2
-      },
-      {
-        "label": "UK 8",
-        "eu": "41 ⅔",
-        "uk": "8",
-        "us": "8.5",
-        "cm": 26.2,
-        "stock": 2
-      },
-      {
-        "label": "UK 9",
-        "eu": "43 ⅓",
-        "uk": "9",
-        "us": "9.5",
-        "cm": 27.1,
-        "stock": 1
-      },
-      {
-        "label": "UK 10",
-        "eu": "44 ⅔",
-        "uk": "10",
-        "us": "10.5",
-        "cm": 27.9,
-        "stock": 0
       }
     ],
-    "retail": {
-      "amount": 100,
-      "currency": "USD",
-      "url": "https://www.adidas.com/",
-      "checkedAt": "2026-12-02"
-    },
-    "priceLKR": 24500,
-    "status": "available",
-    "featured": true,
-    "addedAt": "2026-12-08",
-    "tags": [
-      "terrace",
-      "classic"
-    ],
-    "_seed": true
-  },
-  {
-    "id": "gazelle-indoor-green",
-    "slug": "gazelle-indoor-green",
-    "name": "Gazelle Indoor",
     "category": "shoes",
     "gender": "men",
-    "line": "Originals",
-    "colour": "Collegiate Green / Gum",
-    "condition": "new-no-tags",
-    "description": "Demo listing. Suede upper with a gum sole. Replace this text with your own description.",
+    "colour": "Grey (Grey Three / Cloud White / Grey Five)",
+    "articleNo": "HP5773",
+    "condition": "Unknown (to be confirmed by Kavina)",
+    "description": "👟 Adidas Ultrabounce Running Shoes – Grey\n\nAdidas Ultrabounce men's running shoes in grey (Grey Three / Cloud White / Grey Five), in the original cardboard box.\n\n- Article: HP5773\n- Colour: Grey Three / Cloud White / Grey Five\n- Size: UK 8.5 / US 9 / EU 42⅔ / JP 270\n- Grey mesh upper, three dark grey side stripes, white Bounce midsole, dark grey rubber outsole\n- Comes in cardboard box\n\n📍 Ratmalana\n\nGenuine buyers only. Feel free to inbox me for more details, pictures or to arrange a viewing.",
+    "quantity": 1,
+    "priceLKR": null
+  },
+  {
+    "id": "M006",
+    "slug": "supernova-comfortglide",
+    "name": "Adidas Supernova Comfortglide – Black/Grey, UK 7.5 – Brand New",
+    "status": "available",
+    "addedAt": "2026-12-11",
     "images": [
       {
-        "src": "/products/gazelle-indoor-green/1.webp",
-        "alt": "Gazelle Indoor, demo placeholder image 1 of 3"
+        "src": "/products/supernova-comfortglide/1.webp",
+        "alt": "Adidas Supernova Comfortglide – Black/Grey, UK 7.5 – Brand New, photo 1 of 4"
       },
       {
-        "src": "/products/gazelle-indoor-green/2.webp",
-        "alt": "Gazelle Indoor, demo placeholder image 2 of 3"
+        "src": "/products/supernova-comfortglide/2.webp",
+        "alt": "Adidas Supernova Comfortglide – Black/Grey, UK 7.5 – Brand New, photo 2 of 4"
       },
       {
-        "src": "/products/gazelle-indoor-green/3.webp",
-        "alt": "Gazelle Indoor, demo placeholder image 3 of 3"
+        "src": "/products/supernova-comfortglide/3.webp",
+        "alt": "Adidas Supernova Comfortglide – Black/Grey, UK 7.5 – Brand New, photo 3 of 4"
+      },
+      {
+        "src": "/products/supernova-comfortglide/4.webp",
+        "alt": "Adidas Supernova Comfortglide – Black/Grey, UK 7.5 – Brand New, photo 4 of 4"
       }
     ],
     "sizes": [
       {
-        "label": "UK 7",
-        "eu": "40 ⅔",
-        "uk": "7",
-        "us": "7.5",
-        "cm": 25.4,
+        "label": "UK 7.5 / US 8 / EU 41 1/3 / 260mm",
         "stock": 1
-      },
-      {
-        "label": "UK 8",
-        "eu": "41 ⅔",
-        "uk": "8",
-        "us": "8.5",
-        "cm": 26.2,
-        "stock": 1
-      },
-      {
-        "label": "UK 9",
-        "eu": "43 ⅓",
-        "uk": "9",
-        "us": "9.5",
-        "cm": 27.1,
-        "stock": 2
-      },
-      {
-        "label": "UK 10",
-        "eu": "44 ⅔",
-        "uk": "10",
-        "us": "10.5",
-        "cm": 27.9,
-        "stock": 1
-      },
-      {
-        "label": "UK 11",
-        "eu": "45 ⅔",
-        "uk": "11",
-        "us": "11.5",
-        "cm": 28.8,
-        "stock": 0
       }
     ],
-    "retail": {
-      "amount": 100,
-      "currency": "USD",
-      "url": "https://www.adidas.com/",
-      "checkedAt": "2026-12-02"
-    },
-    "priceLKR": 25500,
-    "status": "available",
-    "featured": true,
-    "addedAt": "2026-12-05",
-    "tags": [
-      "suede"
-    ],
-    "_seed": true
-  },
-  {
-    "id": "campus-00s-grey",
-    "slug": "campus-00s-grey",
-    "name": "Campus 00s",
     "category": "shoes",
-    "gender": "women",
-    "line": "Originals",
-    "colour": "Grey / White",
-    "condition": "like-new",
-    "description": "Demo listing. Chunky 2000s-inspired suede sneaker, worn once indoors. Replace this text.",
-    "images": [
-      {
-        "src": "/products/campus-00s-grey/1.webp",
-        "alt": "Campus 00s, demo placeholder image 1 of 3"
-      },
-      {
-        "src": "/products/campus-00s-grey/2.webp",
-        "alt": "Campus 00s, demo placeholder image 2 of 3"
-      },
-      {
-        "src": "/products/campus-00s-grey/3.webp",
-        "alt": "Campus 00s, demo placeholder image 3 of 3"
-      }
-    ],
-    "sizes": [
-      {
-        "label": "UK 4",
-        "eu": "36 ⅔",
-        "uk": "4",
-        "us": "5.5",
-        "cm": 22.8,
-        "stock": 1
-      },
-      {
-        "label": "UK 5",
-        "eu": "37 ⅔",
-        "uk": "5",
-        "us": "6.5",
-        "cm": 23.7,
-        "stock": 1
-      },
-      {
-        "label": "UK 6",
-        "eu": "39 ⅓",
-        "uk": "6",
-        "us": "7.5",
-        "cm": 24.5,
-        "stock": 1
-      },
-      {
-        "label": "UK 7",
-        "eu": "40 ⅔",
-        "uk": "7",
-        "us": "8.5",
-        "cm": 25.4,
-        "stock": 0
-      }
-    ],
-    "retail": {
-      "amount": 110,
-      "currency": "USD",
-      "url": "https://www.adidas.com/",
-      "checkedAt": "2026-12-02"
+    "colour": "Carbon / Core Black / Iron Metallic",
+    "articleNo": "IH2509",
+    "condition": "New with tags",
+    "description": "👟 Adidas Supernova Comfortglide – Brand New with Tags\n\nBrand new adidas Supernova Comfortglide running shoes, never worn, still with the original tags.\n\n- Article: IH2509\n- Colour: Carbon / Core Black / Iron Metallic\n- Size: UK 7.5 / US 8 / EU 41 1/3 (260mm)\n- Soft cushioned midsole, great for running, gym or everyday wear\n- Brand new with tags\n\n📍 Ratmalana\n\nGenuine buyers only. Feel free to inbox me for more details, pictures or to arrange a viewing.",
+    "quantity": 1,
+    "priceLKR": 25000,
+    "dubai": {
+      "priceAed": 549,
+      "salePriceAed": 274.5,
+      "salePriceLkr": 24840,
+      "note": "adidas.ae AED 274.50, was AED 549. About LKR 24,840 at 90.489 LKR/AED (for the sale price).",
+      "sourceLinks": [
+        "https://www.adidas.ae/en/supernova-comfortglide-running-shoes/IH2509.html"
+      ]
     },
-    "priceLKR": 26000,
-    "status": "reserved",
-    "addedAt": "2026-11-28",
-    "tags": [
-      "suede"
+    "sriLankaComparisons": [
+      {
+        "label": "FB Marketplace – Supernova Ease, new",
+        "priceLkr": 22000,
+        "url": "https://www.facebook.com/marketplace/item/1531393852053439/"
+      },
+      {
+        "label": "FB Marketplace – Supernova Ease, new",
+        "priceLkr": 26500,
+        "url": "https://www.facebook.com/marketplace/item/1750328962638586/"
+      },
+      {
+        "label": "Daraz.lk – Supernova Stride",
+        "priceLkr": 22900,
+        "url": "https://www.daraz.lk/products/adidas-supernova-stride-i1781782575.html"
+      }
     ],
-    "_seed": true
+    "fbListingUrl": "https://www.facebook.com/marketplace/item/29389436054057577/"
   },
   {
-    "id": "superstar-white-black",
-    "slug": "superstar-white-black",
-    "name": "Superstar",
-    "category": "shoes",
-    "gender": "unisex",
-    "line": "Originals",
-    "colour": "Cloud White / Core Black",
-    "condition": "new-with-tags",
-    "description": "Demo listing. The shell-toe icon in smooth leather. Official price shown in pounds to test currency conversion.",
-    "images": [
-      {
-        "src": "/products/superstar-white-black/1.webp",
-        "alt": "Superstar, demo placeholder image 1 of 3"
-      },
-      {
-        "src": "/products/superstar-white-black/2.webp",
-        "alt": "Superstar, demo placeholder image 2 of 3"
-      },
-      {
-        "src": "/products/superstar-white-black/3.webp",
-        "alt": "Superstar, demo placeholder image 3 of 3"
-      }
-    ],
-    "sizes": [
-      {
-        "label": "UK 5",
-        "eu": "37 ⅔",
-        "uk": "5",
-        "us": "5.5",
-        "cm": 23.7,
-        "stock": 1
-      },
-      {
-        "label": "UK 6",
-        "eu": "39 ⅓",
-        "uk": "6",
-        "us": "6.5",
-        "cm": 24.5,
-        "stock": 2
-      },
-      {
-        "label": "UK 7",
-        "eu": "40 ⅔",
-        "uk": "7",
-        "us": "7.5",
-        "cm": 25.4,
-        "stock": 2
-      },
-      {
-        "label": "UK 8",
-        "eu": "41 ⅔",
-        "uk": "8",
-        "us": "8.5",
-        "cm": 26.2,
-        "stock": 3
-      },
-      {
-        "label": "UK 9",
-        "eu": "43 ⅓",
-        "uk": "9",
-        "us": "9.5",
-        "cm": 27.1,
-        "stock": 2
-      },
-      {
-        "label": "UK 10",
-        "eu": "44 ⅔",
-        "uk": "10",
-        "us": "10.5",
-        "cm": 27.9,
-        "stock": 1
-      }
-    ],
-    "retail": {
-      "amount": 90,
-      "currency": "GBP",
-      "url": "https://www.adidas.com/",
-      "checkedAt": "2026-12-02"
-    },
-    "priceLKR": 24900,
+    "id": "M007",
+    "slug": "tiro-league-duffel",
+    "name": "Adidas Tiro League Duffel Bag (Medium) – Brand New",
     "status": "available",
-    "addedAt": "2026-12-09",
-    "tags": [
-      "shell toe"
-    ],
-    "_seed": true
-  },
-  {
-    "id": "ultraboost-light-black",
-    "slug": "ultraboost-light-black",
-    "name": "Ultraboost Light",
-    "category": "shoes",
-    "gender": "men",
-    "line": "Performance",
-    "colour": "Core Black",
-    "articleNo": "TODO-ARTICLE-NO",
-    "condition": "new-with-tags",
-    "description": "Demo listing. Cushioned daily trainer. This one is marked Reserved so you can see how held items look.",
+    "addedAt": "2026-12-11",
     "images": [
       {
-        "src": "/products/ultraboost-light-black/1.webp",
-        "alt": "Ultraboost Light, demo placeholder image 1 of 3"
+        "src": "/products/tiro-league-duffel/1.webp",
+        "alt": "Adidas Tiro League Duffel Bag (Medium) – Brand New, photo 1 of 4"
       },
       {
-        "src": "/products/ultraboost-light-black/2.webp",
-        "alt": "Ultraboost Light, demo placeholder image 2 of 3"
+        "src": "/products/tiro-league-duffel/2.webp",
+        "alt": "Adidas Tiro League Duffel Bag (Medium) – Brand New, photo 2 of 4"
       },
       {
-        "src": "/products/ultraboost-light-black/3.webp",
-        "alt": "Ultraboost Light, demo placeholder image 3 of 3"
+        "src": "/products/tiro-league-duffel/3.webp",
+        "alt": "Adidas Tiro League Duffel Bag (Medium) – Brand New, photo 3 of 4"
+      },
+      {
+        "src": "/products/tiro-league-duffel/4.webp",
+        "alt": "Adidas Tiro League Duffel Bag (Medium) – Brand New, photo 4 of 4"
       }
     ],
     "sizes": [
       {
-        "label": "UK 8",
-        "eu": "41 ⅔",
-        "uk": "8",
-        "us": "8.5",
-        "cm": 26.2,
-        "stock": 1
-      },
-      {
-        "label": "UK 9",
-        "eu": "43 ⅓",
-        "uk": "9",
-        "us": "9.5",
-        "cm": 27.1,
-        "stock": 1
-      },
-      {
-        "label": "UK 10",
-        "eu": "44 ⅔",
-        "uk": "10",
-        "us": "10.5",
-        "cm": 27.9,
+        "label": "Medium (NS), 39.5 L, 60 x 29 x 29 cm",
         "stock": 1
       }
     ],
-    "retail": {
-      "amount": 190,
-      "currency": "USD",
-      "url": "https://www.adidas.com/",
-      "checkedAt": "2026-12-02"
-    },
-    "priceLKR": 39000,
-    "status": "reserved",
-    "featured": true,
-    "addedAt": "2026-12-01",
-    "_seed": true
-  },
-  {
-    "id": "duramo-sl-running",
-    "slug": "duramo-sl-running",
-    "name": "Duramo SL",
-    "category": "shoes",
-    "gender": "men",
-    "line": "Performance",
-    "colour": "Royal Blue / White",
-    "condition": "new-no-tags",
-    "description": "Demo listing. Lightweight everyday running shoe. Official price shown in euros to test currency conversion.",
-    "images": [
-      {
-        "src": "/products/duramo-sl-running/1.webp",
-        "alt": "Duramo SL, demo placeholder image 1 of 3"
-      },
-      {
-        "src": "/products/duramo-sl-running/2.webp",
-        "alt": "Duramo SL, demo placeholder image 2 of 3"
-      },
-      {
-        "src": "/products/duramo-sl-running/3.webp",
-        "alt": "Duramo SL, demo placeholder image 3 of 3"
-      }
-    ],
-    "sizes": [
-      {
-        "label": "UK 7",
-        "eu": "40 ⅔",
-        "uk": "7",
-        "us": "7.5",
-        "cm": 25.4,
-        "stock": 1
-      },
-      {
-        "label": "UK 8",
-        "eu": "41 ⅔",
-        "uk": "8",
-        "us": "8.5",
-        "cm": 26.2,
-        "stock": 2
-      },
-      {
-        "label": "UK 9",
-        "eu": "43 ⅓",
-        "uk": "9",
-        "us": "9.5",
-        "cm": 27.1,
-        "stock": 2
-      },
-      {
-        "label": "UK 10",
-        "eu": "44 ⅔",
-        "uk": "10",
-        "us": "10.5",
-        "cm": 27.9,
-        "stock": 1
-      },
-      {
-        "label": "UK 11",
-        "eu": "45 ⅔",
-        "uk": "11",
-        "us": "11.5",
-        "cm": 28.8,
-        "stock": 1
-      }
-    ],
-    "retail": {
-      "amount": 60,
-      "currency": "EUR",
-      "url": "https://www.adidas.com/",
-      "checkedAt": "2026-12-02"
-    },
-    "priceLKR": 14900,
-    "status": "available",
-    "addedAt": "2026-11-20",
-    "_seed": true
-  },
-  {
-    "id": "firebird-track-top-navy",
-    "slug": "firebird-track-top-navy",
-    "name": "Firebird Track Top",
-    "category": "clothing",
-    "gender": "men",
-    "line": "Originals",
-    "colour": "Night Navy",
-    "condition": "like-new",
-    "description": "Demo listing. Retro track jacket with a full zip and ribbed cuffs. Only one left in the last size.",
-    "images": [
-      {
-        "src": "/products/firebird-track-top-navy/1.webp",
-        "alt": "Firebird Track Top, demo placeholder image 1 of 3"
-      },
-      {
-        "src": "/products/firebird-track-top-navy/2.webp",
-        "alt": "Firebird Track Top, demo placeholder image 2 of 3"
-      },
-      {
-        "src": "/products/firebird-track-top-navy/3.webp",
-        "alt": "Firebird Track Top, demo placeholder image 3 of 3"
-      }
-    ],
-    "sizes": [
-      {
-        "label": "S",
-        "stock": 0
-      },
-      {
-        "label": "M",
-        "stock": 0
-      },
-      {
-        "label": "L",
-        "stock": 1
-      },
-      {
-        "label": "XL",
-        "stock": 0
-      }
-    ],
-    "retail": {
-      "amount": 80,
-      "currency": "USD",
-      "url": "https://www.adidas.com/",
-      "checkedAt": "2026-12-02"
-    },
-    "priceLKR": 17500,
-    "status": "available",
-    "featured": true,
-    "addedAt": "2026-12-06",
-    "tags": [
-      "jacket",
-      "track"
-    ],
-    "_seed": true
-  },
-  {
-    "id": "trefoil-hoodie-black",
-    "slug": "trefoil-hoodie-black",
-    "name": "Trefoil Hoodie",
-    "category": "clothing",
-    "gender": "unisex",
-    "line": "Originals",
-    "colour": "Black",
-    "condition": "new-with-tags",
-    "description": "Demo listing. Soft brushed fleece pullover hoodie with a kangaroo pocket.",
-    "images": [
-      {
-        "src": "/products/trefoil-hoodie-black/1.webp",
-        "alt": "Trefoil Hoodie, demo placeholder image 1 of 3"
-      },
-      {
-        "src": "/products/trefoil-hoodie-black/2.webp",
-        "alt": "Trefoil Hoodie, demo placeholder image 2 of 3"
-      },
-      {
-        "src": "/products/trefoil-hoodie-black/3.webp",
-        "alt": "Trefoil Hoodie, demo placeholder image 3 of 3"
-      }
-    ],
-    "sizes": [
-      {
-        "label": "S",
-        "stock": 1
-      },
-      {
-        "label": "M",
-        "stock": 2
-      },
-      {
-        "label": "L",
-        "stock": 2
-      },
-      {
-        "label": "XL",
-        "stock": 1
-      }
-    ],
-    "retail": {
-      "amount": 70,
-      "currency": "USD",
-      "url": "https://www.adidas.com/",
-      "checkedAt": "2026-12-02"
-    },
-    "priceLKR": 15900,
-    "status": "available",
-    "addedAt": "2026-12-04",
-    "tags": [
-      "hoodie"
-    ],
-    "_seed": true
-  },
-  {
-    "id": "trefoil-tee-white",
-    "slug": "trefoil-tee-white",
-    "name": "Trefoil Tee",
-    "category": "clothing",
-    "gender": "men",
-    "line": "Originals",
-    "colour": "White",
-    "condition": "new-with-tags",
-    "description": "Demo listing. Everyday cotton tee with a chest logo.",
-    "images": [
-      {
-        "src": "/products/trefoil-tee-white/1.webp",
-        "alt": "Trefoil Tee, demo placeholder image 1 of 3"
-      },
-      {
-        "src": "/products/trefoil-tee-white/2.webp",
-        "alt": "Trefoil Tee, demo placeholder image 2 of 3"
-      },
-      {
-        "src": "/products/trefoil-tee-white/3.webp",
-        "alt": "Trefoil Tee, demo placeholder image 3 of 3"
-      }
-    ],
-    "sizes": [
-      {
-        "label": "S",
-        "stock": 2
-      },
-      {
-        "label": "M",
-        "stock": 3
-      },
-      {
-        "label": "L",
-        "stock": 3
-      },
-      {
-        "label": "XL",
-        "stock": 2
-      }
-    ],
-    "retail": {
-      "amount": 35,
-      "currency": "USD",
-      "url": "https://www.adidas.com/",
-      "checkedAt": "2026-12-02"
-    },
-    "priceLKR": 7500,
-    "status": "available",
-    "addedAt": "2026-11-25",
-    "tags": [
-      "tee"
-    ],
-    "_seed": true
-  },
-  {
-    "id": "kids-essentials-tee-blue",
-    "slug": "kids-essentials-tee-blue",
-    "name": "Kids Essentials Tee",
-    "category": "clothing",
-    "gender": "kids",
-    "line": "Sportswear",
-    "colour": "Bright Blue",
-    "condition": "new-with-tags",
-    "description": "Demo listing. Soft cotton tee for kids.",
-    "images": [
-      {
-        "src": "/products/kids-essentials-tee-blue/1.webp",
-        "alt": "Kids Essentials Tee, demo placeholder image 1 of 3"
-      },
-      {
-        "src": "/products/kids-essentials-tee-blue/2.webp",
-        "alt": "Kids Essentials Tee, demo placeholder image 2 of 3"
-      },
-      {
-        "src": "/products/kids-essentials-tee-blue/3.webp",
-        "alt": "Kids Essentials Tee, demo placeholder image 3 of 3"
-      }
-    ],
-    "sizes": [
-      {
-        "label": "Kids 116",
-        "stock": 1
-      },
-      {
-        "label": "Kids 128",
-        "stock": 2
-      },
-      {
-        "label": "Kids 140",
-        "stock": 1
-      },
-      {
-        "label": "Kids 152",
-        "stock": 0
-      }
-    ],
-    "retail": {
-      "amount": 25,
-      "currency": "USD",
-      "url": "https://www.adidas.com/",
-      "checkedAt": "2026-12-02"
-    },
-    "priceLKR": 5500,
-    "status": "available",
-    "addedAt": "2026-11-22",
-    "tags": [
-      "kids"
-    ],
-    "_seed": true
-  },
-  {
-    "id": "classic-shorts-women-black",
-    "slug": "classic-shorts-women-black",
-    "name": "Adicolor Classic Shorts",
-    "category": "clothing",
-    "gender": "women",
-    "line": "Originals",
-    "colour": "Black",
-    "condition": "new-no-tags",
-    "description": "Demo listing. Our price is only a little under the official price, so you'll see a struck-through price but no percentage badge.",
-    "images": [
-      {
-        "src": "/products/classic-shorts-women-black/1.webp",
-        "alt": "Adicolor Classic Shorts, demo placeholder image 1 of 3"
-      },
-      {
-        "src": "/products/classic-shorts-women-black/2.webp",
-        "alt": "Adicolor Classic Shorts, demo placeholder image 2 of 3"
-      },
-      {
-        "src": "/products/classic-shorts-women-black/3.webp",
-        "alt": "Adicolor Classic Shorts, demo placeholder image 3 of 3"
-      }
-    ],
-    "sizes": [
-      {
-        "label": "XS",
-        "stock": 1
-      },
-      {
-        "label": "S",
-        "stock": 2
-      },
-      {
-        "label": "M",
-        "stock": 2
-      },
-      {
-        "label": "L",
-        "stock": 1
-      }
-    ],
-    "retail": {
-      "amount": 40,
-      "currency": "USD",
-      "url": "https://www.adidas.com/",
-      "checkedAt": "2026-12-02"
-    },
-    "priceLKR": 11600,
-    "status": "available",
-    "addedAt": "2026-11-30",
-    "_seed": true
-  },
-  {
-    "id": "baseball-cap-black",
-    "slug": "baseball-cap-black",
-    "name": "Baseball Cap",
-    "category": "accessories",
-    "gender": "unisex",
-    "line": "Sportswear",
-    "colour": "Black / White",
-    "condition": "new-with-tags",
-    "description": "Demo listing. Curved-peak cap with an adjustable strap. Priced the same as the official price, so no discount is shown.",
-    "images": [
-      {
-        "src": "/products/baseball-cap-black/1.webp",
-        "alt": "Baseball Cap, demo placeholder image 1 of 3"
-      },
-      {
-        "src": "/products/baseball-cap-black/2.webp",
-        "alt": "Baseball Cap, demo placeholder image 2 of 3"
-      },
-      {
-        "src": "/products/baseball-cap-black/3.webp",
-        "alt": "Baseball Cap, demo placeholder image 3 of 3"
-      }
-    ],
-    "sizes": [
-      {
-        "label": "One size",
-        "stock": 1
-      }
-    ],
-    "retail": {
-      "amount": 28,
-      "currency": "USD",
-      "url": "https://www.adidas.com/",
-      "checkedAt": "2026-12-02"
-    },
-    "priceLKR": 8400,
-    "status": "available",
-    "addedAt": "2026-12-07",
-    "tags": [
-      "cap"
-    ],
-    "_seed": true
-  },
-  {
-    "id": "classic-backpack-black",
-    "slug": "classic-backpack-black",
-    "name": "Classic Backpack",
     "category": "bags",
-    "gender": "unisex",
-    "line": "Sportswear",
-    "colour": "Black",
-    "condition": "new-with-tags",
-    "description": "Demo listing. Everyday backpack with a padded back and front pocket. Official price shown in Indian rupees to test currency conversion.",
-    "images": [
-      {
-        "src": "/products/classic-backpack-black/1.webp",
-        "alt": "Classic Backpack, demo placeholder image 1 of 3"
-      },
-      {
-        "src": "/products/classic-backpack-black/2.webp",
-        "alt": "Classic Backpack, demo placeholder image 2 of 3"
-      },
-      {
-        "src": "/products/classic-backpack-black/3.webp",
-        "alt": "Classic Backpack, demo placeholder image 3 of 3"
-      }
-    ],
-    "sizes": [
-      {
-        "label": "One size",
-        "stock": 3
-      }
-    ],
-    "retail": {
-      "amount": 3999,
-      "currency": "INR",
-      "url": "https://www.adidas.com/",
-      "checkedAt": "2026-12-02"
+    "colour": "Black/White",
+    "articleNo": "HS9749",
+    "condition": "New, sealed",
+    "description": "🎒 Adidas Tiro League Duffel Bag (Medium) – Brand New\n\nBrand new adidas Tiro League duffel bag, medium size, sealed in the original adidas packaging.\n\n- Article: HS9749\n- Colour: Black/White\n- Size: Medium, 39.5 L (60 x 29 x 29 cm)\n- Durable coated base, adjustable padded shoulder strap, ventilated shoe compartment, side zip mesh pocket, two carry handles\n- 100% recycled polyester\n- Brand new, sealed in original packaging\n\n📍 Ratmalana\n\nGenuine buyers only. Feel free to inbox me for more details, pictures or to arrange a viewing.",
+    "quantity": 1,
+    "priceLKR": 12500,
+    "dubai": {
+      "priceAed": 189,
+      "priceLkr": 17200,
+      "salePriceAed": 103.95,
+      "note": "adidas.ae full price AED 189 (~LKR 17,200), on sale AED 103.95 (out of stock). Amazon.ae AED 140. adidas US $45.",
+      "sourceLinks": [
+        "https://www.adidas.ae/en/tiro-league-duffel-bag-medium/HS9749.html",
+        "https://www.amazon.ae/adidas-League-Unisex-Adults-Duffel/dp/B0B45W5NL8"
+      ]
     },
-    "priceLKR": 12000,
-    "status": "available",
-    "featured": true,
-    "addedAt": "2026-12-03",
-    "tags": [
-      "backpack",
-      "school"
-    ],
-    "_seed": true
+    "sriLankaComparisons": [
+      {
+        "label": "Cleats.lk – similar Tiro League Duffel HS9742 (different article code)",
+        "priceLkr": 16500,
+        "url": "https://cleats.lk/products/adidas-tiro-league-duffel"
+      },
+      {
+        "label": "'Original' adidas duffels on FB Marketplace (range LKR 9,500–10,500)"
+      }
+    ]
   },
   {
-    "id": "handball-spezial-navy",
-    "slug": "handball-spezial-navy",
-    "name": "Handball Spezial",
-    "category": "shoes",
-    "gender": "unisex",
-    "line": "Originals",
-    "colour": "Collegiate Navy / Gum",
-    "condition": "like-new",
-    "description": "Demo listing. This one is SOLD, so you can see how sold items look: greyed out, stamped, and sorted last.",
+    "id": "M008",
+    "slug": "train-essentials-shorts",
+    "name": "Adidas Train Essentials Woven Training Shorts – Black/White, Size L – Brand New",
+    "status": "available",
+    "addedAt": "2026-12-11",
     "images": [
       {
-        "src": "/products/handball-spezial-navy/1.webp",
-        "alt": "Handball Spezial, demo placeholder image 1 of 3"
+        "src": "/products/train-essentials-shorts/1.webp",
+        "alt": "Adidas Train Essentials Woven Training Shorts – Black/White, Size L – Brand New, photo 1 of 3"
       },
       {
-        "src": "/products/handball-spezial-navy/2.webp",
-        "alt": "Handball Spezial, demo placeholder image 2 of 3"
+        "src": "/products/train-essentials-shorts/2.webp",
+        "alt": "Adidas Train Essentials Woven Training Shorts – Black/White, Size L – Brand New, photo 2 of 3"
       },
       {
-        "src": "/products/handball-spezial-navy/3.webp",
-        "alt": "Handball Spezial, demo placeholder image 3 of 3"
+        "src": "/products/train-essentials-shorts/3.webp",
+        "alt": "Adidas Train Essentials Woven Training Shorts – Black/White, Size L – Brand New, photo 3 of 3"
       }
     ],
     "sizes": [
       {
-        "label": "UK 6",
-        "eu": "39 ⅓",
-        "uk": "6",
-        "us": "6.5",
-        "cm": 24.5,
-        "stock": 0
-      },
-      {
-        "label": "UK 7",
-        "eu": "40 ⅔",
-        "uk": "7",
-        "us": "7.5",
-        "cm": 25.4,
-        "stock": 0
-      },
-      {
-        "label": "UK 8",
-        "eu": "41 ⅔",
-        "uk": "8",
-        "us": "8.5",
-        "cm": 26.2,
-        "stock": 0
-      },
-      {
-        "label": "UK 9",
-        "eu": "43 ⅓",
-        "uk": "9",
-        "us": "9.5",
-        "cm": 27.1,
-        "stock": 0
+        "label": "L",
+        "stock": 1
       }
     ],
-    "retail": {
-      "amount": 110,
-      "currency": "USD",
-      "url": "https://www.adidas.com/",
-      "checkedAt": "2026-12-02"
+    "category": "clothing",
+    "colour": "Black/White",
+    "articleNo": "IC6976",
+    "condition": "New with tags",
+    "description": "🩳 Adidas Train Essentials Woven Training Shorts – Brand New with Tags\n\nBrand new adidas Train Essentials Woven Training Shorts in black, bought in Dubai, still with the original tags.\n\n- Article: IC6976\n- Colour: Black/White\n- Size: L, 7\" inseam\n- Regular fit, elastic waist with inner drawcord, front zip pockets\n- AEROREADY moisture-wicking, 100% recycled polyester\n- Brand new with tags, bought in Dubai\n\n📍 Ratmalana\n\nGenuine buyers only. Feel free to inbox me for more details, pictures or to arrange a viewing.",
+    "quantity": 1,
+    "priceLKR": 8500,
+    "dubai": {
+      "priceAed": 139,
+      "salePriceAed": 69.5,
+      "tagWasAed": 139,
+      "tagNowAed": 79,
+      "note": "Dubai tag: WAS AED 139, NOW AED 79. adidas.ae AED 69.50 (was 139). Decathlon UAE AED 69 (was 139). Amazon.ae Black M AED 88.92 (L unavailable).",
+      "sourceLinks": [
+        "https://www.adidas.ae/en/train-essentials-woven-training-shorts/IC6976.html"
+      ]
     },
-    "priceLKR": 28000,
-    "status": "sold",
-    "addedAt": "2026-11-15",
-    "_seed": true
+    "sriLankaComparisons": [
+      {
+        "label": "Hameedia – same model, IC6979 (blue colourway)",
+        "priceLkr": 13400,
+        "url": "https://hameedia.com/products/train-essentials-woven-training-short"
+      }
+    ]
+  },
+  {
+    "id": "M009",
+    "slug": "tiro-23-league-shorts",
+    "name": "Adidas Tiro 23 League Shorts – Team Navy Blue/White, Size L – Brand New",
+    "status": "available",
+    "addedAt": "2026-12-11",
+    "images": [
+      {
+        "src": "/products/tiro-23-league-shorts/1.webp",
+        "alt": "Adidas Tiro 23 League Shorts – Team Navy Blue/White, Size L – Brand New, photo 1 of 3"
+      },
+      {
+        "src": "/products/tiro-23-league-shorts/2.webp",
+        "alt": "Adidas Tiro 23 League Shorts – Team Navy Blue/White, Size L – Brand New, photo 2 of 3"
+      },
+      {
+        "src": "/products/tiro-23-league-shorts/3.webp",
+        "alt": "Adidas Tiro 23 League Shorts – Team Navy Blue/White, Size L – Brand New, photo 3 of 3"
+      }
+    ],
+    "sizes": [
+      {
+        "label": "L",
+        "stock": 1
+      }
+    ],
+    "category": "clothing",
+    "colour": "Team Navy Blue/White",
+    "articleNo": "IB8081",
+    "condition": "New with tags",
+    "description": "⚽ Adidas Tiro 23 League Shorts – Brand New with Tags\n\nBrand new adidas Tiro 23 League football shorts in navy, bought in Dubai, still with the original tags.\n\n- Article: IB8081\n- Colour: Team Navy Blue/White\n- Size: L\n- Regular fit, mid-rise elastic waist with drawcord\n- 3-Stripes on the side, embroidered logo\n- AEROREADY, 100% recycled polyester\n- Brand new with tags, bought in Dubai\n\n📍 Ratmalana\n\nGenuine buyers only. Feel free to inbox me for more details, pictures or to arrange a viewing.",
+    "quantity": 1,
+    "priceLKR": 9500,
+    "dubai": {
+      "priceAed": 139,
+      "salePriceAed": 108,
+      "note": "Dubai tag price not given. adidas.ae AED 139 full price (unavailable). Noon UAE AED 108 (was 139).",
+      "sourceLinks": [
+        "https://www.adidas.ae/en/tiro-23-league-shorts/IB8081.html",
+        "https://www.noon.com/uae-en/tiro-23-league-shorts/ZD4A6687412F35D798271Z/p/"
+      ]
+    },
+    "sriLankaComparisons": [
+      {
+        "label": "Forza.lk – Tiro 24 shorts (similar, different model)",
+        "priceLkr": 9500,
+        "url": "https://forza.lk/product/adidas-tiro-24-short/"
+      }
+    ]
+  },
+  {
+    "id": "M010",
+    "slug": "aeroready-woven-shorts",
+    "name": "Adidas AEROREADY Designed to Move Woven Sport Shorts – Crew Navy, Size L – Brand New",
+    "status": "available",
+    "addedAt": "2026-12-11",
+    "images": [
+      {
+        "src": "/products/aeroready-woven-shorts/1.webp",
+        "alt": "Adidas AEROREADY Designed to Move Woven Sport Shorts – Crew Navy, Size L – Brand New, photo 1 of 3"
+      },
+      {
+        "src": "/products/aeroready-woven-shorts/2.webp",
+        "alt": "Adidas AEROREADY Designed to Move Woven Sport Shorts – Crew Navy, Size L – Brand New, photo 2 of 3"
+      },
+      {
+        "src": "/products/aeroready-woven-shorts/3.webp",
+        "alt": "Adidas AEROREADY Designed to Move Woven Sport Shorts – Crew Navy, Size L – Brand New, photo 3 of 3"
+      }
+    ],
+    "sizes": [
+      {
+        "label": "L",
+        "stock": 1
+      }
+    ],
+    "category": "clothing",
+    "colour": "Crew Navy",
+    "articleNo": "GT8162",
+    "condition": "New with tags",
+    "description": "🩳 Adidas AEROREADY Designed to Move Woven Sport Shorts – Brand New with Tags\n\nBrand new adidas AEROREADY Designed to Move Woven Sport Shorts in navy, bought in Dubai, still with the original tags.\n\n- Article: GT8162\n- Colour: Crew Navy\n- Size: L\n- Regular fit with mid rise, drawcord on elastic waist, side zip pockets\n- AEROREADY, 100% recycled polyester plain weave\n- Brand new with tags, bought in Dubai\n\n📍 Ratmalana\n\nGenuine buyers only. Feel free to inbox me for more details, pictures or to arrange a viewing.",
+    "quantity": 1,
+    "priceLKR": 9000,
+    "dubai": {
+      "priceAed": 129,
+      "salePriceAed": 89,
+      "tagWasAed": 129,
+      "tagNowAed": 89,
+      "note": "Dubai tag: WAS AED 129, NOW AED 89. adidas.ae AED 129 full price (unavailable). No UAE retailer listing for GT8162 found.",
+      "sourceLinks": [
+        "https://www.adidas.ae/en/aeroready-designed-to-move-woven-sport-shorts/GT8162.html"
+      ]
+    }
+  },
+  {
+    "id": "M011",
+    "slug": "tiro-24-jersey",
+    "name": "Adidas Tiro 24 Jersey – Team Navy Blue/White, Size L – Brand New",
+    "status": "available",
+    "addedAt": "2026-12-11",
+    "images": [
+      {
+        "src": "/products/tiro-24-jersey/1.webp",
+        "alt": "Adidas Tiro 24 Jersey – Team Navy Blue/White, Size L – Brand New, photo 1 of 3"
+      },
+      {
+        "src": "/products/tiro-24-jersey/2.webp",
+        "alt": "Adidas Tiro 24 Jersey – Team Navy Blue/White, Size L – Brand New, photo 2 of 3"
+      },
+      {
+        "src": "/products/tiro-24-jersey/3.webp",
+        "alt": "Adidas Tiro 24 Jersey – Team Navy Blue/White, Size L – Brand New, photo 3 of 3"
+      }
+    ],
+    "sizes": [
+      {
+        "label": "L",
+        "stock": 1
+      }
+    ],
+    "category": "clothing",
+    "gender": "men",
+    "colour": "Team Navy Blue/White",
+    "articleNo": "IS1018",
+    "condition": "New with tags",
+    "description": "⚽ Adidas Tiro 24 Jersey – Brand New with Tags\n\nBrand new adidas Tiro 24 football jersey in navy, bought in Dubai, still with the original tags.\n\n- Article: IS1018\n- Colour: Team Navy Blue/White\n- Size: Men's L\n- Slim fit, ribbed crewneck, droptail hem\n- Floating 3-Stripes on the shoulders, embroidered 3 Bar Logo\n- AEROREADY moisture-wicking, 100% recycled polyester\n- Brand new with tags, bought in Dubai\n\n📍 Ratmalana\n\nGenuine buyers only. Feel free to inbox me for more details, pictures or to arrange a viewing.",
+    "quantity": 1,
+    "priceLKR": 8500,
+    "dubai": {
+      "priceAed": 119,
+      "priceLkr": 10815,
+      "salePriceAed": 79,
+      "tagWasAed": 119,
+      "tagNowAed": 79,
+      "note": "Dubai tag: WAS AED 119, NOW AED 79. adidas.ae full price AED 119 (~LKR 10,815; archived page Jul 2025). UAE retailers only had other Tiro 24 jersey colourways: Noon/Namshi white/black AED 48 (was 119); Amazon.ae IS1019 AED 88.94.",
+      "sourceLinks": [
+        "https://www.adidas.ae/en/tiro-24-jersey/IS1018.html"
+      ]
+    },
+    "sriLankaComparisons": [
+      {
+        "label": "Replica/generic jerseys in SL (range about LKR 1,900–4,000)"
+      },
+      {
+        "label": "Original club jerseys at Cleats.lk (range LKR 5,500–6,150)"
+      }
+    ]
+  },
+  {
+    "id": "M012",
+    "slug": "stadium-3-stripes-tee",
+    "name": "Adidas Stadium 3-Stripes Tee – Women's – Black/Off White, Size M (x2) – Brand New",
+    "status": "available",
+    "addedAt": "2026-12-11",
+    "images": [
+      {
+        "src": "/products/stadium-3-stripes-tee/1.webp",
+        "alt": "Adidas Stadium 3-Stripes Tee – Women's – Black/Off White, Size M (x2) – Brand New, photo 1 of 3"
+      },
+      {
+        "src": "/products/stadium-3-stripes-tee/2.webp",
+        "alt": "Adidas Stadium 3-Stripes Tee – Women's – Black/Off White, Size M (x2) – Brand New, photo 2 of 3"
+      },
+      {
+        "src": "/products/stadium-3-stripes-tee/3.webp",
+        "alt": "Adidas Stadium 3-Stripes Tee – Women's – Black/Off White, Size M (x2) – Brand New, photo 3 of 3"
+      }
+    ],
+    "sizes": [
+      {
+        "label": "M",
+        "stock": 2
+      }
+    ],
+    "category": "clothing",
+    "gender": "women",
+    "colour": "Black/Off White",
+    "articleNo": "JV7009",
+    "condition": "New (tags to confirm)",
+    "description": "👕 Adidas Stadium 3-Stripes Tee – Women's – Brand New\n\nBrand new women's adidas Stadium 3-Stripes Tee in black, size M. Two available, can be sold singly or together.\n\n- Article: JV7009\n- Colour: Black/Off White\n- Size: M\n- Quantity: 2\n- Loose fit, crewneck, 100% cotton single jersey\n- Satin piping and 3-Stripes on the sides\n- Bought in Dubai\n\n📍 Ratmalana\n\nGenuine buyers only. Feel free to inbox me for more details, pictures or to arrange a viewing.",
+    "quantity": 2,
+    "priceLKR": 9500,
+    "bundlePriceLKR": 17000,
+    "dubai": {
+      "priceAed": 169,
+      "priceLkr": 15358,
+      "salePriceAed": 59.15,
+      "salePriceLkr": 5375,
+      "note": "adidas.ae full price AED 169 (~LKR 15,358), on sale AED 59.15 (~LKR 5,375). No UAE retailer listing for JV7009.",
+      "sourceLinks": [
+        "https://www.adidas.ae/en/stadium-3-stripes-tee/JV7009.html",
+        "https://www.adidas.com/us/go/scan/default?productId=JV7009"
+      ]
+    },
+    "sriLankaComparisons": [
+      {
+        "label": "Hameedia – Adidas Women OTR B Tee (similar women's adidas tee)",
+        "priceLkr": 13900,
+        "url": "https://hameedia.com/products/adidas-women-otr-b-tee"
+      },
+      {
+        "label": "Hameedia – AEROREADY Train Essentials Minimal Branding V-Neck Tee (women's)",
+        "priceLkr": 10900,
+        "url": "https://hameedia.com/products/aeroready-train-essentials-minimal-branding-v-neck-tee"
+      }
+    ]
+  },
+  {
+    "id": "FB-ADIZERO-EVO-SL",
+    "slug": "adizero-evo-sl",
+    "name": "ADIDAS ADIZERO EVO SL – ORIGINAL",
+    "status": "available",
+    "addedAt": "2026-12-11",
+    "images": [
+      {
+        "src": "/products/adizero-evo-sl/1.webp",
+        "alt": "ADIDAS ADIZERO EVO SL – ORIGINAL, photo coming soon"
+      }
+    ],
+    "sizes": [],
+    "colour": "White & Black",
+    "priceLKR": 35000
   }
 ]
