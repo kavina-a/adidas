@@ -9,9 +9,9 @@ export interface ResolvedLine {
   /** Quantity after capping to current stock. */
   qty: number;
   maxQty: number;
-  unitPrice: number;
+  unitPrice: number | null;
   unitRetail: number;
-  lineTotal: number;
+  lineTotal: number | null;
 }
 
 export interface StaleLine {
@@ -60,15 +60,16 @@ export function resolveList(
       continue;
     }
     const qty = Math.min(Math.max(1, item.qty), size.stock);
+    const unitPrice = product.priceLKR;
     lines.push({
       item,
       product,
       size,
       qty,
       maxQty: size.stock,
-      unitPrice: product.priceLKR,
+      unitPrice,
       unitRetail: product.price.retailLKR,
-      lineTotal: product.priceLKR * qty,
+      lineTotal: unitPrice != null ? unitPrice * qty : null,
     });
   }
   return { lines, stale };

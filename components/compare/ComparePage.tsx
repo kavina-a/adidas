@@ -10,7 +10,7 @@ import { Skeleton } from "@/components/ui/Skeleton";
 import { cn } from "@/components/ui/cn";
 import { quickAdd, isPurchasable } from "@/lib/actions";
 import { copy } from "@/lib/copy";
-import { formatLKR, sizeHint, titleCaseCondition } from "@/lib/format";
+import { formatAskingPrice, formatLKR, sizeHint, titleCaseCondition } from "@/lib/format";
 import { useHydrated, useStore } from "@/lib/store";
 import { compareStore } from "@/lib/stores";
 import type { CardData } from "@/lib/types";
@@ -41,13 +41,13 @@ export function ComparePage({ cards }: { cards: CardData[] }) {
     const r = copy.compare.rows;
     const text = (key: string, label: string, f: (c: CardData) => string): Row => ({ key, label, cells: items.map(f), raw: items.map(f) });
     return [
-      { key: "price", label: r.price, cells: items.map((c) => <strong key={c.id} className="font-ui text-lg">{formatLKR(c.priceLKR)}</strong>), raw: items.map((c) => String(c.priceLKR)), best: bestIndexes(items.map((c) => c.priceLKR), "min") },
-      text("retail", r.retail, (c) => `${formatLKR(c.price.retailLKR)}`),
+      { key: "price", label: r.price, cells: items.map((c) => <strong key={c.id} className="font-ui text-lg">{formatAskingPrice(c.priceLKR)}</strong>), raw: items.map((c) => String(c.priceLKR ?? "")), best: bestIndexes(items.map((c) => c.priceLKR), "min") },
+      text("retail", r.retail, (c) => (c.price.retailLKR ? formatLKR(c.price.retailLKR) : "")),
       { key: "savingRs", label: r.savingRs, cells: items.map((c) => (c.price.showStrike ? formatLKR(c.price.savingLKR) : "None")), raw: items.map((c) => String(c.price.showStrike ? c.price.savingLKR : 0)), best: bestIndexes(items.map((c) => (c.price.showStrike ? c.price.savingLKR : 0)), "max") },
       { key: "savingPct", label: r.savingPct, cells: items.map((c) => (c.price.showStrike ? `${c.price.savingPct}%` : "None")), raw: items.map((c) => String(c.price.showStrike ? c.price.savingPct : 0)), best: bestIndexes(items.map((c) => (c.price.showStrike ? c.price.savingPct : 0)), "max") },
-      text("condition", r.condition, (c) => titleCaseCondition(c.condition)),
-      text("category", r.category, (c) => `${copy.categories[c.category].label}${c.line ? `, ${c.line}` : ""}`),
-      text("colour", r.colour, (c) => c.colour),
+      text("condition", r.condition, (c) => (c.condition ? titleCaseCondition(c.condition) : "")),
+      text("category", r.category, (c) => (c.category ? `${copy.categories[c.category].label}${c.line ? `, ${c.line}` : ""}` : "")),
+      text("colour", r.colour, (c) => c.colour ?? ""),
       text("sizes", r.sizes, (c) => sizeHint(c.sizes).replace(/^Sizes? /, "") || "None in stock"),
       text("article", r.article, (c) => c.articleNo ?? "Not listed"),
     ];
@@ -112,9 +112,11 @@ export function ComparePage({ cards }: { cards: CardData[] }) {
               <th scope="row" className={th}>{copy.compare.rows.link}</th>
               {items.map((c) => (
                 <td key={c.id} className={td}>
-                  <a href={c.retailUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1 font-ui text-sm font-bold underline underline-offset-4">
-                    adidas.com <ExternalLink size={13} aria-hidden="true" />
-                  </a>
+                  {c.retailUrl ? (
+                    <a href={c.retailUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1 font-ui text-sm font-bold underline underline-offset-4">
+                      {copy.product.checkOriginal} <ExternalLink size={13} aria-hidden="true" />
+                    </a>
+                  ) : null}
                 </td>
               ))}
             </tr>

@@ -40,7 +40,7 @@ Re-check official prices every month: the build warns about prices checked more 
 - [ ] Set your real store name, `whatsappNumber`, reply time, owner name and photo (`siteConfig.owner`)
 - [ ] Set real `fxRates`, delivery fees, payment text, policies; then set `needsOwnerReview: false`
 - [ ] Confirm the size guide in `lib/sizeGuide.ts`
-- [ ] Import your real products (`--drop-seed`), with real `retail.url`, `articleNo` and `checkedAt`
+- [x] Import your real products (`npm run ingest`), with Dubai prices and comparisons where known
 - [ ] Replace `public/icons/icon-192.png` and `icon-512.png` with your logo
 - [ ] Set `claimGenuine: true` only if every item is genuine and you can show proof
 - [ ] `npm run check`, then deploy with `SITE_MODE=production`

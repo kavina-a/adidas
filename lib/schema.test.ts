@@ -2,43 +2,64 @@ import { describe, expect, it } from "vitest";
 import raw from "@/data/products.json";
 import { isAdidasHost, validateProducts } from "./schema";
 
-const good = () => structuredClone((raw as unknown[])[0]) as Record<string, unknown>;
+function sample(): Record<string, unknown> {
+  return {
+    id: "M006",
+    slug: "supernova-comfortglide",
+    name: "Adidas Supernova Comfortglide",
+    category: "shoes",
+    colour: "Carbon / Core Black",
+    condition: "New with tags",
+    description: "Brand new adidas running shoes, never worn, still with the original tags.",
+    images: [{ src: "/products/supernova-comfortglide/1.webp", alt: "Supernova photo 1" }],
+    sizes: [{ label: "UK 7.5", stock: 1 }],
+    priceLKR: 25000,
+    status: "available",
+    addedAt: "2026-12-11",
+  };
+}
 
-describe("seed data", () => {
-  it("is valid and entirely flagged as seed", () => {
+describe("catalogue", () => {
+  it("is valid, has nine real products, and no demo seed items", () => {
     const { products, errors } = validateProducts(raw);
     expect(errors).toEqual([]);
-    expect(products).toHaveLength(14);
-    expect(products.every((p) => p._seed === true)).toBe(true);
+    expect(products).toHaveLength(9);
+    expect(products.every((p) => !p._seed)).toBe(true);
+    expect(new Set(products.map((p) => p.id))).toEqual(
+      new Set(["M003", "M006", "M007", "M008", "M009", "M010", "M011", "M012", "FB-ADIZERO-EVO-SL"]),
+    );
   });
-  it("covers the cases the spec asks for", () => {
+
+  it("keeps gaps instead of inventing data", () => {
     const { products } = validateProducts(raw);
-    expect(products.filter((p) => p.status === "reserved")).toHaveLength(2);
-    expect(products.filter((p) => p.status === "sold")).toHaveLength(1);
-    expect(products.some((p) => p.sizes.reduce((s, x) => s + x.stock, 0) === 1)).toBe(true);
-    expect(new Set(products.map((p) => p.category))).toEqual(new Set(["shoes", "clothing", "bags", "accessories"]));
+    const ultrabounce = products.find((p) => p.id === "M003")!;
+    expect(ultrabounce.priceLKR).toBeNull();
+    const adizero = products.find((p) => p.id === "FB-ADIZERO-EVO-SL")!;
+    expect(adizero.articleNo).toBeUndefined();
+    expect(adizero.category).toBeUndefined();
+    expect(adizero.description).toBeUndefined();
+    expect(adizero.images).toHaveLength(1);
+    const pair = products.find((p) => p.id === "M012")!;
+    expect(pair.quantity).toBe(2);
+    expect(pair.bundlePriceLKR).toBe(17000);
+    expect(pair.priceLKR).toBe(9500);
   });
 });
 
 describe("validation errors name the product and the field", () => {
   it("catches a bad stock number", () => {
-    const p = good();
-    (p.sizes as { stock: unknown }[])[2].stock = "lots";
+    const p = sample();
+    (p.sizes as { stock: unknown }[])[0].stock = "lots";
     const { errors } = validateProducts([p]);
-    expect(errors.join("\n")).toMatch(/Product "samba-og-cloud-white" → sizes\[2\]\.stock:/);
+    expect(errors.join("\n")).toMatch(/Product "supernova-comfortglide" → sizes\[0\]\.stock:/);
   });
   it("rejects hotlinked images", () => {
-    const p = good();
+    const p = sample();
     (p.images as { src: string }[])[0].src = "https://www.adidas.com/img.jpg";
     expect(validateProducts([p]).errors.join("\n")).toMatch(/images\[0\]\.src: must be a local path/);
   });
-  it("rejects a non-Adidas official link", () => {
-    const p = good();
-    (p.retail as { url: string }).url = "https://example.com/shoe";
-    expect(validateProducts([p]).errors.join("\n")).toMatch(/retail\.url: must be an adidas/);
-  });
   it("rejects fractional rupees and unknown categories", () => {
-    const p = good();
+    const p = sample();
     p.priceLKR = 24500.5;
     p.category = "hats";
     const e = validateProducts([p]).errors.join("\n");
@@ -46,17 +67,27 @@ describe("validation errors name the product and the field", () => {
     expect(e).toMatch(/category/);
   });
   it("rejects duplicate slugs and sizes", () => {
-    const a = good();
+    const a = sample();
     const dup = validateProducts([a, structuredClone(a)]);
-    expect(dup.errors.join("\n")).toMatch(/slug: "samba-og-cloud-white" is already used/);
-    const b = good();
-    (b.sizes as { label: string }[])[1].label = "UK 5";
+    expect(dup.errors.join("\n")).toMatch(/slug: "supernova-comfortglide" is already used/);
+    const b = sample();
+    (b.sizes as { label: string; stock: number }[]).push({ label: "UK 7.5", stock: 1 });
     expect(validateProducts([b]).errors.join("\n")).toMatch(/sizes: size labels must be unique/);
   });
+  it("accepts a missing asking price, category, colour and size", () => {
+    const p = sample();
+    p.priceLKR = null;
+    delete p.category;
+    delete p.colour;
+    p.sizes = [];
+    const r = validateProducts([p]);
+    expect(r.errors).toEqual([]);
+    expect(r.products[0].priceLKR).toBeNull();
+  });
   it("accepts numeric size conversions from a spreadsheet or bot", () => {
-    const p = good();
+    const p = sample();
     (p.sizes as { eu: unknown; uk: unknown }[])[0].eu = 38;
-    (p.sizes as { eu: unknown; uk: unknown }[])[0].uk = 5;
+    (p.sizes as { eu: unknown; uk: unknown }[])[0].uk = 7.5;
     const r = validateProducts([p]);
     expect(r.errors).toEqual([]);
     expect(r.products[0].sizes[0].eu).toBe("38");
@@ -74,6 +105,7 @@ describe("isAdidasHost", () => {
     expect(isAdidasHost("https://www.adidas.com/us/samba")).toBe(true);
     expect(isAdidasHost("https://www.adidas.co.uk/x")).toBe(true);
     expect(isAdidasHost("https://shop.adidas.in/x")).toBe(true);
+    expect(isAdidasHost("https://www.adidas.ae/en/x")).toBe(true);
     expect(isAdidasHost("https://adidas.com.evil.com/x")).toBe(false);
     expect(isAdidasHost("https://notadidas.com/x")).toBe(false);
     expect(isAdidasHost("not a url")).toBe(false);

@@ -16,13 +16,8 @@ for (const p of products) {
   for (const img of p.images) {
     if (!existsSync(path.join(root, "public", img.src))) problems.push(`Product "${p.slug}" → image file missing: public${img.src}`);
   }
-  const age = (Date.now() - Date.parse(p.retail.checkedAt)) / 86_400_000;
-  if (age > siteConfig.priceStaleDays) warnings.push(`"${p.slug}": official price checked ${Math.floor(age)} days ago. Re-check it.`);
+  if (p.priceLKR == null) warnings.push(`"${p.slug}": no asking price (shown as Price on request).`);
 }
-const homepageUrls = products.filter((p) => /^https:\/\/www\.adidas\.com\/?$/.test(p.retail.url)).length;
-if (homepageUrls) warnings.push(`${homepageUrls} products still link to the adidas.com homepage instead of their own Adidas page.`);
-const todoArticles = products.filter((p) => p.articleNo?.startsWith("TODO")).length;
-if (todoArticles) warnings.push(`${todoArticles} products have a TODO article number.`);
 if (products.some((p) => p._seed)) warnings.push(`${products.filter((p) => p._seed).length} demo (_seed) products present. They must go before launch.`);
 if (siteConfig.whatsappNumber === siteConfig.whatsappPlaceholder) warnings.push("whatsappNumber in site.config.ts is still the placeholder.");
 if (!siteConfig.claimGenuine) warnings.push("claimGenuine is false, so the site makes no 'genuine' claim. Set it true only once you can prove it.");

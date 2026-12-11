@@ -3,14 +3,16 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Disclaimer } from "@/components/layout/Footer";
 import { PriceBlock } from "@/components/product/PriceBlock";
+import { ProductFacts } from "@/components/product/ProductFacts";
 import { ProductGallery } from "@/components/product/ProductGallery";
 import { ProductRow } from "@/components/product/ProductGrid";
+import { ProductLinks } from "@/components/product/ProductLinks";
 import { ProductPurchase } from "@/components/product/ProductPurchase";
 import { TrackView } from "@/components/product/TrackView";
 import { Tag } from "@/components/ui/Badge";
 import { getBlur, getProduct, getProducts, getRelated, toCardData } from "@/lib/catalog";
 import { copy } from "@/lib/copy";
-import { formatLKR, titleCaseCondition } from "@/lib/format";
+import { conditionBlurb, formatAskingPrice, formatLKR, titleCaseCondition } from "@/lib/format";
 import { siteConfig } from "@/site.config";
 
 export const dynamicParams = false;
@@ -25,14 +27,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = getProduct(slug);
   if (!p) return {};
   const c = toCardData(p);
-  const saving = c.price.showStrike ? ` Save ${formatLKR(c.price.savingLKR)} vs Adidas.` : "";
-  const title = `Adidas ${p.name}, ${p.colour}`;
-  const description = `${formatLKR(p.priceLKR)}.${saving} ${p.description}`.slice(0, 200);
+  const saving = c.price.showStrike ? ` Save ${formatLKR(c.price.savingLKR)} vs the Dubai price.` : "";
+  const title = p.colour ? `Adidas ${p.name}, ${p.colour}` : `Adidas ${p.name}`;
+  const description = `${formatAskingPrice(p.priceLKR ?? null)}.${saving} ${p.description ?? ""}`.slice(0, 200);
   return {
     title,
     description,
     alternates: { canonical: `/product/${slug}` },
-    openGraph: { title: `${title} | ${formatLKR(p.priceLKR)}`, description, type: "website", url: `/product/${slug}` },
+    openGraph: { title: `${title} | ${formatAskingPrice(p.priceLKR ?? null)}`, description, type: "website", url: `/product/${slug}` },
     robots: p._seed ? { index: false } : undefined,
   };
 }
@@ -48,26 +50,40 @@ export default async function ProductPage({ params }: Props) {
   const base = siteConfig.siteUrl.replace(/\/+$/, "");
   const related = getRelated(slug);
   const sold = c.status === "sold";
+  const conditionExtra = p.condition ? conditionBlurb(p.condition, copy.product.conditionText) : undefined;
+
+  const offer =
+    p.priceLKR != null
+      ? {
+          "@type": "Offer",
+          url: `${base}/product/${p.slug}`,
+          priceCurrency: "LKR",
+          price: p.priceLKR,
+          availability: sold
+            ? "https://schema.org/SoldOut"
+            : c.status === "reserved"
+              ? "https://schema.org/LimitedAvailability"
+              : "https://schema.org/InStock",
+          seller: { "@type": "Organization", name: siteConfig.storeName },
+        }
+      : undefined;
 
   const jsonLd = [
     {
       "@context": "https://schema.org",
       "@type": "Product",
-      name: `Adidas ${p.name}`,
+      name: p.name,
       description: p.description,
       sku: p.articleNo ?? p.id,
       color: p.colour,
       brand: { "@type": "Brand", name: "Adidas" },
       image: p.images.map((i) => `${base}${i.src}`),
-      itemCondition: p.condition === "like-new" ? "https://schema.org/UsedCondition" : "https://schema.org/NewCondition",
-      offers: {
-        "@type": "Offer",
-        url: `${base}/product/${p.slug}`,
-        priceCurrency: "LKR",
-        price: p.priceLKR,
-        availability: sold ? "https://schema.org/SoldOut" : c.status === "reserved" ? "https://schema.org/LimitedAvailability" : "https://schema.org/InStock",
-        seller: { "@type": "Organization", name: siteConfig.storeName },
-      },
+      itemCondition: p.condition?.toLowerCase().includes("new")
+        ? "https://schema.org/NewCondition"
+        : p.condition
+          ? "https://schema.org/UsedCondition"
+          : undefined,
+      offers: offer,
     },
     {
       "@context": "https://schema.org",
@@ -75,8 +91,10 @@ export default async function ProductPage({ params }: Props) {
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "Home", item: base },
         { "@type": "ListItem", position: 2, name: "Shop", item: `${base}/shop` },
-        { "@type": "ListItem", position: 3, name: copy.categories[p.category].label, item: `${base}/shop?cat=${p.category}` },
-        { "@type": "ListItem", position: 4, name: p.name, item: `${base}/product/${p.slug}` },
+        ...(p.category
+          ? [{ "@type": "ListItem", position: 3, name: copy.categories[p.category].label, item: `${base}/shop?cat=${p.category}` }]
+          : []),
+        { "@type": "ListItem", position: p.category ? 4 : 3, name: p.name, item: `${base}/product/${p.slug}` },
       ],
     },
   ];
@@ -91,8 +109,16 @@ export default async function ProductPage({ params }: Props) {
           <li><Link href="/" className="underline-offset-2 hover:underline">Home</Link></li>
           <li aria-hidden="true">/</li>
           <li><Link href="/shop" className="underline-offset-2 hover:underline">Shop</Link></li>
-          <li aria-hidden="true">/</li>
-          <li><Link href={`/shop?cat=${p.category}`} className="underline-offset-2 hover:underline">{copy.categories[p.category].label}</Link></li>
+          {p.category ? (
+            <>
+              <li aria-hidden="true">/</li>
+              <li>
+                <Link href={`/shop?cat=${p.category}`} className="underline-offset-2 hover:underline">
+                  {copy.categories[p.category].label}
+                </Link>
+              </li>
+            </>
+          ) : null}
         </ol>
       </nav>
 
@@ -106,35 +132,60 @@ export default async function ProductPage({ params }: Props) {
         <div className="space-y-6">
           <header>
             <div className="flex flex-wrap items-center gap-2">
-              <Tag tone="light">{titleCaseCondition(p.condition)}</Tag>
+              {p.condition ? <Tag tone="light">{titleCaseCondition(p.condition)}</Tag> : null}
               {p.line ? <Tag tone="light">{p.line}</Tag> : null}
               {p._seed ? <Tag tone="warn">DEMO ITEM</Tag> : null}
             </div>
             <h1 className="mt-3 font-condensed text-5xl leading-[0.95] md:text-6xl">{p.name}</h1>
-            <p className="mt-1 text-[15px] text-muted">
-              {p.colour}
-              {p.articleNo ? <> · {copy.product.article} <span className="font-ui font-bold text-ink">{p.articleNo}</span></> : null}
-            </p>
+            {p.colour || p.articleNo ? (
+              <p className="mt-1 text-[15px] text-muted">
+                {p.colour}
+                {p.colour && p.articleNo ? " · " : null}
+                {p.articleNo ? (
+                  <>
+                    {copy.product.article} <span className="font-ui font-bold text-ink">{p.articleNo}</span>
+                  </>
+                ) : null}
+              </p>
+            ) : null}
           </header>
 
-          <PriceBlock priceLKR={p.priceLKR} price={c.price} retail={p.retail} sold={sold} />
+          <PriceBlock priceLKR={p.priceLKR ?? null} bundlePriceLKR={p.bundlePriceLKR} price={c.price} dubai={p.dubai} sold={sold} />
 
-          <ProductPurchase product={c} retailUrl={p.retail.url} />
+          <ProductFacts product={p} />
+
+          <ProductPurchase product={c} retailUrl={c.retailUrl} />
+
+          <ProductLinks product={p} />
 
           <div className="space-y-2.5">
-            <details className={ACCORDION} open>
-              <summary className={SUMMARY}>{copy.product.accordion.description}<span aria-hidden="true" className="text-xl transition group-open:rotate-45">+</span></summary>
-              <p className="px-5 pb-5 text-[15px] leading-relaxed">{p.description}</p>
-            </details>
+            {p.description ? (
+              <details className={ACCORDION} open>
+                <summary className={SUMMARY}>
+                  {copy.product.accordion.description}
+                  <span aria-hidden="true" className="text-xl transition group-open:rotate-45">+</span>
+                </summary>
+                <p className="whitespace-pre-line px-5 pb-5 text-[15px] leading-relaxed">{p.description}</p>
+              </details>
+            ) : null}
+            {p.condition ? (
+              <details className={ACCORDION}>
+                <summary className={SUMMARY}>
+                  {copy.product.accordion.condition}
+                  <span aria-hidden="true" className="text-xl transition group-open:rotate-45">+</span>
+                </summary>
+                <p className="px-5 pb-5 text-[15px] leading-relaxed">
+                  <strong>{titleCaseCondition(p.condition)}.</strong>
+                  {conditionExtra ? ` ${conditionExtra}` : null}
+                  {siteConfig.claimGenuine ? <> {siteConfig.genuineProof.join(". ")}.</> : null}
+                </p>
+              </details>
+            ) : null}
             <details className={ACCORDION}>
-              <summary className={SUMMARY}>{copy.product.accordion.condition}<span aria-hidden="true" className="text-xl transition group-open:rotate-45">+</span></summary>
-              <p className="px-5 pb-5 text-[15px] leading-relaxed">
-                <strong>{titleCaseCondition(p.condition)}.</strong> {copy.product.conditionText[p.condition]}
-                {siteConfig.claimGenuine ? <> {siteConfig.genuineProof.join(". ")}.</> : null}
-              </p>
-            </details>
-            <details className={ACCORDION}>
-              <summary className={SUMMARY}>{copy.product.accordion.delivery}<span aria-hidden="true" className="text-xl transition group-open:rotate-45">+</span></summary>
+              <summary className={SUMMARY}>
+                {copy.product.accordion.delivery}
+                <span aria-hidden="true" className="text-xl transition group-open:rotate-45">+</span>
+              </summary>
               <ul className="space-y-1 px-5 pb-5 text-[15px]">
                 <li>{siteConfig.delivery.colombo.label}: {formatLKR(siteConfig.delivery.colombo.fee)}, {siteConfig.delivery.colombo.days}</li>
                 <li>{siteConfig.delivery.island.label}: {formatLKR(siteConfig.delivery.island.fee)}, {siteConfig.delivery.island.days}</li>
@@ -142,7 +193,10 @@ export default async function ProductPage({ params }: Props) {
               </ul>
             </details>
             <details className={ACCORDION}>
-              <summary className={SUMMARY}>{copy.product.accordion.returns}<span aria-hidden="true" className="text-xl transition group-open:rotate-45">+</span></summary>
+              <summary className={SUMMARY}>
+                {copy.product.accordion.returns}
+                <span aria-hidden="true" className="text-xl transition group-open:rotate-45">+</span>
+              </summary>
               <p className="px-5 pb-5 text-[15px] leading-relaxed">{siteConfig.policies.returns} {siteConfig.policies.exchange}</p>
             </details>
           </div>

@@ -35,7 +35,8 @@ export function SizePicker({
               disabled={out}
               onClick={() => onChange(s.label)}
               className={cn(
-                "relative grid h-14 min-w-14 place-items-center rounded-pill border-2 px-3.5 font-ui text-[15px] font-bold transition active:scale-95",
+                "relative grid min-h-14 min-w-14 place-items-center rounded-pill border-2 px-3.5 py-2 font-ui text-[15px] font-bold transition active:scale-95",
+                s.label.length > 12 && "max-w-full text-left leading-tight",
                 selected ? "border-ink bg-ink text-white" : "border-line bg-white text-ink hover:border-ink",
                 out && "cursor-not-allowed border-line bg-canvas text-muted line-through decoration-2 opacity-60",
               )}

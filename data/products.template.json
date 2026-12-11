@@ -17,13 +17,13 @@
       { "label": "UK 7", "uk": "7", "eu": "40 ⅔", "us": "7.5", "cm": 25.4, "stock": 1 },
       { "label": "UK 8", "uk": "8", "eu": "42", "us": "8.5", "cm": 26.2, "stock": 2 }
     ],
-    "retail": {
-      "amount": 100,
-      "currency": "USD",
-      "url": "https://www.adidas.com/us/samba-og-shoes/IE3437.html",
-      "checkedAt": "2026-12-11"
-    },
     "priceLKR": 24500,
+    "dubai": {
+      "priceAed": 549,
+      "priceLkr": 50000,
+      "salePriceAed": 274.5,
+      "sourceLinks": ["https://www.adidas.ae/en/samba-og-shoes/IE3437.html"]
+    },
     "status": "available",
     "addedAt": "2026-12-11",
     "tags": ["terrace", "classic"]

@@ -12,26 +12,29 @@ export interface CardSize {
 
 /**
  * The lean, serialisable shape the browser needs. Prices are computed on the
- * server from site.config.ts, so client code never needs FX rates.
+ * server from known LKR figures only — we never invent a conversion.
  */
 export interface CardData {
   id: string;
   slug: string;
   name: string;
-  category: Category;
-  gender: Gender;
+  category?: Category;
+  gender?: Gender;
   line?: string;
-  colour: string;
+  colour?: string;
   articleNo?: string;
-  condition: Condition;
+  condition?: string;
   cover: { src: string; alt: string; blur?: string };
   sizes: CardSize[];
-  priceLKR: number;
-  retailCurrency: Currency;
-  /** Link to the official Adidas page for this item. */
-  retailUrl: string;
+  quantity?: number;
+  /** Null when the owner has not set an asking price. */
+  priceLKR: number | null;
+  bundlePriceLKR?: number;
+  retailCurrency?: Currency;
+  /** First adidas.* link, if the listing has one. */
+  retailUrl?: string;
   price: PriceInfo;
-  /** Effective status: "sold" whenever every size has zero stock. */
+  /** Effective status: "sold" whenever every listed size has zero stock. */
   status: Status;
   featured: boolean;
   addedAt: string;
@@ -55,10 +58,10 @@ export interface ListProduct {
   id: string;
   slug: string;
   name: string;
-  colour: string;
+  colour?: string;
   status: Status;
   sizes: CardSize[];
-  priceLKR: number;
+  priceLKR: number | null;
   cover: { src: string; alt: string };
   price: { retailLKR: number; showStrike: boolean };
 }
@@ -76,3 +79,5 @@ export function toListProduct(c: CardData): ListProduct {
     price: { retailLKR: c.price.retailLKR, showStrike: c.price.showStrike },
   };
 }
+
+export type { Condition };

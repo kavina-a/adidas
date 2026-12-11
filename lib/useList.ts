@@ -42,7 +42,11 @@ export function useListSummary(): ListSummary {
   const { byId } = useCatalog();
   return useMemo(() => {
     const { lines, stale } = resolveList(items, byId);
-    const { total, saved } = sumLines(lines.map((l) => ({ qty: l.qty, priceLKR: l.unitPrice, retailLKR: l.unitRetail })));
+    const { total, saved } = sumLines(
+      lines
+        .filter((l) => l.unitPrice != null)
+        .map((l) => ({ qty: l.qty, priceLKR: l.unitPrice as number, retailLKR: l.unitRetail })),
+    );
     const plan = planMessages({
       number: siteConfig.whatsappNumber,
       storeName: siteConfig.storeName,

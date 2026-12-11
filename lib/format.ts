@@ -2,6 +2,8 @@ import type { Currency } from "./schema";
 
 const SYMBOLS: Record<Currency, string> = { LKR: "Rs", USD: "$", GBP: "£", EUR: "€", INR: "₹" };
 
+export const PRICE_ON_REQUEST = "Price on request";
+
 /** Deterministic thousands grouping (same on server and client, so no hydration drift). */
 function group(n: number): string {
   const rounded = Math.round(Math.abs(n));
@@ -11,6 +13,19 @@ function group(n: number): string {
 /** Rs 24,500 — no decimals. */
 export function formatLKR(amount: number): string {
   return `${amount < 0 ? "-" : ""}Rs ${group(amount)}`;
+}
+
+/** Our asking price, or "Price on request" when none is set. Never invents a figure. */
+export function formatAskingPrice(amount: number | null | undefined): string {
+  if (amount == null) return PRICE_ON_REQUEST;
+  return formatLKR(amount);
+}
+
+/** AED 549, or AED 274.50 when the source has fils. */
+export function formatAED(amount: number): string {
+  const hasDecimals = Math.abs(amount % 1) > 0.0001;
+  const body = hasDecimals ? amount.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ",") : group(amount);
+  return `AED ${body}`;
 }
 
 /** Any supported currency in its own style: $100, £90, €60, ₹3,999, Rs 5,000. */
@@ -81,4 +96,13 @@ export function titleCaseCondition(c: string): string {
   return (
     { "new-with-tags": "New with tags", "new-no-tags": "New, no tags", "like-new": "Like new" } as Record<string, string>
   )[c] ?? c;
+}
+
+/** Known canned explanations only. Unknown wording is shown as written, never rewritten. */
+export function conditionBlurb(condition: string, text: Record<string, string>): string | undefined {
+  const key = condition.toLowerCase().replace(/\s+/g, "-");
+  if (key === "new-with-tags" || condition === "New with tags") return text["new-with-tags"];
+  if (key === "new-no-tags") return text["new-no-tags"];
+  if (key === "like-new") return text["like-new"];
+  return undefined;
 }

@@ -52,16 +52,18 @@ function SecondaryActions({
   onShare,
 }: {
   p: CardData;
-  retailUrl: string;
+  retailUrl?: string;
   saved: boolean;
   comparing: boolean;
   onShare: () => void;
 }) {
   return (
     <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-      <ButtonLink href={retailUrl} external variant="secondary" size="sm" className="col-span-2 sm:col-span-1">
-        <ExternalLink size={16} aria-hidden="true" /> <span className="truncate">{copy.product.viewOnAdidas}</span>
-      </ButtonLink>
+      {retailUrl ? (
+        <ButtonLink href={retailUrl} external variant="secondary" size="sm" className="col-span-2 sm:col-span-1">
+          <ExternalLink size={16} aria-hidden="true" /> <span className="truncate">{copy.product.checkOriginal}</span>
+        </ButtonLink>
+      ) : null}
       <Button variant="secondary" size="sm" aria-pressed={saved} onClick={() => toggleSaved(p)}>
         <Heart size={16} aria-hidden="true" fill={saved ? "currentColor" : "none"} />
         {saved ? copy.product.saved : copy.product.save}
@@ -78,7 +80,7 @@ function SecondaryActions({
   );
 }
 
-export function ProductPurchase({ product: p, retailUrl }: { product: CardData; retailUrl: string }) {
+export function ProductPurchase({ product: p, retailUrl }: { product: CardData; retailUrl?: string }) {
   const [size, setSize] = useState<string | null>(() => {
     const open = p.sizes.filter((s) => s.stock > 0);
     return open.length === 1 ? open[0].label : null;
@@ -108,7 +110,7 @@ export function ProductPurchase({ product: p, retailUrl }: { product: CardData; 
           qty: qtyShown,
           unitPrice: p.priceLKR,
           unitRetail: p.price.retailLKR,
-          showRetail: p.price.showStrike,
+          showRetail: p.price.showStrike && p.priceLKR != null,
         },
       ],
     });
@@ -153,7 +155,7 @@ export function ProductPurchase({ product: p, retailUrl }: { product: CardData; 
           <p className="font-condensed text-3xl leading-none">{sold ? copy.product.soldTitle : copy.product.reservedTitle}</p>
           <p className="mt-2 text-sm text-white/80">{sold ? copy.product.soldBody : copy.product.reservedBody}</p>
           <a
-            href={enquiryUrl(sold ? `something like the ${p.name} (${p.colour})` : `the ${p.name} (${p.colour}), if it becomes available`)}
+            href={enquiryUrl(sold ? `something like the ${p.name}` : `the ${p.name}, if it becomes available`)}
             target="_blank"
             rel="noopener noreferrer"
             className={buttonClasses({ variant: "whatsapp", full: true, className: "mt-4" })}
@@ -168,27 +170,30 @@ export function ProductPurchase({ product: p, retailUrl }: { product: CardData; 
 
   return (
     <div className="space-y-5">
-      <div ref={pickerRef}>
-        <div className="mb-2 flex items-center justify-between">
-          <h2 className="font-ui text-sm font-extrabold uppercase tracking-wider">{copy.product.size}</h2>
-          <SizeGuideButton />
+      {p.sizes.length > 0 ? (
+        <div ref={pickerRef}>
+          <div className="mb-2 flex items-center justify-between">
+            <h2 className="font-ui text-sm font-extrabold uppercase tracking-wider">{copy.product.size}</h2>
+            <SizeGuideButton />
+          </div>
+          <SizePicker sizes={p.sizes} value={size} onChange={(s) => { setSize(s); setQty(1); }} />
         </div>
-        <SizePicker sizes={p.sizes} value={size} onChange={(s) => { setSize(s); setQty(1); }} />
-      </div>
+      ) : null}
 
-      {/* Desktop: quantity + both main buttons inline. */}
-      <div className="hidden items-center gap-3 md:flex">
-        <QtyStepper value={qtyShown} max={maxQty} onChange={setQty} />
-        <Button size="lg" className="flex-1" onClick={onAdd} data-testid="add-to-list">
-          <AddIcon size={18} aria-hidden="true" /> {addLabel}
-        </Button>
-      </div>
+      {purchasable ? (
+        <div className="hidden items-center gap-3 md:flex">
+          <QtyStepper value={qtyShown} max={maxQty} onChange={setQty} />
+          <Button size="lg" className="flex-1" onClick={onAdd} data-testid="add-to-list">
+            <AddIcon size={18} aria-hidden="true" /> {addLabel}
+          </Button>
+        </div>
+      ) : null}
       <a
         href={askUrl}
         target="_blank"
         rel="noopener noreferrer"
         data-testid="ask-whatsapp"
-        onClick={() => track("whatsapp_click", { items: 1, total: p.priceLKR * qtyShown })}
+        onClick={() => track("whatsapp_click", { items: 1, total: (p.priceLKR ?? 0) * qtyShown })}
         className={buttonClasses({ variant: "whatsapp", size: "lg", full: true })}
       >
         <WhatsAppIcon /> {copy.product.askWhatsApp}
@@ -196,36 +201,37 @@ export function ProductPurchase({ product: p, retailUrl }: { product: CardData; 
 
       <SecondaryActions p={p} retailUrl={retailUrl} saved={saved} comparing={comparing} onShare={onShare} />
 
-      {/* Phone: sticky dark pill with the stepper and the main button (reference 1). */}
-      <ActionBar>
-        <div className="mx-auto flex max-w-xl items-center gap-2">
-          <div className="flex flex-1 items-center justify-between gap-1 rounded-pill bg-ink p-1.5 ring-2 ring-ink">
-            <QtyStepper value={qtyShown} max={maxQty} onChange={setQty} tone="dark" />
-            <button
-              type="button"
-              onClick={onAdd}
-              data-testid="add-to-list-mobile"
-              className={cn(
-                "inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-pill bg-white px-4 font-ui text-[15px] font-bold text-ink transition active:scale-[0.97]",
-                !size && "bg-accent-3",
-              )}
+      {purchasable ? (
+        <ActionBar>
+          <div className="mx-auto flex max-w-xl items-center gap-2">
+            <div className="flex flex-1 items-center justify-between gap-1 rounded-pill bg-ink p-1.5 ring-2 ring-ink">
+              <QtyStepper value={qtyShown} max={maxQty} onChange={setQty} tone="dark" />
+              <button
+                type="button"
+                onClick={onAdd}
+                data-testid="add-to-list-mobile"
+                className={cn(
+                  "inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-pill bg-white px-4 font-ui text-[15px] font-bold text-ink transition active:scale-[0.97]",
+                  !size && "bg-accent-3",
+                )}
+              >
+                <AddIcon size={18} aria-hidden="true" />
+                {addLabel}
+              </button>
+            </div>
+            <a
+              href={askUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={copy.product.askWhatsApp}
+              onClick={() => track("whatsapp_click", { items: 1, total: (p.priceLKR ?? 0) * qtyShown })}
+              className="grid size-[3.75rem] shrink-0 place-items-center rounded-pill bg-[#25d366] text-ink transition active:scale-95"
             >
-              <AddIcon size={18} aria-hidden="true" />
-              {addLabel}
-            </button>
+              <WhatsAppIcon width={26} height={26} />
+            </a>
           </div>
-          <a
-            href={askUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={copy.product.askWhatsApp}
-            onClick={() => track("whatsapp_click", { items: 1, total: p.priceLKR * qtyShown })}
-            className="grid size-[3.75rem] shrink-0 place-items-center rounded-pill bg-[#25d366] text-ink transition active:scale-95"
-          >
-            <WhatsAppIcon width={26} height={26} />
-          </a>
-        </div>
-      </ActionBar>
+        </ActionBar>
+      ) : null}
     </div>
   );
 }

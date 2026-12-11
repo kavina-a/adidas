@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/Button";
 import { Sheet } from "@/components/ui/Sheet";
 import { addSizeToList } from "@/lib/actions";
 import { copy } from "@/lib/copy";
-import { formatLKR } from "@/lib/format";
+import { formatAskingPrice } from "@/lib/format";
 import { closeSizeSheet } from "@/lib/stores";
 
 /** Opens from a card's Add button when more than one size is in stock. */
@@ -41,7 +41,7 @@ export function SizeSheet({ productId }: { productId: string }) {
         </div>
         <div className="min-w-0">
           <p className="truncate font-condensed text-2xl leading-none">{p.name}</p>
-          <p className="mt-1 font-ui text-base font-extrabold">{formatLKR(p.priceLKR)}</p>
+          <p className="mt-1 font-ui text-base font-extrabold">{formatAskingPrice(p.priceLKR)}</p>
         </div>
       </div>
       <SizePicker sizes={p.sizes} value={size} onChange={setSize} />

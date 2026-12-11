@@ -15,7 +15,7 @@ const force = process.argv.includes("--force");
 const products = JSON.parse(readFileSync(path.join(root, "data/products.json"), "utf8")) as {
   slug: string;
   name: string;
-  colour: string;
+  colour?: string;
   _seed?: boolean;
   images: { src: string }[];
 }[];
@@ -57,15 +57,34 @@ function tile(name: string, colour: string, slug: string, n: number): string {
 </svg>`;
 }
 
+function cleanPlaceholder(name: string): string {
+  const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  const words = name.toUpperCase().split(/\s+/).filter(Boolean);
+  const lines: string[] = [];
+  for (const w of words) {
+    if (lines.length && (lines[lines.length - 1] + " " + w).length <= 14) lines[lines.length - 1] += " " + w;
+    else lines.push(w);
+  }
+  const text = lines
+    .slice(0, 6)
+    .map((l, i) => `<text x="64" y="${380 + i * 90}" font-size="72" font-weight="800" fill="#c6d87d" font-family="Impact, 'Arial Narrow', Arial, sans-serif">${esc(l)}</text>`)
+    .join("");
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000">
+  <rect width="800" height="1000" fill="#0f1a1a"/>
+  <rect x="48" y="48" width="120" height="8" fill="#c6d87d"/>
+  ${text}
+</svg>`;
+}
+
 async function main() {
   let made = 0;
   for (const p of products) {
-    if (!p._seed) continue;
     for (const [i, img] of p.images.entries()) {
       const file = path.join(root, "public", img.src);
       if (existsSync(file) && !force) continue;
       mkdirSync(path.dirname(file), { recursive: true });
-      await sharp(Buffer.from(tile(p.name, p.colour, p.slug, i + 1))).webp({ quality: 72 }).toFile(file);
+      const svg = p._seed ? tile(p.name, p.colour ?? "", p.slug, i + 1) : cleanPlaceholder(p.name);
+      await sharp(Buffer.from(svg)).webp({ quality: 72 }).toFile(file);
       made++;
     }
   }

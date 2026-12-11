@@ -46,7 +46,7 @@ export default function Page() {
       <section className="mt-4 rounded-card bg-ink p-5 text-white" aria-labelledby="disc-h">
         <h2 id="disc-h" className="font-condensed text-3xl">Who I am, and who I am not</h2>
         <Disclaimer className="mt-2 text-sm leading-relaxed text-white/85" />
-        <p className="mt-2 text-sm text-white/70">{copy.footer.photos} Prices are compared with the official Adidas price, with the date it was checked.</p>
+        <p className="mt-2 text-sm text-white/70">{copy.footer.photos} Where I have it, the Dubai / adidas UAE price is shown next to mine.</p>
       </section>
     </>
   );

@@ -2,16 +2,16 @@ import { formatLKR, withBrand } from "./format";
 
 export interface MessageLine {
   name: string;
-  colour: string;
+  colour?: string;
   slug: string;
   /** e.g. "UK 8". Omit when the visitor is only asking about an item. */
   size?: string;
   qty: number;
-  /** Our price per unit. */
-  unitPrice: number;
-  /** Official price per unit in rupees. */
+  /** Our price per unit. Null when the owner has not set an asking price. */
+  unitPrice: number | null;
+  /** Official / Dubai comparison price per unit in rupees, when known. */
   unitRetail: number;
-  /** Only mention the official price when we are genuinely cheaper. */
+  /** Only mention the comparison price when we are genuinely cheaper. */
   showRetail: boolean;
 }
 
@@ -41,22 +41,32 @@ export function buildMessage(input: BuildInput): string {
 
   let total = 0;
   let saved = 0;
+  let unpriced = 0;
   lines.forEach((l, i) => {
-    const lineTotal = l.unitPrice * l.qty;
-    total += lineTotal;
-    const lineRetail = l.unitRetail * l.qty;
-    if (l.showRetail && lineRetail > lineTotal) saved += lineRetail - lineTotal;
-
     const sizePart = l.size ? ` (${l.size})` : " (size to confirm)";
-    out.push(`${i + 1}. ${withBrand(l.name)}, ${l.colour}${sizePart} x${l.qty}`);
-    const each = l.qty > 1 ? ` (${formatLKR(l.unitPrice)} each)` : "";
-    const retail = l.showRetail ? `  (Adidas price about ${formatLKR(lineRetail)})` : "";
-    out.push(`   ${formatLKR(lineTotal)}${each}${retail}`);
+    const colourPart = l.colour ? `, ${l.colour}` : "";
+    out.push(`${i + 1}. ${withBrand(l.name)}${colourPart}${sizePart} x${l.qty}`);
+    if (l.unitPrice == null) {
+      unpriced += 1;
+      out.push("   Price on request");
+    } else {
+      const lineTotal = l.unitPrice * l.qty;
+      total += lineTotal;
+      const lineRetail = l.unitRetail * l.qty;
+      if (l.showRetail && lineRetail > lineTotal) saved += lineRetail - lineTotal;
+      const each = l.qty > 1 ? ` (${formatLKR(l.unitPrice)} each)` : "";
+      const retail = l.showRetail ? `  (Adidas price about ${formatLKR(lineRetail)})` : "";
+      out.push(`   ${formatLKR(lineTotal)}${each}${retail}`);
+    }
     if (includeUrls) out.push(`   ${productUrl(siteUrl, l.slug)}`);
     out.push("");
   });
 
-  out.push(`Total: ${formatLKR(total)}`);
+  if (unpriced === lines.length) out.push("Total: Price on request");
+  else {
+    out.push(`Total: ${formatLKR(total)}`);
+    if (unpriced) out.push("Some items are price on request.");
+  }
   if (saved > 0) out.push(`You save about ${formatLKR(saved)} vs Adidas prices.`);
   out.push("");
   out.push(`Name: ${input.name?.trim() ?? ""}`);
@@ -109,7 +119,8 @@ function chunk<T>(arr: T[], size: number): T[][] {
   return out;
 }
 
-const sumTotal = (lines: MessageLine[]) => lines.reduce((s, l) => s + l.unitPrice * l.qty, 0);
+const sumTotal = (lines: MessageLine[]) =>
+  lines.reduce((s, l) => s + (l.unitPrice != null ? l.unitPrice * l.qty : 0), 0);
 
 /**
  * 1. Everything in one message with product links.

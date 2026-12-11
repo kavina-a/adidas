@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { compareSizeLabels, formatDate, formatLKR, formatMoney, sizeHint, withBrand } from "./format";
+import { compareSizeLabels, formatAED, formatAskingPrice, formatDate, formatLKR, formatMoney, sizeHint, withBrand } from "./format";
 
 describe("money formatting", () => {
   it("formats rupees with separators and no decimals", () => {
@@ -14,6 +14,15 @@ describe("money formatting", () => {
     expect(formatMoney(89.99, "GBP")).toBe("£89.99");
     expect(formatMoney(3999, "INR")).toBe("₹3,999");
     expect(formatMoney(5000, "LKR")).toBe("Rs 5,000");
+  });
+  it("formats AED without inventing a rupee conversion", () => {
+    expect(formatAED(549)).toBe("AED 549");
+    expect(formatAED(274.5)).toBe("AED 274.50");
+  });
+  it("says Price on request when there is no asking price", () => {
+    expect(formatAskingPrice(null)).toBe("Price on request");
+    expect(formatAskingPrice(undefined)).toBe("Price on request");
+    expect(formatAskingPrice(25000)).toBe("Rs 25,000");
   });
 });
 

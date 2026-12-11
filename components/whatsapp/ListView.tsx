@@ -35,7 +35,7 @@ function Line({ l, onNavigate }: { l: ResolvedLine; onNavigate?: () => void }) {
             <Link href={`/product/${l.product.slug}`} onClick={onNavigate} className="block truncate font-condensed text-xl leading-tight">
               {l.product.name}
             </Link>
-            <p className="truncate text-xs text-muted">{l.product.colour}</p>
+            {l.product.colour ? <p className="truncate text-xs text-muted">{l.product.colour}</p> : null}
           </div>
           <button
             type="button"
@@ -68,8 +68,8 @@ function Line({ l, onNavigate }: { l: ResolvedLine; onNavigate?: () => void }) {
           <QtyStepper value={l.qty} max={l.maxQty} onChange={(n) => listStore.set((items) => setQty(items, key, n, l.maxQty))} label={`${copy.list.qty}, ${l.product.name}`} />
         </div>
         <p className="font-ui text-base font-extrabold">
-          {formatLKR(l.lineTotal)}
-          {l.qty > 1 ? <span className="ml-2 text-xs font-medium text-muted">{formatLKR(l.unitPrice)} each</span> : null}
+          {l.lineTotal != null ? formatLKR(l.lineTotal) : copy.product.priceOnRequest}
+          {l.qty > 1 && l.unitPrice != null ? <span className="ml-2 text-xs font-medium text-muted">{formatLKR(l.unitPrice)} each</span> : null}
         </p>
       </div>
     </li>
