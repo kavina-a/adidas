@@ -1,0 +1,141 @@
+import { existsSync } from "node:fs";
+import path from "node:path";
+import rawProducts from "@/data/products.json";
+import blurMap from "@/data/blur.generated.json";
+import { isProductionMode, siteConfig } from "@/site.config";
+import { computePrice } from "./pricing";
+import { validateProducts, type Product, type Status } from "./schema";
+import type { CardData } from "./types";
+
+/**
+ * The ONLY module that reads data/products.json. To move the catalogue to
+ * Google Sheets, Supabase or a CMS later, change this file and nothing else:
+ * keep returning validated `Product`s from `getProducts()`.
+ */
+
+const DEFAULT_BLUR =
+  "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4IDEwIj48cmVjdCB3aWR0aD0iOCIgaGVpZ2h0PSIxMCIgZmlsbD0iI2U2ZWFlOCIvPjwvc3ZnPg==";
+
+type Loaded = { products: Product[] };
+const globalKey = "__catalog_loaded__";
+const g = globalThis as unknown as Record<string, Loaded | undefined>;
+
+function load(): Loaded {
+  const cached = g[globalKey];
+  if (cached && process.env.NODE_ENV === "production") return cached;
+
+  const { products, errors } = validateProducts(rawProducts);
+  if (errors.length > 0) {
+    throw new Error(
+      `\n\nThe product data has ${errors.length} problem${errors.length === 1 ? "" : "s"} (data/products.json):\n` +
+        errors.map((e) => `  • ${e}`).join("\n") +
+        "\n\nFix them and run again.\n",
+    );
+  }
+
+  if (isProductionMode) {
+    const seeds = products.filter((p) => p._seed).map((p) => p.slug);
+    if (seeds.length > 0) {
+      throw new Error(
+        `\n\nSITE_MODE=production but ${seeds.length} demo product(s) are still in data/products.json:\n` +
+          seeds.map((s) => `  • ${s}`).join("\n") +
+          "\n\nReplace them with your real products (see README, 'Replace the seed data').\n",
+      );
+    }
+    if (siteConfig.whatsappNumber === siteConfig.whatsappPlaceholder) {
+      throw new Error("\n\nSITE_MODE=production but whatsappNumber in site.config.ts is still the placeholder.\n");
+    }
+  }
+
+  const now = Date.now();
+  for (const p of products) {
+    const ageDays = (now - Date.parse(p.retail.checkedAt)) / 86_400_000;
+    if (ageDays > siteConfig.priceStaleDays) {
+      console.warn(
+        `[catalog] "${p.slug}": official price last checked ${Math.floor(ageDays)} days ago (${p.retail.checkedAt}). Re-check it on adidas.`,
+      );
+    }
+    for (const img of p.images) {
+      if (!existsSync(path.join(process.cwd(), "public", img.src))) {
+        console.warn(`[catalog] "${p.slug}": image file missing: public${img.src}`);
+      }
+    }
+  }
+
+  const loaded = { products };
+  g[globalKey] = loaded;
+  return loaded;
+}
+
+export function getProducts(): Product[] {
+  return load().products;
+}
+
+export function getProduct(slug: string): Product | undefined {
+  return getProducts().find((p) => p.slug === slug);
+}
+
+/** Sold whenever every size is out of stock, whatever the status field says. */
+export function effectiveStatus(p: Pick<Product, "status" | "sizes">): Status {
+  if (p.sizes.every((s) => s.stock <= 0)) return "sold";
+  return p.status;
+}
+
+export function toCardData(p: Product): CardData {
+  const cover = p.images[0];
+  const blur = (blurMap as Record<string, string>)[cover.src] ?? DEFAULT_BLUR;
+  return {
+    id: p.id,
+    slug: p.slug,
+    name: p.name,
+    category: p.category,
+    gender: p.gender,
+    line: p.line,
+    colour: p.colour,
+    articleNo: p.articleNo,
+    condition: p.condition,
+    cover: { src: cover.src, alt: cover.alt, blur },
+    sizes: p.sizes,
+    priceLKR: p.priceLKR,
+    retailCurrency: p.retail.currency,
+    retailUrl: p.retail.url,
+    price: computePrice(p, siteConfig.fxRates, siteConfig.badgeMinPct),
+    status: effectiveStatus(p),
+    featured: !!p.featured,
+    addedAt: p.addedAt,
+    tags: p.tags ?? [],
+    demo: !!p._seed,
+  };
+}
+
+export function getCards(): CardData[] {
+  return getProducts().map(toCardData);
+}
+
+export function getBlur(src: string): string {
+  return (blurMap as Record<string, string>)[src] ?? DEFAULT_BLUR;
+}
+
+/** Items to show under "You may also like": same category first, then same gender, never sold. */
+export function getRelated(slug: string, limit = 8): CardData[] {
+  const current = getProduct(slug);
+  if (!current) return [];
+  return getCards()
+    .filter((c) => c.slug !== slug && c.status !== "sold")
+    .map((c) => ({
+      c,
+      score: (c.category === current.category ? 2 : 0) + (c.gender === current.gender ? 1 : 0) + (c.line === current.line ? 0.5 : 0),
+    }))
+    .sort((a, b) => b.score - a.score)
+    .slice(0, limit)
+    .map((x) => x.c);
+}
+
+export function categoryCounts(): Record<string, number> {
+  const out: Record<string, number> = {};
+  for (const c of getCards()) {
+    if (c.status === "sold") continue;
+    out[c.category] = (out[c.category] ?? 0) + 1;
+  }
+  return out;
+}

@@ -1,0 +1,31 @@
+[
+  {
+    "name": "Samba OG",
+    "slug": "samba-og-cloud-white",
+    "category": "shoes",
+    "gender": "unisex",
+    "line": "Originals",
+    "colour": "Cloud White / Core Black",
+    "articleNo": "IE3437",
+    "condition": "new-with-tags",
+    "description": "Two or three plain sentences in your own words: what it is, how it fits, anything the buyer should know.",
+    "images": [
+      { "src": "/products/samba-og-cloud-white/1.jpg", "alt": "Samba OG in Cloud White, side view" },
+      { "src": "/products/samba-og-cloud-white/2.jpg", "alt": "Samba OG, front view" }
+    ],
+    "sizes": [
+      { "label": "UK 7", "uk": "7", "eu": "40 ⅔", "us": "7.5", "cm": 25.4, "stock": 1 },
+      { "label": "UK 8", "uk": "8", "eu": "42", "us": "8.5", "cm": 26.2, "stock": 2 }
+    ],
+    "retail": {
+      "amount": 100,
+      "currency": "USD",
+      "url": "https://www.adidas.com/us/samba-og-shoes/IE3437.html",
+      "checkedAt": "2026-12-11"
+    },
+    "priceLKR": 24500,
+    "status": "available",
+    "addedAt": "2026-12-11",
+    "tags": ["terrace", "classic"]
+  }
+]

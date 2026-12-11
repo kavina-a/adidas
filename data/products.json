@@ -1,0 +1,912 @@
+[
+  {
+    "id": "samba-og-cloud-white",
+    "slug": "samba-og-cloud-white",
+    "name": "Samba OG",
+    "category": "shoes",
+    "gender": "unisex",
+    "line": "Originals",
+    "colour": "Cloud White / Core Black",
+    "articleNo": "TODO-ARTICLE-NO",
+    "condition": "new-with-tags",
+    "description": "Demo listing. The classic low-profile terrace shoe with a soft leather upper and gum rubber sole. Replace this text with your own description.",
+    "images": [
+      {
+        "src": "/products/samba-og-cloud-white/1.webp",
+        "alt": "Samba OG, demo placeholder image 1 of 3"
+      },
+      {
+        "src": "/products/samba-og-cloud-white/2.webp",
+        "alt": "Samba OG, demo placeholder image 2 of 3"
+      },
+      {
+        "src": "/products/samba-og-cloud-white/3.webp",
+        "alt": "Samba OG, demo placeholder image 3 of 3"
+      }
+    ],
+    "sizes": [
+      {
+        "label": "UK 5",
+        "eu": "37 ⅔",
+        "uk": "5",
+        "us": "5.5",
+        "cm": 23.7,
+        "stock": 0
+      },
+      {
+        "label": "UK 6",
+        "eu": "39 ⅓",
+        "uk": "6",
+        "us": "6.5",
+        "cm": 24.5,
+        "stock": 1
+      },
+      {
+        "label": "UK 7",
+        "eu": "40 ⅔",
+        "uk": "7",
+        "us": "7.5",
+        "cm": 25.4,
+        "stock": 2
+      },
+      {
+        "label": "UK 8",
+        "eu": "41 ⅔",
+        "uk": "8",
+        "us": "8.5",
+        "cm": 26.2,
+        "stock": 2
+      },
+      {
+        "label": "UK 9",
+        "eu": "43 ⅓",
+        "uk": "9",
+        "us": "9.5",
+        "cm": 27.1,
+        "stock": 1
+      },
+      {
+        "label": "UK 10",
+        "eu": "44 ⅔",
+        "uk": "10",
+        "us": "10.5",
+        "cm": 27.9,
+        "stock": 0
+      }
+    ],
+    "retail": {
+      "amount": 100,
+      "currency": "USD",
+      "url": "https://www.adidas.com/",
+      "checkedAt": "2026-12-02"
+    },
+    "priceLKR": 24500,
+    "status": "available",
+    "featured": true,
+    "addedAt": "2026-12-08",
+    "tags": [
+      "terrace",
+      "classic"
+    ],
+    "_seed": true
+  },
+  {
+    "id": "gazelle-indoor-green",
+    "slug": "gazelle-indoor-green",
+    "name": "Gazelle Indoor",
+    "category": "shoes",
+    "gender": "men",
+    "line": "Originals",
+    "colour": "Collegiate Green / Gum",
+    "condition": "new-no-tags",
+    "description": "Demo listing. Suede upper with a gum sole. Replace this text with your own description.",
+    "images": [
+      {
+        "src": "/products/gazelle-indoor-green/1.webp",
+        "alt": "Gazelle Indoor, demo placeholder image 1 of 3"
+      },
+      {
+        "src": "/products/gazelle-indoor-green/2.webp",
+        "alt": "Gazelle Indoor, demo placeholder image 2 of 3"
+      },
+      {
+        "src": "/products/gazelle-indoor-green/3.webp",
+        "alt": "Gazelle Indoor, demo placeholder image 3 of 3"
+      }
+    ],
+    "sizes": [
+      {
+        "label": "UK 7",
+        "eu": "40 ⅔",
+        "uk": "7",
+        "us": "7.5",
+        "cm": 25.4,
+        "stock": 1
+      },
+      {
+        "label": "UK 8",
+        "eu": "41 ⅔",
+        "uk": "8",
+        "us": "8.5",
+        "cm": 26.2,
+        "stock": 1
+      },
+      {
+        "label": "UK 9",
+        "eu": "43 ⅓",
+        "uk": "9",
+        "us": "9.5",
+        "cm": 27.1,
+        "stock": 2
+      },
+      {
+        "label": "UK 10",
+        "eu": "44 ⅔",
+        "uk": "10",
+        "us": "10.5",
+        "cm": 27.9,
+        "stock": 1
+      },
+      {
+        "label": "UK 11",
+        "eu": "45 ⅔",
+        "uk": "11",
+        "us": "11.5",
+        "cm": 28.8,
+        "stock": 0
+      }
+    ],
+    "retail": {
+      "amount": 100,
+      "currency": "USD",
+      "url": "https://www.adidas.com/",
+      "checkedAt": "2026-12-02"
+    },
+    "priceLKR": 25500,
+    "status": "available",
+    "featured": true,
+    "addedAt": "2026-12-05",
+    "tags": [
+      "suede"
+    ],
+    "_seed": true
+  },
+  {
+    "id": "campus-00s-grey",
+    "slug": "campus-00s-grey",
+    "name": "Campus 00s",
+    "category": "shoes",
+    "gender": "women",
+    "line": "Originals",
+    "colour": "Grey / White",
+    "condition": "like-new",
+    "description": "Demo listing. Chunky 2000s-inspired suede sneaker, worn once indoors. Replace this text.",
+    "images": [
+      {
+        "src": "/products/campus-00s-grey/1.webp",
+        "alt": "Campus 00s, demo placeholder image 1 of 3"
+      },
+      {
+        "src": "/products/campus-00s-grey/2.webp",
+        "alt": "Campus 00s, demo placeholder image 2 of 3"
+      },
+      {
+        "src": "/products/campus-00s-grey/3.webp",
+        "alt": "Campus 00s, demo placeholder image 3 of 3"
+      }
+    ],
+    "sizes": [
+      {
+        "label": "UK 4",
+        "eu": "36 ⅔",
+        "uk": "4",
+        "us": "5.5",
+        "cm": 22.8,
+        "stock": 1
+      },
+      {
+        "label": "UK 5",
+        "eu": "37 ⅔",
+        "uk": "5",
+        "us": "6.5",
+        "cm": 23.7,
+        "stock": 1
+      },
+      {
+        "label": "UK 6",
+        "eu": "39 ⅓",
+        "uk": "6",
+        "us": "7.5",
+        "cm": 24.5,
+        "stock": 1
+      },
+      {
+        "label": "UK 7",
+        "eu": "40 ⅔",
+        "uk": "7",
+        "us": "8.5",
+        "cm": 25.4,
+        "stock": 0
+      }
+    ],
+    "retail": {
+      "amount": 110,
+      "currency": "USD",
+      "url": "https://www.adidas.com/",
+      "checkedAt": "2026-12-02"
+    },
+    "priceLKR": 26000,
+    "status": "reserved",
+    "addedAt": "2026-11-28",
+    "tags": [
+      "suede"
+    ],
+    "_seed": true
+  },
+  {
+    "id": "superstar-white-black",
+    "slug": "superstar-white-black",
+    "name": "Superstar",
+    "category": "shoes",
+    "gender": "unisex",
+    "line": "Originals",
+    "colour": "Cloud White / Core Black",
+    "condition": "new-with-tags",
+    "description": "Demo listing. The shell-toe icon in smooth leather. Official price shown in pounds to test currency conversion.",
+    "images": [
+      {
+        "src": "/products/superstar-white-black/1.webp",
+        "alt": "Superstar, demo placeholder image 1 of 3"
+      },
+      {
+        "src": "/products/superstar-white-black/2.webp",
+        "alt": "Superstar, demo placeholder image 2 of 3"
+      },
+      {
+        "src": "/products/superstar-white-black/3.webp",
+        "alt": "Superstar, demo placeholder image 3 of 3"
+      }
+    ],
+    "sizes": [
+      {
+        "label": "UK 5",
+        "eu": "37 ⅔",
+        "uk": "5",
+        "us": "5.5",
+        "cm": 23.7,
+        "stock": 1
+      },
+      {
+        "label": "UK 6",
+        "eu": "39 ⅓",
+        "uk": "6",
+        "us": "6.5",
+        "cm": 24.5,
+        "stock": 2
+      },
+      {
+        "label": "UK 7",
+        "eu": "40 ⅔",
+        "uk": "7",
+        "us": "7.5",
+        "cm": 25.4,
+        "stock": 2
+      },
+      {
+        "label": "UK 8",
+        "eu": "41 ⅔",
+        "uk": "8",
+        "us": "8.5",
+        "cm": 26.2,
+        "stock": 3
+      },
+      {
+        "label": "UK 9",
+        "eu": "43 ⅓",
+        "uk": "9",
+        "us": "9.5",
+        "cm": 27.1,
+        "stock": 2
+      },
+      {
+        "label": "UK 10",
+        "eu": "44 ⅔",
+        "uk": "10",
+        "us": "10.5",
+        "cm": 27.9,
+        "stock": 1
+      }
+    ],
+    "retail": {
+      "amount": 90,
+      "currency": "GBP",
+      "url": "https://www.adidas.com/",
+      "checkedAt": "2026-12-02"
+    },
+    "priceLKR": 24900,
+    "status": "available",
+    "addedAt": "2026-12-09",
+    "tags": [
+      "shell toe"
+    ],
+    "_seed": true
+  },
+  {
+    "id": "ultraboost-light-black",
+    "slug": "ultraboost-light-black",
+    "name": "Ultraboost Light",
+    "category": "shoes",
+    "gender": "men",
+    "line": "Performance",
+    "colour": "Core Black",
+    "articleNo": "TODO-ARTICLE-NO",
+    "condition": "new-with-tags",
+    "description": "Demo listing. Cushioned daily trainer. This one is marked Reserved so you can see how held items look.",
+    "images": [
+      {
+        "src": "/products/ultraboost-light-black/1.webp",
+        "alt": "Ultraboost Light, demo placeholder image 1 of 3"
+      },
+      {
+        "src": "/products/ultraboost-light-black/2.webp",
+        "alt": "Ultraboost Light, demo placeholder image 2 of 3"
+      },
+      {
+        "src": "/products/ultraboost-light-black/3.webp",
+        "alt": "Ultraboost Light, demo placeholder image 3 of 3"
+      }
+    ],
+    "sizes": [
+      {
+        "label": "UK 8",
+        "eu": "41 ⅔",
+        "uk": "8",
+        "us": "8.5",
+        "cm": 26.2,
+        "stock": 1
+      },
+      {
+        "label": "UK 9",
+        "eu": "43 ⅓",
+        "uk": "9",
+        "us": "9.5",
+        "cm": 27.1,
+        "stock": 1
+      },
+      {
+        "label": "UK 10",
+        "eu": "44 ⅔",
+        "uk": "10",
+        "us": "10.5",
+        "cm": 27.9,
+        "stock": 1
+      }
+    ],
+    "retail": {
+      "amount": 190,
+      "currency": "USD",
+      "url": "https://www.adidas.com/",
+      "checkedAt": "2026-12-02"
+    },
+    "priceLKR": 39000,
+    "status": "reserved",
+    "featured": true,
+    "addedAt": "2026-12-01",
+    "_seed": true
+  },
+  {
+    "id": "duramo-sl-running",
+    "slug": "duramo-sl-running",
+    "name": "Duramo SL",
+    "category": "shoes",
+    "gender": "men",
+    "line": "Performance",
+    "colour": "Royal Blue / White",
+    "condition": "new-no-tags",
+    "description": "Demo listing. Lightweight everyday running shoe. Official price shown in euros to test currency conversion.",
+    "images": [
+      {
+        "src": "/products/duramo-sl-running/1.webp",
+        "alt": "Duramo SL, demo placeholder image 1 of 3"
+      },
+      {
+        "src": "/products/duramo-sl-running/2.webp",
+        "alt": "Duramo SL, demo placeholder image 2 of 3"
+      },
+      {
+        "src": "/products/duramo-sl-running/3.webp",
+        "alt": "Duramo SL, demo placeholder image 3 of 3"
+      }
+    ],
+    "sizes": [
+      {
+        "label": "UK 7",
+        "eu": "40 ⅔",
+        "uk": "7",
+        "us": "7.5",
+        "cm": 25.4,
+        "stock": 1
+      },
+      {
+        "label": "UK 8",
+        "eu": "41 ⅔",
+        "uk": "8",
+        "us": "8.5",
+        "cm": 26.2,
+        "stock": 2
+      },
+      {
+        "label": "UK 9",
+        "eu": "43 ⅓",
+        "uk": "9",
+        "us": "9.5",
+        "cm": 27.1,
+        "stock": 2
+      },
+      {
+        "label": "UK 10",
+        "eu": "44 ⅔",
+        "uk": "10",
+        "us": "10.5",
+        "cm": 27.9,
+        "stock": 1
+      },
+      {
+        "label": "UK 11",
+        "eu": "45 ⅔",
+        "uk": "11",
+        "us": "11.5",
+        "cm": 28.8,
+        "stock": 1
+      }
+    ],
+    "retail": {
+      "amount": 60,
+      "currency": "EUR",
+      "url": "https://www.adidas.com/",
+      "checkedAt": "2026-12-02"
+    },
+    "priceLKR": 14900,
+    "status": "available",
+    "addedAt": "2026-11-20",
+    "_seed": true
+  },
+  {
+    "id": "firebird-track-top-navy",
+    "slug": "firebird-track-top-navy",
+    "name": "Firebird Track Top",
+    "category": "clothing",
+    "gender": "men",
+    "line": "Originals",
+    "colour": "Night Navy",
+    "condition": "like-new",
+    "description": "Demo listing. Retro track jacket with a full zip and ribbed cuffs. Only one left in the last size.",
+    "images": [
+      {
+        "src": "/products/firebird-track-top-navy/1.webp",
+        "alt": "Firebird Track Top, demo placeholder image 1 of 3"
+      },
+      {
+        "src": "/products/firebird-track-top-navy/2.webp",
+        "alt": "Firebird Track Top, demo placeholder image 2 of 3"
+      },
+      {
+        "src": "/products/firebird-track-top-navy/3.webp",
+        "alt": "Firebird Track Top, demo placeholder image 3 of 3"
+      }
+    ],
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 0
+      },
+      {
+        "label": "M",
+        "stock": 0
+      },
+      {
+        "label": "L",
+        "stock": 1
+      },
+      {
+        "label": "XL",
+        "stock": 0
+      }
+    ],
+    "retail": {
+      "amount": 80,
+      "currency": "USD",
+      "url": "https://www.adidas.com/",
+      "checkedAt": "2026-12-02"
+    },
+    "priceLKR": 17500,
+    "status": "available",
+    "featured": true,
+    "addedAt": "2026-12-06",
+    "tags": [
+      "jacket",
+      "track"
+    ],
+    "_seed": true
+  },
+  {
+    "id": "trefoil-hoodie-black",
+    "slug": "trefoil-hoodie-black",
+    "name": "Trefoil Hoodie",
+    "category": "clothing",
+    "gender": "unisex",
+    "line": "Originals",
+    "colour": "Black",
+    "condition": "new-with-tags",
+    "description": "Demo listing. Soft brushed fleece pullover hoodie with a kangaroo pocket.",
+    "images": [
+      {
+        "src": "/products/trefoil-hoodie-black/1.webp",
+        "alt": "Trefoil Hoodie, demo placeholder image 1 of 3"
+      },
+      {
+        "src": "/products/trefoil-hoodie-black/2.webp",
+        "alt": "Trefoil Hoodie, demo placeholder image 2 of 3"
+      },
+      {
+        "src": "/products/trefoil-hoodie-black/3.webp",
+        "alt": "Trefoil Hoodie, demo placeholder image 3 of 3"
+      }
+    ],
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 1
+      },
+      {
+        "label": "M",
+        "stock": 2
+      },
+      {
+        "label": "L",
+        "stock": 2
+      },
+      {
+        "label": "XL",
+        "stock": 1
+      }
+    ],
+    "retail": {
+      "amount": 70,
+      "currency": "USD",
+      "url": "https://www.adidas.com/",
+      "checkedAt": "2026-12-02"
+    },
+    "priceLKR": 15900,
+    "status": "available",
+    "addedAt": "2026-12-04",
+    "tags": [
+      "hoodie"
+    ],
+    "_seed": true
+  },
+  {
+    "id": "trefoil-tee-white",
+    "slug": "trefoil-tee-white",
+    "name": "Trefoil Tee",
+    "category": "clothing",
+    "gender": "men",
+    "line": "Originals",
+    "colour": "White",
+    "condition": "new-with-tags",
+    "description": "Demo listing. Everyday cotton tee with a chest logo.",
+    "images": [
+      {
+        "src": "/products/trefoil-tee-white/1.webp",
+        "alt": "Trefoil Tee, demo placeholder image 1 of 3"
+      },
+      {
+        "src": "/products/trefoil-tee-white/2.webp",
+        "alt": "Trefoil Tee, demo placeholder image 2 of 3"
+      },
+      {
+        "src": "/products/trefoil-tee-white/3.webp",
+        "alt": "Trefoil Tee, demo placeholder image 3 of 3"
+      }
+    ],
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 2
+      },
+      {
+        "label": "M",
+        "stock": 3
+      },
+      {
+        "label": "L",
+        "stock": 3
+      },
+      {
+        "label": "XL",
+        "stock": 2
+      }
+    ],
+    "retail": {
+      "amount": 35,
+      "currency": "USD",
+      "url": "https://www.adidas.com/",
+      "checkedAt": "2026-12-02"
+    },
+    "priceLKR": 7500,
+    "status": "available",
+    "addedAt": "2026-11-25",
+    "tags": [
+      "tee"
+    ],
+    "_seed": true
+  },
+  {
+    "id": "kids-essentials-tee-blue",
+    "slug": "kids-essentials-tee-blue",
+    "name": "Kids Essentials Tee",
+    "category": "clothing",
+    "gender": "kids",
+    "line": "Sportswear",
+    "colour": "Bright Blue",
+    "condition": "new-with-tags",
+    "description": "Demo listing. Soft cotton tee for kids.",
+    "images": [
+      {
+        "src": "/products/kids-essentials-tee-blue/1.webp",
+        "alt": "Kids Essentials Tee, demo placeholder image 1 of 3"
+      },
+      {
+        "src": "/products/kids-essentials-tee-blue/2.webp",
+        "alt": "Kids Essentials Tee, demo placeholder image 2 of 3"
+      },
+      {
+        "src": "/products/kids-essentials-tee-blue/3.webp",
+        "alt": "Kids Essentials Tee, demo placeholder image 3 of 3"
+      }
+    ],
+    "sizes": [
+      {
+        "label": "Kids 116",
+        "stock": 1
+      },
+      {
+        "label": "Kids 128",
+        "stock": 2
+      },
+      {
+        "label": "Kids 140",
+        "stock": 1
+      },
+      {
+        "label": "Kids 152",
+        "stock": 0
+      }
+    ],
+    "retail": {
+      "amount": 25,
+      "currency": "USD",
+      "url": "https://www.adidas.com/",
+      "checkedAt": "2026-12-02"
+    },
+    "priceLKR": 5500,
+    "status": "available",
+    "addedAt": "2026-11-22",
+    "tags": [
+      "kids"
+    ],
+    "_seed": true
+  },
+  {
+    "id": "classic-shorts-women-black",
+    "slug": "classic-shorts-women-black",
+    "name": "Adicolor Classic Shorts",
+    "category": "clothing",
+    "gender": "women",
+    "line": "Originals",
+    "colour": "Black",
+    "condition": "new-no-tags",
+    "description": "Demo listing. Our price is only a little under the official price, so you'll see a struck-through price but no percentage badge.",
+    "images": [
+      {
+        "src": "/products/classic-shorts-women-black/1.webp",
+        "alt": "Adicolor Classic Shorts, demo placeholder image 1 of 3"
+      },
+      {
+        "src": "/products/classic-shorts-women-black/2.webp",
+        "alt": "Adicolor Classic Shorts, demo placeholder image 2 of 3"
+      },
+      {
+        "src": "/products/classic-shorts-women-black/3.webp",
+        "alt": "Adicolor Classic Shorts, demo placeholder image 3 of 3"
+      }
+    ],
+    "sizes": [
+      {
+        "label": "XS",
+        "stock": 1
+      },
+      {
+        "label": "S",
+        "stock": 2
+      },
+      {
+        "label": "M",
+        "stock": 2
+      },
+      {
+        "label": "L",
+        "stock": 1
+      }
+    ],
+    "retail": {
+      "amount": 40,
+      "currency": "USD",
+      "url": "https://www.adidas.com/",
+      "checkedAt": "2026-12-02"
+    },
+    "priceLKR": 11600,
+    "status": "available",
+    "addedAt": "2026-11-30",
+    "_seed": true
+  },
+  {
+    "id": "baseball-cap-black",
+    "slug": "baseball-cap-black",
+    "name": "Baseball Cap",
+    "category": "accessories",
+    "gender": "unisex",
+    "line": "Sportswear",
+    "colour": "Black / White",
+    "condition": "new-with-tags",
+    "description": "Demo listing. Curved-peak cap with an adjustable strap. Priced the same as the official price, so no discount is shown.",
+    "images": [
+      {
+        "src": "/products/baseball-cap-black/1.webp",
+        "alt": "Baseball Cap, demo placeholder image 1 of 3"
+      },
+      {
+        "src": "/products/baseball-cap-black/2.webp",
+        "alt": "Baseball Cap, demo placeholder image 2 of 3"
+      },
+      {
+        "src": "/products/baseball-cap-black/3.webp",
+        "alt": "Baseball Cap, demo placeholder image 3 of 3"
+      }
+    ],
+    "sizes": [
+      {
+        "label": "One size",
+        "stock": 1
+      }
+    ],
+    "retail": {
+      "amount": 28,
+      "currency": "USD",
+      "url": "https://www.adidas.com/",
+      "checkedAt": "2026-12-02"
+    },
+    "priceLKR": 8400,
+    "status": "available",
+    "addedAt": "2026-12-07",
+    "tags": [
+      "cap"
+    ],
+    "_seed": true
+  },
+  {
+    "id": "classic-backpack-black",
+    "slug": "classic-backpack-black",
+    "name": "Classic Backpack",
+    "category": "bags",
+    "gender": "unisex",
+    "line": "Sportswear",
+    "colour": "Black",
+    "condition": "new-with-tags",
+    "description": "Demo listing. Everyday backpack with a padded back and front pocket. Official price shown in Indian rupees to test currency conversion.",
+    "images": [
+      {
+        "src": "/products/classic-backpack-black/1.webp",
+        "alt": "Classic Backpack, demo placeholder image 1 of 3"
+      },
+      {
+        "src": "/products/classic-backpack-black/2.webp",
+        "alt": "Classic Backpack, demo placeholder image 2 of 3"
+      },
+      {
+        "src": "/products/classic-backpack-black/3.webp",
+        "alt": "Classic Backpack, demo placeholder image 3 of 3"
+      }
+    ],
+    "sizes": [
+      {
+        "label": "One size",
+        "stock": 3
+      }
+    ],
+    "retail": {
+      "amount": 3999,
+      "currency": "INR",
+      "url": "https://www.adidas.com/",
+      "checkedAt": "2026-12-02"
+    },
+    "priceLKR": 12000,
+    "status": "available",
+    "featured": true,
+    "addedAt": "2026-12-03",
+    "tags": [
+      "backpack",
+      "school"
+    ],
+    "_seed": true
+  },
+  {
+    "id": "handball-spezial-navy",
+    "slug": "handball-spezial-navy",
+    "name": "Handball Spezial",
+    "category": "shoes",
+    "gender": "unisex",
+    "line": "Originals",
+    "colour": "Collegiate Navy / Gum",
+    "condition": "like-new",
+    "description": "Demo listing. This one is SOLD, so you can see how sold items look: greyed out, stamped, and sorted last.",
+    "images": [
+      {
+        "src": "/products/handball-spezial-navy/1.webp",
+        "alt": "Handball Spezial, demo placeholder image 1 of 3"
+      },
+      {
+        "src": "/products/handball-spezial-navy/2.webp",
+        "alt": "Handball Spezial, demo placeholder image 2 of 3"
+      },
+      {
+        "src": "/products/handball-spezial-navy/3.webp",
+        "alt": "Handball Spezial, demo placeholder image 3 of 3"
+      }
+    ],
+    "sizes": [
+      {
+        "label": "UK 6",
+        "eu": "39 ⅓",
+        "uk": "6",
+        "us": "6.5",
+        "cm": 24.5,
+        "stock": 0
+      },
+      {
+        "label": "UK 7",
+        "eu": "40 ⅔",
+        "uk": "7",
+        "us": "7.5",
+        "cm": 25.4,
+        "stock": 0
+      },
+      {
+        "label": "UK 8",
+        "eu": "41 ⅔",
+        "uk": "8",
+        "us": "8.5",
+        "cm": 26.2,
+        "stock": 0
+      },
+      {
+        "label": "UK 9",
+        "eu": "43 ⅓",
+        "uk": "9",
+        "us": "9.5",
+        "cm": 27.1,
+        "stock": 0
+      }
+    ],
+    "retail": {
+      "amount": 110,
+      "currency": "USD",
+      "url": "https://www.adidas.com/",
+      "checkedAt": "2026-12-02"
+    },
+    "priceLKR": 28000,
+    "status": "sold",
+    "addedAt": "2026-11-15",
+    "_seed": true
+  }
+]
