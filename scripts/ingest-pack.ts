@@ -179,12 +179,7 @@ async function main() {
     const dubai: Record<string, unknown> = {};
     if (num(raw.dubai_price_aed)) dubai.priceAed = raw.dubai_price_aed;
     if (num(raw.dubai_price_lkr)) dubai.priceLkr = Math.round(raw.dubai_price_lkr!);
-    if (num(raw.dubai_sale_price_aed)) dubai.salePriceAed = raw.dubai_sale_price_aed;
-    if (num(raw.dubai_sale_price_lkr)) dubai.salePriceLkr = Math.round(raw.dubai_sale_price_lkr!);
-    if (num(raw.dubai_tag_price_aed?.was)) dubai.tagWasAed = raw.dubai_tag_price_aed!.was;
-    if (num(raw.dubai_tag_price_aed?.now)) dubai.tagNowAed = raw.dubai_tag_price_aed!.now;
-    if (nonempty(raw.dubai_price_note)) dubai.note = raw.dubai_price_note!.trim();
-    if (links.length) dubai.sourceLinks = links;
+    if (links.length) dubai.sourceLinks = links.map((url) => ({ url }));
 
     const product: Record<string, unknown> = {
       id: raw.id,

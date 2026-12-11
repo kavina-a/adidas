@@ -29,10 +29,17 @@
     "gender": "men",
     "colour": "Grey (Grey Three / Cloud White / Grey Five)",
     "articleNo": "HP5773",
-    "condition": "Unknown (to be confirmed by Kavina)",
-    "description": "👟 Adidas Ultrabounce Running Shoes – Grey\n\nAdidas Ultrabounce men's running shoes in grey (Grey Three / Cloud White / Grey Five), in the original cardboard box.\n\n- Article: HP5773\n- Colour: Grey Three / Cloud White / Grey Five\n- Size: UK 8.5 / US 9 / EU 42⅔ / JP 270\n- Grey mesh upper, three dark grey side stripes, white Bounce midsole, dark grey rubber outsole\n- Comes in cardboard box\n\n📍 Ratmalana\n\nGenuine buyers only. Feel free to inbox me for more details, pictures or to arrange a viewing.",
+    "description": "Grey Ultrabounce runners, boxed. Bounce cushioning for daily miles. UK 8.5 / US 9.",
     "quantity": 1,
-    "priceLKR": null
+    "priceLKR": null,
+    "dubai": {
+      "sourceLinks": [
+        {
+          "url": "https://www.goat.com/sneakers/adidas-ultrabounce-hp5773",
+          "label": "GOAT — Ultrabounce HP5773"
+        }
+      ]
+    }
   },
   {
     "id": "M006",
@@ -68,31 +75,31 @@
     "colour": "Carbon / Core Black / Iron Metallic",
     "articleNo": "IH2509",
     "condition": "New with tags",
-    "description": "👟 Adidas Supernova Comfortglide – Brand New with Tags\n\nBrand new adidas Supernova Comfortglide running shoes, never worn, still with the original tags.\n\n- Article: IH2509\n- Colour: Carbon / Core Black / Iron Metallic\n- Size: UK 7.5 / US 8 / EU 41 1/3 (260mm)\n- Soft cushioned midsole, great for running, gym or everyday wear\n- Brand new with tags\n\n📍 Ratmalana\n\nGenuine buyers only. Feel free to inbox me for more details, pictures or to arrange a viewing.",
+    "description": "Brand new. Soft, cushioned Comfortglide for runs, gym and everyday. UK 7.5.",
     "quantity": 1,
     "priceLKR": 25000,
     "dubai": {
       "priceAed": 549,
-      "salePriceAed": 274.5,
-      "salePriceLkr": 24840,
-      "note": "adidas.ae AED 274.50, was AED 549. About LKR 24,840 at 90.489 LKR/AED (for the sale price).",
       "sourceLinks": [
-        "https://www.adidas.ae/en/supernova-comfortglide-running-shoes/IH2509.html"
+        {
+          "url": "https://www.adidas.com/kw/en/supernova-comfortglide-running-shoes/IH2509.html",
+          "label": "Check the original (adidas)"
+        }
       ]
     },
     "sriLankaComparisons": [
       {
-        "label": "FB Marketplace – Supernova Ease, new",
+        "label": "Compare at: Facebook Marketplace",
         "priceLkr": 22000,
         "url": "https://www.facebook.com/marketplace/item/1531393852053439/"
       },
       {
-        "label": "FB Marketplace – Supernova Ease, new",
+        "label": "Compare at: Facebook Marketplace",
         "priceLkr": 26500,
         "url": "https://www.facebook.com/marketplace/item/1750328962638586/"
       },
       {
-        "label": "Daraz.lk – Supernova Stride",
+        "label": "Compare at: Daraz",
         "priceLkr": 22900,
         "url": "https://www.daraz.lk/products/adidas-supernova-stride-i1781782575.html"
       }
@@ -133,27 +140,23 @@
     "colour": "Black/White",
     "articleNo": "HS9749",
     "condition": "New, sealed",
-    "description": "🎒 Adidas Tiro League Duffel Bag (Medium) – Brand New\n\nBrand new adidas Tiro League duffel bag, medium size, sealed in the original adidas packaging.\n\n- Article: HS9749\n- Colour: Black/White\n- Size: Medium, 39.5 L (60 x 29 x 29 cm)\n- Durable coated base, adjustable padded shoulder strap, ventilated shoe compartment, side zip mesh pocket, two carry handles\n- 100% recycled polyester\n- Brand new, sealed in original packaging\n\n📍 Ratmalana\n\nGenuine buyers only. Feel free to inbox me for more details, pictures or to arrange a viewing.",
+    "description": "Brand new, still sealed. Medium Tiro League duffel with a shoe pocket and padded strap. 39.5 L.",
     "quantity": 1,
     "priceLKR": 12500,
     "dubai": {
       "priceAed": 189,
-      "priceLkr": 17200,
-      "salePriceAed": 103.95,
-      "note": "adidas.ae full price AED 189 (~LKR 17,200), on sale AED 103.95 (out of stock). Amazon.ae AED 140. adidas US $45.",
       "sourceLinks": [
-        "https://www.adidas.ae/en/tiro-league-duffel-bag-medium/HS9749.html",
-        "https://www.amazon.ae/adidas-League-Unisex-Adults-Duffel/dp/B0B45W5NL8"
+        {
+          "url": "https://www.adidas.com/us/tiro-league-duffel-bag-medium/HS9749.html",
+          "label": "Check the original (adidas US)"
+        }
       ]
     },
     "sriLankaComparisons": [
       {
-        "label": "Cleats.lk – similar Tiro League Duffel HS9742 (different article code)",
+        "label": "Compare at: Cleats.lk (similar Tiro League duffel)",
         "priceLkr": 16500,
         "url": "https://cleats.lk/products/adidas-tiro-league-duffel"
-      },
-      {
-        "label": "'Original' adidas duffels on FB Marketplace (range LKR 9,500–10,500)"
       }
     ]
   },
@@ -187,22 +190,21 @@
     "colour": "Black/White",
     "articleNo": "IC6976",
     "condition": "New with tags",
-    "description": "🩳 Adidas Train Essentials Woven Training Shorts – Brand New with Tags\n\nBrand new adidas Train Essentials Woven Training Shorts in black, bought in Dubai, still with the original tags.\n\n- Article: IC6976\n- Colour: Black/White\n- Size: L, 7\" inseam\n- Regular fit, elastic waist with inner drawcord, front zip pockets\n- AEROREADY moisture-wicking, 100% recycled polyester\n- Brand new with tags, bought in Dubai\n\n📍 Ratmalana\n\nGenuine buyers only. Feel free to inbox me for more details, pictures or to arrange a viewing.",
+    "description": "Brand new. Light woven training shorts that stay dry, with zip pockets. Size L.",
     "quantity": 1,
     "priceLKR": 8500,
     "dubai": {
       "priceAed": 139,
-      "salePriceAed": 69.5,
-      "tagWasAed": 139,
-      "tagNowAed": 79,
-      "note": "Dubai tag: WAS AED 139, NOW AED 79. adidas.ae AED 69.50 (was 139). Decathlon UAE AED 69 (was 139). Amazon.ae Black M AED 88.92 (L unavailable).",
       "sourceLinks": [
-        "https://www.adidas.ae/en/train-essentials-woven-training-shorts/IC6976.html"
+        {
+          "url": "https://www.adidas.com/kw/en/train-essentials-woven-training-shorts/IC6976.html",
+          "label": "Check the original (adidas)"
+        }
       ]
     },
     "sriLankaComparisons": [
       {
-        "label": "Hameedia – same model, IC6979 (blue colourway)",
+        "label": "Compare at: Hameedia (same model, blue)",
         "priceLkr": 13400,
         "url": "https://hameedia.com/products/train-essentials-woven-training-short"
       }
@@ -238,21 +240,21 @@
     "colour": "Team Navy Blue/White",
     "articleNo": "IB8081",
     "condition": "New with tags",
-    "description": "⚽ Adidas Tiro 23 League Shorts – Brand New with Tags\n\nBrand new adidas Tiro 23 League football shorts in navy, bought in Dubai, still with the original tags.\n\n- Article: IB8081\n- Colour: Team Navy Blue/White\n- Size: L\n- Regular fit, mid-rise elastic waist with drawcord\n- 3-Stripes on the side, embroidered logo\n- AEROREADY, 100% recycled polyester\n- Brand new with tags, bought in Dubai\n\n📍 Ratmalana\n\nGenuine buyers only. Feel free to inbox me for more details, pictures or to arrange a viewing.",
+    "description": "Brand new. Navy Tiro 23 League football shorts. Size L.",
     "quantity": 1,
     "priceLKR": 9500,
     "dubai": {
       "priceAed": 139,
-      "salePriceAed": 108,
-      "note": "Dubai tag price not given. adidas.ae AED 139 full price (unavailable). Noon UAE AED 108 (was 139).",
       "sourceLinks": [
-        "https://www.adidas.ae/en/tiro-23-league-shorts/IB8081.html",
-        "https://www.noon.com/uae-en/tiro-23-league-shorts/ZD4A6687412F35D798271Z/p/"
+        {
+          "url": "https://www.adidas.com/us/tiro-23-league-shorts/IB8081.html",
+          "label": "Check the original (adidas US)"
+        }
       ]
     },
     "sriLankaComparisons": [
       {
-        "label": "Forza.lk – Tiro 24 shorts (similar, different model)",
+        "label": "Compare at: Forza.lk (Tiro 24 shorts)",
         "priceLkr": 9500,
         "url": "https://forza.lk/product/adidas-tiro-24-short/"
       }
@@ -288,17 +290,16 @@
     "colour": "Crew Navy",
     "articleNo": "GT8162",
     "condition": "New with tags",
-    "description": "🩳 Adidas AEROREADY Designed to Move Woven Sport Shorts – Brand New with Tags\n\nBrand new adidas AEROREADY Designed to Move Woven Sport Shorts in navy, bought in Dubai, still with the original tags.\n\n- Article: GT8162\n- Colour: Crew Navy\n- Size: L\n- Regular fit with mid rise, drawcord on elastic waist, side zip pockets\n- AEROREADY, 100% recycled polyester plain weave\n- Brand new with tags, bought in Dubai\n\n📍 Ratmalana\n\nGenuine buyers only. Feel free to inbox me for more details, pictures or to arrange a viewing.",
+    "description": "Brand new. Crew navy AEROREADY shorts with zip pockets. Size L.",
     "quantity": 1,
     "priceLKR": 9000,
     "dubai": {
       "priceAed": 129,
-      "salePriceAed": 89,
-      "tagWasAed": 129,
-      "tagNowAed": 89,
-      "note": "Dubai tag: WAS AED 129, NOW AED 89. adidas.ae AED 129 full price (unavailable). No UAE retailer listing for GT8162 found.",
       "sourceLinks": [
-        "https://www.adidas.ae/en/aeroready-designed-to-move-woven-sport-shorts/GT8162.html"
+        {
+          "url": "https://sportstarpro.com.au/products/adidas-aeroready-designed-to-move-woven-sport-shorts-crew-navy-gt8162",
+          "label": "Sportstar Pro — AEROREADY shorts GT8162"
+        }
       ]
     }
   },
@@ -333,28 +334,18 @@
     "colour": "Team Navy Blue/White",
     "articleNo": "IS1018",
     "condition": "New with tags",
-    "description": "⚽ Adidas Tiro 24 Jersey – Brand New with Tags\n\nBrand new adidas Tiro 24 football jersey in navy, bought in Dubai, still with the original tags.\n\n- Article: IS1018\n- Colour: Team Navy Blue/White\n- Size: Men's L\n- Slim fit, ribbed crewneck, droptail hem\n- Floating 3-Stripes on the shoulders, embroidered 3 Bar Logo\n- AEROREADY moisture-wicking, 100% recycled polyester\n- Brand new with tags, bought in Dubai\n\n📍 Ratmalana\n\nGenuine buyers only. Feel free to inbox me for more details, pictures or to arrange a viewing.",
+    "description": "Brand new. Slim Tiro 24 football jersey in navy. Size L.",
     "quantity": 1,
     "priceLKR": 8500,
     "dubai": {
       "priceAed": 119,
-      "priceLkr": 10815,
-      "salePriceAed": 79,
-      "tagWasAed": 119,
-      "tagNowAed": 79,
-      "note": "Dubai tag: WAS AED 119, NOW AED 79. adidas.ae full price AED 119 (~LKR 10,815; archived page Jul 2025). UAE retailers only had other Tiro 24 jersey colourways: Noon/Namshi white/black AED 48 (was 119); Amazon.ae IS1019 AED 88.94.",
       "sourceLinks": [
-        "https://www.adidas.ae/en/tiro-24-jersey/IS1018.html"
+        {
+          "url": "https://www.adidas.com.au/tiro-24-jersey/IS1018.html",
+          "label": "Check the original (adidas Australia)"
+        }
       ]
-    },
-    "sriLankaComparisons": [
-      {
-        "label": "Replica/generic jerseys in SL (range about LKR 1,900–4,000)"
-      },
-      {
-        "label": "Original club jerseys at Cleats.lk (range LKR 5,500–6,150)"
-      }
-    ]
+    }
   },
   {
     "id": "M012",
@@ -386,49 +377,97 @@
     "gender": "women",
     "colour": "Black/Off White",
     "articleNo": "JV7009",
-    "condition": "New (tags to confirm)",
-    "description": "👕 Adidas Stadium 3-Stripes Tee – Women's – Brand New\n\nBrand new women's adidas Stadium 3-Stripes Tee in black, size M. Two available, can be sold singly or together.\n\n- Article: JV7009\n- Colour: Black/Off White\n- Size: M\n- Quantity: 2\n- Loose fit, crewneck, 100% cotton single jersey\n- Satin piping and 3-Stripes on the sides\n- Bought in Dubai\n\n📍 Ratmalana\n\nGenuine buyers only. Feel free to inbox me for more details, pictures or to arrange a viewing.",
+    "condition": "New with tags",
+    "description": "Brand new. Soft cotton Stadium 3-Stripes tee. Two in size M — buy one or both.",
     "quantity": 2,
     "priceLKR": 9500,
     "bundlePriceLKR": 17000,
     "dubai": {
       "priceAed": 169,
-      "priceLkr": 15358,
-      "salePriceAed": 59.15,
-      "salePriceLkr": 5375,
-      "note": "adidas.ae full price AED 169 (~LKR 15,358), on sale AED 59.15 (~LKR 5,375). No UAE retailer listing for JV7009.",
       "sourceLinks": [
-        "https://www.adidas.ae/en/stadium-3-stripes-tee/JV7009.html",
-        "https://www.adidas.com/us/go/scan/default?productId=JV7009"
+        {
+          "url": "https://www.adidas.sa/en/stadium-3-stripes-tee/JV7009.html",
+          "label": "Check the original (adidas Saudi Arabia)"
+        }
       ]
     },
     "sriLankaComparisons": [
       {
-        "label": "Hameedia – Adidas Women OTR B Tee (similar women's adidas tee)",
+        "label": "Compare at: Hameedia (women's adidas tee)",
         "priceLkr": 13900,
         "url": "https://hameedia.com/products/adidas-women-otr-b-tee"
-      },
-      {
-        "label": "Hameedia – AEROREADY Train Essentials Minimal Branding V-Neck Tee (women's)",
-        "priceLkr": 10900,
-        "url": "https://hameedia.com/products/aeroready-train-essentials-minimal-branding-v-neck-tee"
       }
     ]
   },
   {
     "id": "FB-ADIZERO-EVO-SL",
     "slug": "adizero-evo-sl",
-    "name": "ADIDAS ADIZERO EVO SL – ORIGINAL",
+    "name": "Adidas Adizero Evo SL",
     "status": "available",
     "addedAt": "2026-12-11",
     "images": [
       {
         "src": "/products/adizero-evo-sl/1.webp",
-        "alt": "ADIDAS ADIZERO EVO SL – ORIGINAL, photo coming soon"
+        "alt": "Adidas Adizero Evo SL, side profile against a grey wall"
+      },
+      {
+        "src": "/products/adizero-evo-sl/2.webp",
+        "alt": "Adidas Adizero Evo SL, side with hang tag"
+      },
+      {
+        "src": "/products/adizero-evo-sl/3.webp",
+        "alt": "Adidas Adizero Evo SL, side on wood"
+      },
+      {
+        "src": "/products/adizero-evo-sl/4.webp",
+        "alt": "Adidas Adizero Evo SL, Continental sole"
+      },
+      {
+        "src": "/products/adizero-evo-sl/5.webp",
+        "alt": "Adidas Adizero Evo SL, sole on wood"
+      },
+      {
+        "src": "/products/adizero-evo-sl/6.webp",
+        "alt": "Adidas Adizero Evo SL, hang tag close-up"
+      },
+      {
+        "src": "/products/adizero-evo-sl/7.webp",
+        "alt": "Adidas Adizero Evo SL, inner size label"
       }
     ],
-    "sizes": [],
-    "colour": "White & Black",
-    "priceLKR": 35000
+    "sizes": [
+      {
+        "label": "UK 7 / US 7.5 / EU 40⅔",
+        "uk": "7",
+        "us": "7.5",
+        "eu": "40⅔",
+        "stock": 1
+      },
+      {
+        "label": "UK 10.5 / US 11 / EU 45⅓",
+        "uk": "10.5",
+        "us": "11",
+        "eu": "45⅓",
+        "stock": 1
+      }
+    ],
+    "colour": "Cloud White / Core Black",
+    "priceLKR": 40000,
+    "category": "shoes",
+    "gender": "men",
+    "articleNo": "JH6206",
+    "condition": "New with tags",
+    "negotiable": true,
+    "quantity": 2,
+    "description": "Brand new. Race-inspired Evo SL with LIGHTSTRIKE PRO cushioning. Two pairs: UK 7 and US 11.",
+    "dubai": {
+      "priceAed": 699,
+      "sourceLinks": [
+        {
+          "url": "https://www.adidas.ae/en/adizero-evo-sl-shoes/JH6206.html",
+          "label": "Check the original (adidas UAE)"
+        }
+      ]
+    }
   }
 ]

@@ -7,7 +7,7 @@ import { siteConfig } from "@/site.config";
 
 export const metadata: Metadata = {
   title: "Delivery and payment",
-  description: "Delivery areas, fees, timings, payment methods, returns and exchanges.",
+  description: "Delivery areas, fees, timings and payment methods.",
   alternates: { canonical: "/delivery-and-payment" },
 };
 
@@ -45,13 +45,9 @@ export default function Page() {
             ))}
           </ul>
         </section>
-        <section className={card} aria-labelledby="ret-h">
-          <h2 id="ret-h" className="font-condensed text-3xl">Returns</h2>
-          <p className="mt-2 text-[15px] leading-relaxed">{siteConfig.policies.returns}</p>
-        </section>
-        <section className={card} aria-labelledby="exc-h">
-          <h2 id="exc-h" className="font-condensed text-3xl">Exchanges</h2>
-          <p className="mt-2 text-[15px] leading-relaxed">{siteConfig.policies.exchange}</p>
+        <section className={card} aria-labelledby="final-h">
+          <h2 id="final-h" className="font-condensed text-3xl">Sales</h2>
+          <p className="mt-2 text-[15px] leading-relaxed">{siteConfig.policies.salesFinal}</p>
         </section>
         <section className={`${card} md:col-span-2`} aria-labelledby="priv-h">
           <h2 id="priv-h" className="font-condensed text-3xl">Privacy</h2>

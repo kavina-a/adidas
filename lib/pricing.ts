@@ -32,9 +32,9 @@ export const EMPTY_PRICE: PriceInfo = {
   retailOriginal: "",
 };
 
-/** Savings vs a known LKR comparison price (e.g. Dubai full price). Never converts AED. */
+/** Savings vs a known LKR comparison price. */
 export function computeSaving(priceLKR: number, compareLKR: number, badgeMinPct = DEFAULT_BADGE_MIN_PCT): PriceInfo {
-  return computePrice({ priceLKR, retail: { amount: compareLKR, currency: "LKR" } }, { LKR: 1, USD: 1, GBP: 1, EUR: 1, INR: 1 }, badgeMinPct);
+  return computePrice({ priceLKR, retail: { amount: compareLKR, currency: "LKR" } }, { LKR: 1, USD: 1, GBP: 1, EUR: 1, INR: 1, AED: 1 }, badgeMinPct);
 }
 
 export function toLKR(amount: number, currency: Currency, fx: FxRates): number {

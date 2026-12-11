@@ -1,6 +1,6 @@
 import type { Currency } from "./schema";
 
-const SYMBOLS: Record<Currency, string> = { LKR: "Rs", USD: "$", GBP: "£", EUR: "€", INR: "₹" };
+const SYMBOLS: Record<Currency, string> = { LKR: "Rs", USD: "$", GBP: "£", EUR: "€", INR: "₹", AED: "AED " };
 
 export const PRICE_ON_REQUEST = "Price on request";
 
@@ -31,6 +31,7 @@ export function formatAED(amount: number): string {
 /** Any supported currency in its own style: $100, £90, €60, ₹3,999, Rs 5,000. */
 export function formatMoney(amount: number, currency: Currency): string {
   if (currency === "LKR") return formatLKR(amount);
+  if (currency === "AED") return formatAED(amount);
   const hasDecimals = Math.abs(amount % 1) > 0.0001;
   const body = hasDecimals ? amount.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ",") : group(amount);
   return `${SYMBOLS[currency]}${body}`;

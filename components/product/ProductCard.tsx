@@ -73,15 +73,15 @@ export function ProductCard({ product: p, priority = false, heading: Heading = "
 
         <div className="mt-2 flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
           <span className={cn("font-ui text-[1.15rem] font-extrabold leading-none", sold && "text-muted")}>{formatAskingPrice(p.priceLKR)}</span>
+          {p.negotiable && !sold ? (
+            <span className="font-ui text-[10px] font-extrabold uppercase tracking-wide text-muted">{copy.card.negotiable}</span>
+          ) : null}
           {p.price.showStrike ? (
-            <s className="font-ui text-xs font-medium text-muted" aria-label={`Adidas price ${formatLKR(p.price.retailLKR)}`}>
+            <s className="font-ui text-xs font-medium text-muted" aria-label={`${copy.card.originalPrice} ${formatLKR(p.price.retailLKR)}`}>
               {formatLKR(p.price.retailLKR)}
             </s>
           ) : null}
         </div>
-        {p.price.showStrike && !sold ? (
-          <p className="mt-1 font-ui text-xs font-bold text-success">{copy.card.save$(p.price.savingLKR)}</p>
-        ) : null}
         {hint && !sold ? <p className="mt-1 text-xs text-muted">{hint}</p> : null}
 
         <div className="relative z-10 mt-auto flex items-center justify-between gap-2 pt-2">

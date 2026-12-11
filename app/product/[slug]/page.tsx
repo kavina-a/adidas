@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = getProduct(slug);
   if (!p) return {};
   const c = toCardData(p);
-  const saving = c.price.showStrike ? ` Save ${formatLKR(c.price.savingLKR)} vs the Dubai price.` : "";
+  const saving = c.price.showStrike ? ` Save ${c.price.savingPct}%.` : "";
   const title = p.colour ? `Adidas ${p.name}, ${p.colour}` : `Adidas ${p.name}`;
   const description = `${formatAskingPrice(p.priceLKR ?? null)}.${saving} ${p.description ?? ""}`.slice(0, 200);
   return {
@@ -143,14 +143,21 @@ export default async function ProductPage({ params }: Props) {
                 {p.colour && p.articleNo ? " · " : null}
                 {p.articleNo ? (
                   <>
-                    {copy.product.article} <span className="font-ui font-bold text-ink">{p.articleNo}</span>
+                    {copy.product.style} <span className="font-ui font-bold text-ink">{p.articleNo}</span>
                   </>
                 ) : null}
               </p>
             ) : null}
           </header>
 
-          <PriceBlock priceLKR={p.priceLKR ?? null} bundlePriceLKR={p.bundlePriceLKR} price={c.price} dubai={p.dubai} sold={sold} />
+          <PriceBlock
+            priceLKR={p.priceLKR ?? null}
+            bundlePriceLKR={p.bundlePriceLKR}
+            negotiable={p.negotiable}
+            price={c.price}
+            dubai={p.dubai}
+            sold={sold}
+          />
 
           <ProductFacts product={p} />
 
@@ -192,13 +199,7 @@ export default async function ProductPage({ params }: Props) {
                 <li><Link href="/delivery-and-payment" className="font-bold underline underline-offset-4">Delivery and payment details</Link></li>
               </ul>
             </details>
-            <details className={ACCORDION}>
-              <summary className={SUMMARY}>
-                {copy.product.accordion.returns}
-                <span aria-hidden="true" className="text-xl transition group-open:rotate-45">+</span>
-              </summary>
-              <p className="px-5 pb-5 text-[15px] leading-relaxed">{siteConfig.policies.returns} {siteConfig.policies.exchange}</p>
-            </details>
+            <p className="px-1 text-xs text-muted">{copy.product.salesFinal}</p>
           </div>
 
           <Disclaimer className="text-xs leading-relaxed text-muted" />

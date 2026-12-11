@@ -12,12 +12,15 @@ function Row({ label, value }: { label: string; value?: string | number | null }
 }
 
 export function ProductFacts({ product: p }: { product: Product }) {
-  const size = p.sizes[0]?.label;
+  const size = p.sizes
+    .filter((s) => s.stock > 0)
+    .map((s) => s.label)
+    .join(" · ");
   const rows = [
-    { label: copy.product.article, value: p.articleNo },
+    { label: copy.product.style, value: p.articleNo },
     { label: copy.product.category, value: p.category ? copy.categories[p.category].label : undefined },
     { label: copy.product.colour, value: p.colour },
-    { label: copy.product.size, value: size },
+    { label: copy.product.size, value: size || undefined },
     { label: copy.product.quantity, value: p.quantity },
     { label: copy.product.accordion.condition, value: p.condition },
   ].filter((r) => r.value != null && r.value !== "");

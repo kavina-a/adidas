@@ -42,16 +42,16 @@ export const copy = {
   },
 
   banner: {
-    eyebrow: "Save more than ever",
+    eyebrow: "Real Adidas. Real savings.",
     upTo: (pct: number) => `UP TO ${pct}% OFF`,
-    sub: "Compared with the official Adidas price",
+    sub: "Compared with the original price",
     cta: "See the savings",
   },
 
   trust: [
-    { title: "Priced from Dubai", body: "Each listing shows my Sri Lankan price next to the Dubai / adidas UAE price when I have it, plus similar items sold here." },
-    { title: "One-off stock", body: "Real items I'm holding. If it says 1 left, it's 1 left." },
-    { title: "Chat, don't checkout", body: "No accounts, no forms. Send your list on WhatsApp and I reply personally." },
+    { title: "Priced to sell", body: "Every listing shows my price next to the original, so you can see what you save." },
+    { title: "One-off stock", body: "These are the pieces I have now. If it says 1 left, it's 1 left." },
+    { title: "Chat, don't checkout", body: "No accounts, no forms. Send your list on WhatsApp and I reply myself." },
   ],
 
   steps: [
@@ -70,7 +70,7 @@ export const copy = {
 
   shop: {
     title: "Shop",
-    searchPlaceholder: "Search name, colour or article number",
+    searchPlaceholder: "Search name or colour",
     results: (n: number) => (n === 1 ? "1 item" : `${n} items`),
     clearAll: "Clear all",
     filters: "Filters",
@@ -113,7 +113,9 @@ export const copy = {
     reserved: "RESERVED",
     soldAsk: "Sold, ask me for similar",
     save$: (amount: number) => `Save ${formatLKR(amount)}`,
-    youSave: (amount: number) => `You save ${formatLKR(amount)} vs the Dubai price`,
+    youSave: (pct: number) => `You save ${pct}%`,
+    originalPrice: "Original price",
+    negotiable: "Negotiable",
   },
 
   product: {
@@ -131,35 +133,23 @@ export const copy = {
     comparing: "Comparing",
     share: "Share",
     shareCopied: "Link copied",
-    article: "Article no.",
+    style: "Style",
     category: "Category",
     colour: "Colour",
     quantity: "Quantity",
     priceOnRequest: "Price on request",
     each: "each",
     bundle: "Both together",
-    dubai: "Original Dubai / adidas UAE price",
-    dubaiFull: "Dubai price",
-    dubaiSale: "Sale price",
-    dubaiTag: "Dubai tag",
-    dubaiWas: "was",
-    dubaiNow: "now",
     checkOriginal: "Check the original",
-    similar: "Similar items in Sri Lanka",
+    similar: "Compare at",
     facebook: "See it on Facebook Marketplace",
+    salesFinal: "All sales final.",
     sizesLeft: (n: number) => (n === 1 ? "Only 1 left in this size" : `${n} left in this size`),
     outOfStock: "Out of stock",
-    how: "How we calculated this",
-    howOfficial: "Official Adidas price",
-    howRate: "Rate used",
-    howChecked: "Price checked on",
-    howLink: "See it on adidas.com",
-    howNote: "Our price is compared with the official Adidas price, converted to rupees at the rate above.",
     accordion: {
       description: "About this item",
       condition: "Condition",
       delivery: "Delivery",
-      returns: "Returns and exchanges",
     },
     soldTitle: "This one has sold",
     soldBody: "I might have something similar, or I can look for it.",
@@ -168,8 +158,8 @@ export const copy = {
     reservedBody: "It may come back if the sale falls through. Message me to join the waiting list.",
     reservedAsk: "Ask about it",
     conditionText: {
-      "new-with-tags": "Brand new with the original tags still attached.",
-      "new-no-tags": "Brand new and unworn. The tags have been removed.",
+      "new-with-tags": "Brand new, still labelled.",
+      "new-no-tags": "Brand new and unworn. Labels have been taken off.",
       "like-new": "Worn once or twice. In excellent shape, with no visible wear.",
     } as Record<string, string>,
     gallery: { zoom: "Zoom", close: "Close", photo: (i: number, n: number) => `Photo ${i} of ${n}` },
@@ -190,7 +180,7 @@ export const copy = {
     items: (n: number) => plural(n, "item"),
     empty: { title: "Your list is empty", body: "Add items and send them to me in one WhatsApp message.", cta: "Browse the shop" },
     subtotal: "Total",
-    saved: (amount: number) => `You save about ${formatLKR(amount)} vs the Dubai price`,
+    saved: (amount: number) => `You save about ${formatLKR(amount)} vs the original price`,
     name: "Your name (optional)",
     town: "Delivery town (optional)",
     remembered: "Saved on this device only, to fill in your message next time.",
@@ -241,14 +231,14 @@ export const copy = {
     needTwo: "Pick at least one more item to compare.",
     rows: {
       price: "Our price",
-      retail: "Adidas price",
+      retail: "Original price",
       savingRs: "You save (Rs)",
       savingPct: "You save (%)",
       condition: "Condition",
       category: "Category",
       colour: "Colour",
       sizes: "Sizes available",
-      article: "Article no.",
+      style: "Style",
       link: "Original page",
     },
     best: "Best value",
@@ -292,7 +282,7 @@ export const copy = {
       title: "How it works",
       intro: "No accounts, no checkout forms. Just you, me and WhatsApp.",
       steps: [
-        { title: "1. Browse and pick", body: "Find what you like. Every item shows the official Adidas price and how much you save." },
+        { title: "1. Browse and pick", body: "Find what you like. Every item shows the original price and how much you save." },
         { title: "2. Choose a size and add it", body: "Tap Add to my list. Add as many items as you want." },
         { title: "3. Send on WhatsApp", body: "Tap Send on WhatsApp. Your list is written for you. Just press send." },
         { title: "4. I confirm", body: "I check that everything is still in stock and agree delivery and payment with you." },
@@ -311,21 +301,17 @@ export const copy = {
     },
     {
       q: "Why is it cheaper than Adidas?",
-      a: "I buy a small number of genuine Adidas pieces in Dubai and sell them here in Ratmalana. Each listing shows my price next to the Dubai / adidas UAE price when I have it, with a link so you can check the original yourself.",
+      a: "I buy genuine Adidas in small lots and sell them here in Ratmalana. Each listing shows my price next to the original, with a link so you can check it yourself.",
     },
     {
       q: "Are the items genuine?",
       a: siteConfig.claimGenuine
-        ? "Yes. Every item is genuine. Each listing shows its condition and, where I have it, the Adidas article number so you can check it on adidas.com. Ask me for photos of tags or receipts any time."
-        : "Each listing shows its condition and, where I have it, the Adidas article number so you can check it on adidas.com. Ask me for extra photos of tags or labels any time.",
+        ? "Yes. Every item is genuine. Listings show condition and, where I have it, the style code so you can check it on adidas.com. Ask for extra photos any time."
+        : "Listings show condition and, where I have it, the style code so you can check it on adidas.com. Ask for extra photos any time.",
     },
     {
       q: "What if my size isn't listed?",
-      a: "Stock is one-off, so sizes are limited. Tap Message me and tell me what you need. I can often source it.",
-    },
-    {
-      q: "Can I return something?",
-      a: siteConfig.policies.returns,
+      a: "Stock is one-off, so sizes are limited. Message me with what you need — I can often source it.",
     },
     {
       q: "Is my data safe?",

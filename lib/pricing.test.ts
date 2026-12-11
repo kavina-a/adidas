@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { badgeText, computePrice, sumLines, toLKR, type FxRates } from "./pricing";
 
-const fx: FxRates = { LKR: 1, USD: 300, GBP: 380, EUR: 330, INR: 3.6 };
+const fx: FxRates = { LKR: 1, USD: 300, GBP: 380, EUR: 330, INR: 3.6, AED: 90.5 };
 const price = (amount: number, currency: FxRates extends Record<infer C, number> ? C : never, priceLKR: number) =>
   computePrice({ priceLKR, retail: { amount, currency } }, fx);
 

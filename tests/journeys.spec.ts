@@ -16,12 +16,12 @@ test("browse, filter, add two items, send on WhatsApp", async ({ page }) => {
   await page.getByRole("button", { name: "Shoes", exact: true }).click();
   await page.getByRole("button", { name: /^Show \d+ items?$/ }).click();
   await expect(page).toHaveURL(/cat=shoes/);
-  await expect(page.getByTestId("result-count")).toHaveText("2 items");
+  await expect(page.getByTestId("result-count")).toHaveText("3 items");
 
   await page.getByRole("link", { name: /Supernova Comfortglide/ }).first().click();
   await expect(page).toHaveURL(/\/product\/supernova-comfortglide/);
   await expect(page.getByTestId("price")).toHaveText("Rs 25,000");
-  await expect(page.getByTestId("dubai-price")).toBeVisible();
+  await expect(page.getByTestId("original-links")).toBeVisible();
   await expect(page.getByRole("link", { name: /Check the original/ }).first()).toBeVisible();
   await expect(page.getByTestId("fb-listing")).toBeVisible();
   await expect(page.getByTestId("sl-comparisons")).toBeVisible();
@@ -66,11 +66,13 @@ test("gaps in the data are shown honestly", async ({ page }) => {
   await expect(page.locator("img").first()).toBeVisible();
 
   await page.goto("/product/adizero-evo-sl");
-  await expect(page.getByTestId("price")).toHaveText("Rs 35,000");
-  await expect(page.getByRole("heading", { name: /ADIZERO EVO SL/i })).toBeVisible();
-  await expect(page.getByTestId("dubai-price")).toHaveCount(0);
-  await expect(page.getByTestId("fb-listing")).toHaveCount(0);
-  await expect(page.getByTestId("sl-comparisons")).toHaveCount(0);
+  await expect(page.getByTestId("price")).toHaveText("Rs 40,000");
+  await expect(page.getByTestId("negotiable")).toHaveText(/Negotiable/i);
+  await expect(page.getByRole("heading", { name: /Adizero Evo SL/i })).toBeVisible();
+  await expect(page.getByRole("radio", { name: /UK 7 \/ US 7\.5/ })).toBeVisible();
+  await expect(page.getByRole("radio", { name: /UK 10\.5 \/ US 11/ })).toBeVisible();
+  await expect(page.getByTestId("original-links")).toBeVisible();
+  await expect(page.locator("img").first()).toBeVisible();
 
   await page.goto("/product/stadium-3-stripes-tee");
   await expect(page.getByTestId("price")).toHaveText("Rs 9,500");
@@ -112,6 +114,16 @@ test("disclaimer and nine products on the home grid", async ({ page }) => {
   await expect(page.getByTestId("disclaimer")).toContainText("Independent reseller. Not affiliated with");
   await page.goto("/shop");
   await expect(page.locator("article :is(h2,h3)")).toHaveCount(9);
+});
+
+test("sales are final and no returns copy", async ({ page }) => {
+  for (const url of ["/product/adizero-evo-sl", "/delivery-and-payment", "/faq", "/about", "/how-it-works"]) {
+    await page.goto(url);
+    await expect(page.getByText(/returns and exchanges/i)).toHaveCount(0);
+    await expect(page.getByRole("heading", { name: /^Returns$/ })).toHaveCount(0);
+  }
+  await page.goto("/delivery-and-payment");
+  await expect(page.getByText("All sales final.")).toBeVisible();
 });
 
 test("no horizontal scroll on any main page", async ({ page }) => {

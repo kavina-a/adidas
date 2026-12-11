@@ -3,7 +3,7 @@ import path from "node:path";
 import { ImageResponse } from "next/og";
 import sharp from "sharp";
 import { getProduct, getProducts, toCardData } from "@/lib/catalog";
-import { formatAskingPrice, formatLKR } from "@/lib/format";
+import { formatAskingPrice } from "@/lib/format";
 import { siteConfig } from "@/site.config";
 
 export const alt = "Product preview";
@@ -52,7 +52,7 @@ export default async function OgImage({ params }: { params: Promise<{ slug: stri
             </div>
             {c.price.showStrike ? (
               <div style={{ display: "flex", fontSize: 30, color: "#c6d87d", marginTop: 8 }}>
-                Save {formatLKR(c.price.savingLKR)} vs Dubai
+                You save {c.price.savingPct}%
               </div>
             ) : null}
             <div style={{ display: "flex", fontSize: 18, color: "#8aa0a0", marginTop: 22 }}>Independent reseller. Not affiliated with adidas AG.</div>

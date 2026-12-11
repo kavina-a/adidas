@@ -26,7 +26,7 @@ Set `"status": "sold"` (or `"reserved"`) on its block. Setting every size's `sto
 
 ### Change the number, prices and exchange rates
 Everything you decide is in `site.config.ts`: store name, `whatsappNumber` (94 + number without the leading 0, no plus), `fxRates`,
-delivery fees and days, payment methods, returns/exchange/privacy text, reply time, `claimGenuine`. Item prices are `priceLKR` in `data/products.json`.
+delivery fees and days, payment methods, privacy text, reply time, `claimGenuine`. Item prices are `priceLKR` in `data/products.json`.
 Discounts are never typed in: the site works out the saving from the official Adidas price (`retail`) and yours.
 Re-check official prices every month: the build warns about prices checked more than 30 days ago.
 
@@ -40,7 +40,7 @@ Re-check official prices every month: the build warns about prices checked more 
 - [ ] Set your real store name, `whatsappNumber`, reply time, owner name and photo (`siteConfig.owner`)
 - [ ] Set real `fxRates`, delivery fees, payment text, policies; then set `needsOwnerReview: false`
 - [ ] Confirm the size guide in `lib/sizeGuide.ts`
-- [x] Import your real products (`npm run ingest`), with Dubai prices and comparisons where known
+- [x] Import your real products (`npm run ingest`), with original prices and comparisons where known
 - [ ] Replace `public/icons/icon-192.png` and `icon-512.png` with your logo
 - [ ] Set `claimGenuine: true` only if every item is genuine and you can show proof
 - [ ] `npm run check`, then deploy with `SITE_MODE=production`

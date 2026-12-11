@@ -9,7 +9,7 @@ export interface MessageLine {
   qty: number;
   /** Our price per unit. Null when the owner has not set an asking price. */
   unitPrice: number | null;
-  /** Official / Dubai comparison price per unit in rupees, when known. */
+  /** Original retail per unit in rupees, when known. */
   unitRetail: number;
   /** Only mention the comparison price when we are genuinely cheaper. */
   showRetail: boolean;

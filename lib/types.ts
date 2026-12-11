@@ -30,6 +30,7 @@ export interface CardData {
   /** Null when the owner has not set an asking price. */
   priceLKR: number | null;
   bundlePriceLKR?: number;
+  negotiable?: boolean;
   retailCurrency?: Currency;
   /** First adidas.* link, if the listing has one. */
   retailUrl?: string;

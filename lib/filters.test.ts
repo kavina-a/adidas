@@ -12,7 +12,7 @@ import {
 } from "./filters";
 import type { CardData } from "./types";
 
-const fx = { LKR: 1, USD: 300, GBP: 380, EUR: 330, INR: 3.6 };
+const fx = { LKR: 1, USD: 300, GBP: 380, EUR: 330, INR: 3.6, AED: 90.5 };
 let n = 0;
 function card(over: Partial<CardData> & { retailUSD?: number } = {}): CardData {
   n++;

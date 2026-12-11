@@ -3,7 +3,7 @@ import { z } from "zod";
 export const CATEGORIES = ["shoes", "clothing", "bags", "accessories"] as const;
 export const GENDERS = ["men", "women", "unisex", "kids"] as const;
 export const CONDITIONS = ["new-with-tags", "new-no-tags", "like-new"] as const;
-export const CURRENCIES = ["LKR", "USD", "GBP", "EUR", "INR"] as const;
+export const CURRENCIES = ["LKR", "USD", "GBP", "EUR", "INR", "AED"] as const;
 export const STATUSES = ["available", "reserved", "sold"] as const;
 
 export type Category = (typeof CATEGORIES)[number];
@@ -57,15 +57,16 @@ const ComparisonSchema = z.object({
     .optional(),
 });
 
+const SourceLinkSchema = z.object({
+  url: z.url("must be a full web address"),
+  label: z.string().min(1).optional(),
+});
+
 const DubaiSchema = z.object({
+  /** Official full (not sale) price in AED. Converted to LKR for the strikethrough. */
   priceAed: z.number().positive().nullable().optional(),
   priceLkr: z.number().int().positive().nullable().optional(),
-  salePriceAed: z.number().positive().nullable().optional(),
-  salePriceLkr: z.number().int().positive().nullable().optional(),
-  tagWasAed: z.number().positive().optional(),
-  tagNowAed: z.number().positive().optional(),
-  note: z.string().min(1).optional(),
-  sourceLinks: z.array(z.url("must be a full web address")).optional(),
+  sourceLinks: z.array(SourceLinkSchema).optional(),
 });
 
 export const ProductSchema = z.object({
@@ -91,6 +92,7 @@ export const ProductSchema = z.object({
   priceLKR: z.number().int("price must be a whole number of rupees").positive().nullable().optional(),
   /** Both-together price when more than one of the same item is held. */
   bundlePriceLKR: z.number().int().positive().optional(),
+  negotiable: z.boolean().optional(),
   dubai: DubaiSchema.optional(),
   sriLankaComparisons: z.array(ComparisonSchema).optional(),
   fbListingUrl: z.url("must be a full web address").optional(),
@@ -104,6 +106,7 @@ export const ProductSchema = z.object({
 export type Product = z.infer<typeof ProductSchema>;
 export type Size = Product["sizes"][number];
 export type DubaiPrice = NonNullable<Product["dubai"]>;
+export type SourceLink = NonNullable<DubaiPrice["sourceLinks"]>[number];
 export type SriLankaComparison = NonNullable<Product["sriLankaComparisons"]>[number];
 
 export interface ValidationResult {

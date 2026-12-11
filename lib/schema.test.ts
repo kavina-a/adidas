@@ -35,10 +35,11 @@ describe("catalogue", () => {
     const ultrabounce = products.find((p) => p.id === "M003")!;
     expect(ultrabounce.priceLKR).toBeNull();
     const adizero = products.find((p) => p.id === "FB-ADIZERO-EVO-SL")!;
-    expect(adizero.articleNo).toBeUndefined();
-    expect(adizero.category).toBeUndefined();
-    expect(adizero.description).toBeUndefined();
-    expect(adizero.images).toHaveLength(1);
+    expect(adizero.articleNo).toBe("JH6206");
+    expect(adizero.priceLKR).toBe(40000);
+    expect(adizero.negotiable).toBe(true);
+    expect(adizero.images).toHaveLength(7);
+    expect(adizero.sizes).toHaveLength(2);
     const pair = products.find((p) => p.id === "M012")!;
     expect(pair.quantity).toBe(2);
     expect(pair.bundlePriceLKR).toBe(17000);

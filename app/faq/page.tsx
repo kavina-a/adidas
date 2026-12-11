@@ -4,7 +4,7 @@ import { copy } from "@/lib/copy";
 
 export const metadata: Metadata = {
   title: "FAQ",
-  description: "Answers about ordering on WhatsApp, prices, sizes, genuine items and returns.",
+  description: "Answers about ordering on WhatsApp, prices, sizes and genuine items.",
   alternates: { canonical: "/faq" },
 };
 

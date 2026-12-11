@@ -29,7 +29,8 @@ export const siteConfig = {
 
   // ── Money ───────────────────────────────────────────────────────────────
   /** [YOU FILL] How many rupees one unit of each currency is worth today. LKR is always 1. */
-  fxRates: { LKR: 1, USD: 300, GBP: 380, EUR: 330, INR: 3.6 } satisfies Record<Currency, number>,
+  /** AED uses ~90.5 LKR, in line with the pack's adidas UAE conversions. */
+  fxRates: { LKR: 1, USD: 300, GBP: 380, EUR: 330, INR: 3.6, AED: 90.5 } satisfies Record<Currency, number>,
   /** Warn at build time when an official price was last checked longer ago than this. */
   priceStaleDays: 30,
   /** A percentage badge only shows from this saving upward. */
@@ -43,9 +44,9 @@ export const siteConfig = {
   claimGenuine: false,
   /** What you can show buyers as proof. Listed next to the genuine claim. */
   genuineProof: [
-    "Original tags and packaging where the item has them",
-    "Purchase receipts available on request",
-    "Article number printed on every item, so you can check it on adidas.com",
+    "Original packaging where the item has it",
+    "Receipts on request",
+    "Style code on the item so you can check it on adidas.com",
   ],
 
   // ── Owner ───────────────────────────────────────────────────────────────
@@ -54,7 +55,7 @@ export const siteConfig = {
     name: "Kavina",
     /** [YOU FILL] Drop a photo at /public/about/owner.jpg and set this to "/about/owner.jpg". */
     photo: null as string | null,
-    bio: "I'm a private seller in Ratmalana, Sri Lanka. I buy genuine Adidas pieces in Dubai and resell them here — one-off stock, with the Dubai/adidas UAE price shown next to mine when I have it.",
+    bio: "Private seller in Ratmalana. Genuine Adidas, one-off stock, priced for Sri Lanka.",
     /** [YOU FILL] */
     location: "Ratmalana, Sri Lanka",
     instagram: null as string | null,
@@ -75,12 +76,9 @@ export const siteConfig = {
 
   // ── Policies (conservative defaults: confirm before launch) ─────────────
   policies: {
-    returns:
-      "If an item isn't as described, tell me within 48 hours of delivery with photos and I'll arrange a refund or exchange. Items must be unworn and in the same condition you received them.",
-    exchange:
-      "Wrong size? Message me within 48 hours. Exchanges are subject to stock, and the buyer covers return delivery unless the item was not as described.",
+    salesFinal: "All sales final.",
     privacy:
-      "This site has no accounts and no checkout. Your list, saved items and compare picks are stored on your own device only. We use cookieless analytics that count visits and button clicks without identifying you. When you tap Send on WhatsApp, your chat is directly with the owner and is handled under WhatsApp's own terms.",
+      "This site has no accounts and no checkout. Your list, saved items and compare picks stay on your own device. Analytics count visits without identifying you. WhatsApp chats are directly with me.",
   },
 
   /**

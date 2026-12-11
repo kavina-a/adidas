@@ -3,7 +3,7 @@ import { computePrice } from "./pricing";
 import { addToList, changeSize, itemKey, removeItem, resolveList, setQty } from "./list";
 import type { CardData } from "./types";
 
-const fx = { LKR: 1, USD: 300, GBP: 380, EUR: 330, INR: 3.6 };
+const fx = { LKR: 1, USD: 300, GBP: 380, EUR: 330, INR: 3.6, AED: 90.5 };
 function card(over: Partial<CardData> = {}): CardData {
   return {
     id: "a",

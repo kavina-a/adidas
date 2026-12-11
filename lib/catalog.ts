@@ -3,7 +3,7 @@ import path from "node:path";
 import rawProducts from "@/data/products.json";
 import blurMap from "@/data/blur.generated.json";
 import { isProductionMode, siteConfig } from "@/site.config";
-import { computeSaving, EMPTY_PRICE } from "./pricing";
+import { computePrice, EMPTY_PRICE } from "./pricing";
 import { isAdidasHost, validateProducts, type Product, type Status } from "./schema";
 import type { CardData } from "./types";
 
@@ -74,17 +74,43 @@ export function effectiveStatus(p: Pick<Product, "status" | "sizes">): Status {
   return p.status;
 }
 
+export function sourceHref(link: { url: string; label?: string }): string {
+  return link.url;
+}
+
+export function sourceLabel(link: { url: string; label?: string }): string {
+  if (link.label) return link.label;
+  try {
+    const host = new URL(link.url).hostname.replace(/^www\./, "");
+    if (host.endsWith("adidas.ae")) return "Check the original (adidas UAE)";
+    if (host.endsWith("adidas.sa")) return "Check the original (adidas Saudi Arabia)";
+    if (host.endsWith("adidas.com.au")) return "Check the original (adidas Australia)";
+    if (host.endsWith("adidas.co.uk")) return "Check the original (adidas UK)";
+    if (host.includes("adidas.")) return "Check the original";
+    if (host.includes("goat.com")) return "GOAT (same style)";
+    return `Check the original (${host})`;
+  } catch {
+    return "Check the original";
+  }
+}
+
 export function firstAdidasUrl(p: Product): string | undefined {
-  return p.dubai?.sourceLinks?.find((u) => isAdidasHost(u));
+  return p.dubai?.sourceLinks?.map(sourceHref).find((u) => isAdidasHost(u));
+}
+
+function originalRetail(p: Product): { amount: number; currency: "AED" | "LKR" } | null {
+  if (p.dubai?.priceAed) return { amount: p.dubai.priceAed, currency: "AED" };
+  if (p.dubai?.priceLkr) return { amount: p.dubai.priceLkr, currency: "LKR" };
+  return null;
 }
 
 export function toCardData(p: Product): CardData {
   const cover = p.images[0];
   const blur = (blurMap as Record<string, string>)[cover.src] ?? DEFAULT_BLUR;
-  const dubaiLkr = p.dubai?.priceLkr ?? null;
+  const retail = originalRetail(p);
   const price =
-    p.priceLKR != null && dubaiLkr != null
-      ? computeSaving(p.priceLKR, dubaiLkr, siteConfig.badgeMinPct)
+    p.priceLKR != null && retail
+      ? computePrice({ priceLKR: p.priceLKR, retail }, siteConfig.fxRates, siteConfig.badgeMinPct)
       : EMPTY_PRICE;
   return {
     id: p.id,
@@ -101,6 +127,7 @@ export function toCardData(p: Product): CardData {
     quantity: p.quantity,
     priceLKR: p.priceLKR ?? null,
     bundlePriceLKR: p.bundlePriceLKR,
+    negotiable: p.negotiable,
     retailUrl: firstAdidasUrl(p),
     price,
     status: effectiveStatus(p),

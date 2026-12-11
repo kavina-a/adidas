@@ -49,7 +49,7 @@ export function ComparePage({ cards }: { cards: CardData[] }) {
       text("category", r.category, (c) => (c.category ? `${copy.categories[c.category].label}${c.line ? `, ${c.line}` : ""}` : "")),
       text("colour", r.colour, (c) => c.colour ?? ""),
       text("sizes", r.sizes, (c) => sizeHint(c.sizes).replace(/^Sizes? /, "") || "None in stock"),
-      text("article", r.article, (c) => c.articleNo ?? "Not listed"),
+      text("style", r.style, (c) => c.articleNo ?? "Not listed"),
     ];
   }, [items]);
 
