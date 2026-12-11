@@ -56,6 +56,7 @@ Re-check original prices every month: the build warns about prices checked more 
 | Data rules | `lib/schema.ts` (Zod; fails the build with readable errors) |
 | Every UI string | `lib/copy.ts` (ready for Sinhala/Tamil later) |
 | Design tokens | `app/globals.css` (`@theme`); dev-only `/styleguide` |
+| Public hostnames (retired aliases 404) | `lib/hosts.ts` (enforced by `proxy.ts`) |
 
 Dependencies, and why: `next`/`react` (framework), `zod` (data validation), `lucide-react` (icons), `@vercel/analytics` (cookieless analytics),
 dev: `vitest` (unit tests), `@playwright/test` (journeys), `sharp` (placeholder/blur images, OG photos), `tsx` (scripts).

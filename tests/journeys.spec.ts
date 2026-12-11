@@ -145,6 +145,32 @@ test("sales are final and no returns copy", async ({ page }) => {
   await expect(page.getByText("All sales final.")).toBeVisible();
 });
 
+test("retired production hosts return a plain 404, not a redirect", async ({ request }) => {
+  const blocked = [
+    "adidas-cyan-alpha.vercel.app",
+    "kavina-marketplace.vercel.app",
+    "adidas-kavinas-projects-3c07b95b.vercel.app",
+    "adidas-git-main-kavinas-projects-3c07b95b.vercel.app",
+  ];
+  for (const host of blocked) {
+    for (const path of ["/", "/shop", "/icons/icon-192.png"]) {
+      const res = await request.get(path, { headers: { host }, maxRedirects: 0 });
+      expect(res.status(), `${host} ${path}`).toBe(404);
+      expect(res.headers()["location"]).toBeFalsy();
+      expect(await res.text()).toMatch(/not found/i);
+    }
+  }
+  expect((await request.get("/", { headers: { host: "localhost:3100" } })).status()).toBe(200);
+  expect((await request.get("/", { headers: { host: "marketplace-lk.vercel.app" } })).status()).toBe(200);
+  expect(
+    (
+      await request.get("/", {
+        headers: { host: "adidas-git-cursor-block-old-hosts-88b5-kavinas-projects-3c07b95b.vercel.app" },
+      })
+    ).status(),
+  ).toBe(200);
+});
+
 test("no horizontal scroll on any main page", async ({ page }) => {
   for (const url of ["/", "/shop", "/product/supernova-comfortglide", "/categories", "/list", "/faq", "/delivery-and-payment"]) {
     await page.goto(url);
