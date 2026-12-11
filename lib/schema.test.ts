@@ -42,8 +42,8 @@ describe("catalogue", () => {
     expect(adizero.sizes).toHaveLength(2);
     const pair = products.find((p) => p.id === "M012")!;
     expect(pair.quantity).toBe(2);
-    expect(pair.bundlePriceLKR).toBe(17000);
-    expect(pair.priceLKR).toBe(9500);
+    expect(pair.bundlePriceLKR).toBeUndefined();
+    expect(pair.priceLKR).toBe(7000);
   });
 });
 

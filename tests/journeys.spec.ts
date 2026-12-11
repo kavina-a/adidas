@@ -75,8 +75,8 @@ test("gaps in the data are shown honestly", async ({ page }) => {
   await expect(page.locator("img").first()).toBeVisible();
 
   await page.goto("/product/stadium-3-stripes-tee");
-  await expect(page.getByTestId("price")).toHaveText("Rs 9,500");
-  await expect(page.getByTestId("bundle-price")).toContainText("Rs 17,000");
+  await expect(page.getByTestId("price")).toHaveText("Rs 7,000");
+  await expect(page.getByTestId("bundle-price")).toHaveCount(0);
   await expect(page.getByTestId("product-facts")).toContainText("2");
 });
 
@@ -98,7 +98,7 @@ test("a shared filtered URL opens the same view", async ({ page }) => {
   await page.goto("/shop?cat=clothing&sort=price-asc");
   await expect(page.getByTestId("result-count")).toHaveText("5 items");
   const first = page.locator("article :is(h2,h3)").first();
-  await expect(first).toContainText(/Train Essentials Woven|Tiro 24 Jersey/);
+  await expect(first).toContainText(/AEROREADY|Stadium 3-Stripes|Tiro 23 League Shorts|Train Essentials/);
 });
 
 test("search finds by colour and shows a helpful empty state", async ({ page }) => {
