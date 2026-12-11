@@ -61,9 +61,10 @@ test("browse, filter, add two items, send on WhatsApp", async ({ page }) => {
 
 test("gaps in the data are shown honestly", async ({ page }) => {
   await page.goto("/product/ultrabounce-grey");
-  await expect(page.getByTestId("price")).toHaveText("Rs 18,000");
+  await expect(page.getByTestId("price")).toHaveText("Rs 10,000");
   await expect(page.getByTestId("original-price")).toContainText("Rs 24,000");
   await expect(page.getByTestId("original-price")).toContainText("$80");
+  await expect(page.getByText("-58%").first()).toBeVisible();
   await expect(page.getByTestId("original-links").getByRole("link")).toHaveAttribute(
     "href",
     "https://www.azadea.com/lb/en/buy-adidas-outlet-ultrabounce-shoes-grey/A9_HP5773_ONE.html",

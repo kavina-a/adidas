@@ -33,7 +33,7 @@ describe("catalogue", () => {
   it("keeps gaps instead of inventing data", () => {
     const { products } = validateProducts(raw);
     const ultrabounce = products.find((p) => p.id === "M003")!;
-    expect(ultrabounce.priceLKR).toBe(18000);
+    expect(ultrabounce.priceLKR).toBe(10000);
     expect(ultrabounce.dubai?.priceUsd).toBe(80);
     expect(ultrabounce.dubai?.sourceLinks?.[0]?.url).toContain("HP5773");
     const adizero = products.find((p) => p.id === "FB-ADIZERO-EVO-SL")!;
