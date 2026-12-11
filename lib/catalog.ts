@@ -98,8 +98,9 @@ export function firstAdidasUrl(p: Product): string | undefined {
   return p.dubai?.sourceLinks?.map(sourceHref).find((u) => isAdidasHost(u));
 }
 
-function originalRetail(p: Product): { amount: number; currency: "AED" | "LKR" } | null {
+function originalRetail(p: Product): { amount: number; currency: "AED" | "USD" | "LKR" } | null {
   if (p.dubai?.priceAed) return { amount: p.dubai.priceAed, currency: "AED" };
+  if (p.dubai?.priceUsd) return { amount: p.dubai.priceUsd, currency: "USD" };
   if (p.dubai?.priceLkr) return { amount: p.dubai.priceLkr, currency: "LKR" };
   return null;
 }

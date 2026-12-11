@@ -29,17 +29,25 @@
     "gender": "men",
     "colour": "Grey (Grey Three / Cloud White / Grey Five)",
     "articleNo": "HP5773",
-    "description": "Grey Ultrabounce runners, boxed. Bounce cushioning for daily miles. UK 8.5 / US 9.",
+    "description": "Boxed. Grey Ultrabounce daily runners with Bounce cushioning. UK 8.5 / US 9.",
     "quantity": 1,
-    "priceLKR": null,
+    "priceLKR": 18000,
     "dubai": {
+      "priceUsd": 80,
       "sourceLinks": [
         {
-          "url": "https://www.goat.com/sneakers/adidas-ultrabounce-hp5773",
-          "label": "GOAT — Ultrabounce HP5773"
+          "url": "https://www.azadea.com/lb/en/buy-adidas-outlet-ultrabounce-shoes-grey/A9_HP5773_ONE.html",
+          "label": "Check the original (Azadea — Ultrabounce HP5773)"
         }
       ]
-    }
+    },
+    "sriLankaComparisons": [
+      {
+        "label": "Compare at: Forza.lk (Ultrabounce, blue, UK 8.5)",
+        "priceLkr": 28500,
+        "url": "https://forza.lk/product/adidas-ultra-bounce"
+      }
+    ]
   },
   {
     "id": "M006",

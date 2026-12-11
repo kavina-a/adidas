@@ -65,6 +65,8 @@ const SourceLinkSchema = z.object({
 const DubaiSchema = z.object({
   /** Official full (not sale) price in AED. Converted to LKR for the strikethrough. */
   priceAed: z.number().positive().nullable().optional(),
+  /** Official full (not sale) USD retail, when the adidas page is USD not AED. */
+  priceUsd: z.number().positive().nullable().optional(),
   priceLkr: z.number().int().positive().nullable().optional(),
   sourceLinks: z.array(SourceLinkSchema).optional(),
 });

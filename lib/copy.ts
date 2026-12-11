@@ -291,7 +291,7 @@ export const copy = {
     },
     delivery: { title: "Delivery and payment" },
     faq: { title: "Questions and answers" },
-    about: { title: "About", contact: "Contact" },
+    about: { title: "About", contact: "Contact", soldBy: `Sold by ${siteConfig.storeName}` },
   },
 
   faq: [

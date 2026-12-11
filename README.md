@@ -1,4 +1,4 @@
-# Kavina's Thrift Store: Adidas resale storefront (Sri Lanka)
+# Marketplace: Adidas resale storefront (Sri Lanka)
 
 A mobile-first online shop for a one-person reseller. Visitors browse, pick sizes, and land in WhatsApp with a ready-written message.
 No checkout, no accounts, no backend. Next.js (App Router) + TypeScript (strict) + Tailwind, deployed to Vercel.

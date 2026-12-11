@@ -7,10 +7,10 @@ import type { Currency } from "@/lib/schema";
 export const siteConfig = {
   // ── Identity ────────────────────────────────────────────────────────────
   /** [YOU FILL] Your own store name. It must NOT contain "Adidas". */
-  storeName: "Kavina's Thrift Store",
+  storeName: "Marketplace",
   /** Short form for tight spaces (top bar on small phones). */
-  shortName: "Kavina's",
-  /** [YOU FILL] Public site address, e.g. https://kavinas.lk. Set NEXT_PUBLIC_SITE_URL on Vercel. */
+  shortName: "Marketplace",
+  /** [YOU FILL] Public site address. Set NEXT_PUBLIC_SITE_URL on Vercel. */
   siteUrl:
     process.env.NEXT_PUBLIC_SITE_URL ??
     (process.env.VERCEL_PROJECT_PRODUCTION_URL
@@ -52,10 +52,10 @@ export const siteConfig = {
   // ── Owner ───────────────────────────────────────────────────────────────
   owner: {
     /** [YOU FILL] */
-    name: "Kavina",
+    name: "Marketplace",
     /** [YOU FILL] Drop a photo at /public/about/owner.jpg and set this to "/about/owner.jpg". */
     photo: null as string | null,
-    bio: "Private seller in Ratmalana. Genuine Adidas, one-off stock, priced for Sri Lanka.",
+    bio: "Sold by Marketplace. Private seller in Ratmalana. Genuine Adidas, one-off stock, priced for Sri Lanka.",
     /** [YOU FILL] */
     location: "Ratmalana, Sri Lanka",
     instagram: null as string | null,

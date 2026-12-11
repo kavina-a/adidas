@@ -11,7 +11,7 @@ import { siteConfig } from "@/site.config";
 
 export const metadata: Metadata = {
   title: "About and contact",
-  description: `Meet ${siteConfig.owner.name}, the independent reseller behind ${siteConfig.storeName}.`,
+  description: `Sold by ${siteConfig.storeName}. Independent Adidas reseller in ${siteConfig.owner.location}.`,
   alternates: { canonical: "/about" },
 };
 
@@ -30,7 +30,8 @@ export default function Page() {
           )}
         </div>
         <div>
-          <h2 className="font-condensed text-4xl">{o.name}, {o.location}</h2>
+          <h2 className="font-condensed text-4xl">{copy.pages.about.soldBy}</h2>
+          <p className="mt-1 text-sm text-muted">{o.location}</p>
           <p className="mt-2 text-[15px] leading-relaxed">{o.bio}</p>
           <h3 className="mt-5 font-ui text-sm font-extrabold uppercase tracking-wider">How I source and check items</h3>
           <ul className="mt-2 list-disc space-y-1 pl-5 text-[15px]">

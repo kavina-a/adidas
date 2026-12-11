@@ -43,8 +43,9 @@ export function Footer() {
         <div>
           <h2 className="font-ui text-xs font-bold uppercase tracking-widest text-white/60">{copy.footer.contact}</h2>
           <p className="mt-3 text-sm text-white/85">
-            {siteConfig.owner.name}, {siteConfig.owner.location}
+            {copy.pages.about.soldBy}
           </p>
+          <p className="mt-1 text-sm text-white/70">{siteConfig.owner.location}</p>
           {siteConfig.owner.instagram ? (
             <a href={siteConfig.owner.instagram} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex min-h-11 items-center text-sm underline underline-offset-4">
               Instagram
