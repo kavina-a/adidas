@@ -1,15 +1,20 @@
 import Link from "next/link";
 import { cn } from "@/components/ui/cn";
 import { copy } from "@/lib/copy";
-import type { Category } from "@/lib/schema";
+import { CATEGORIES, type Category } from "@/lib/schema";
 
+const ACCENTS = [
+  { border: "border-accent-1", bg: "bg-accent-1" },
+  { border: "border-accent-2", bg: "bg-accent-2" },
+  { border: "border-accent-3", bg: "bg-accent-3" },
+  { border: "border-accent-4", bg: "bg-accent-4" },
+] as const;
 const STYLE: Record<Category, { border: string; bg: string }> = {
-  shoes: { border: "border-accent-1", bg: "bg-accent-1" },
-  clothing: { border: "border-accent-2", bg: "bg-accent-2" },
-  bags: { border: "border-accent-3", bg: "bg-accent-3" },
-  accessories: { border: "border-accent-4", bg: "bg-accent-4" },
+  shoes: ACCENTS[0],
+  clothing: ACCENTS[1],
+  bags: ACCENTS[2],
+  accessories: ACCENTS[3],
 };
-const ORDER: Category[] = ["shoes", "clothing", "bags", "accessories"];
 
 /**
  * Layered, folded tab cards (style reference 2). Each card overlaps the one
@@ -18,8 +23,8 @@ const ORDER: Category[] = ["shoes", "clothing", "bags", "accessories"];
 export function CategoryStack({ counts, tall = false }: { counts: Record<string, number>; tall?: boolean }) {
   return (
     <ul className="flex flex-col rounded-sheet bg-ink p-3 pt-5 md:p-5 md:pt-7" aria-label={copy.sections.categories}>
-      {ORDER.map((cat, i) => {
-        const s = STYLE[cat];
+      {CATEGORIES.map((cat, i) => {
+        const s = STYLE[cat] ?? ACCENTS[i % ACCENTS.length];
         const n = counts[cat] ?? 0;
         return (
           <li key={cat} className={cn("relative", i > 0 && "-mt-5")} style={{ zIndex: i + 1 }}>

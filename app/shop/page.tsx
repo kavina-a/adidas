@@ -7,8 +7,8 @@ import { copy } from "@/lib/copy";
 import { siteConfig } from "@/site.config";
 
 export const metadata: Metadata = {
-  title: "Shop Adidas at Sri Lankan prices",
-  description: `Browse shoes, clothing, bags and accessories. Every price is shown next to the official Adidas price. Order on WhatsApp from ${siteConfig.storeName}.`,
+  title: "Shop quality finds at friendly prices",
+  description: `Browse shoes, clothing, bags and accessories. Great deals on pre-loved and new items. Order on WhatsApp from ${siteConfig.storeName}.`,
   alternates: { canonical: "/shop" },
 };
 

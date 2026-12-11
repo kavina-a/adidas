@@ -94,8 +94,10 @@ export function sourceLabel(link: { url: string; label?: string }): string {
   }
 }
 
-export function firstAdidasUrl(p: Product): string | undefined {
-  return p.dubai?.sourceLinks?.map(sourceHref).find((u) => isAdidasHost(u));
+/** Prefer an official brand page when we have one, otherwise the first source link. */
+export function firstRetailUrl(p: Product): string | undefined {
+  const urls = p.dubai?.sourceLinks?.map(sourceHref) ?? [];
+  return urls.find((u) => isAdidasHost(u)) ?? urls[0];
 }
 
 function originalRetail(p: Product): { amount: number; currency: "AED" | "USD" | "LKR" } | null {
@@ -117,6 +119,7 @@ export function toCardData(p: Product): CardData {
     id: p.id,
     slug: p.slug,
     name: p.name,
+    brand: p.brand,
     category: p.category,
     gender: p.gender,
     line: p.line,
@@ -129,7 +132,7 @@ export function toCardData(p: Product): CardData {
     priceLKR: p.priceLKR ?? null,
     bundlePriceLKR: p.bundlePriceLKR,
     negotiable: p.negotiable,
-    retailUrl: firstAdidasUrl(p),
+    retailUrl: firstRetailUrl(p),
     price,
     status: effectiveStatus(p),
     featured: !!p.featured,

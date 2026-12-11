@@ -88,11 +88,6 @@ export function sizeHint(sizes: { label: string; stock: number }[]): string {
   return `Sizes ${first} to ${last}`;
 }
 
-/** "Adidas Samba OG" without doubling the brand when the name already has it. */
-export function withBrand(name: string): string {
-  return /^adidas\b/i.test(name) ? name : `Adidas ${name}`;
-}
-
 export function titleCaseCondition(c: string): string {
   return (
     { "new-with-tags": "New with tags", "new-no-tags": "New, no tags", "like-new": "Like new" } as Record<string, string>

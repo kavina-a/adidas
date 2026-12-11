@@ -77,6 +77,13 @@ describe("validation errors name the product and the field", () => {
     (b.sizes as { label: string; stock: number }[]).push({ label: "UK 7.5", stock: 1 });
     expect(validateProducts([b]).errors.join("\n")).toMatch(/sizes: size labels must be unique/);
   });
+  it("accepts an optional brand so mixed catalogues can name the item's maker", () => {
+    const p = sample();
+    p.brand = "Nike";
+    const r = validateProducts([p]);
+    expect(r.errors).toEqual([]);
+    expect(r.products[0].brand).toBe("Nike");
+  });
   it("accepts a missing asking price, category, colour and size", () => {
     const p = sample();
     p.priceLKR = null;

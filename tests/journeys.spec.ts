@@ -123,6 +123,18 @@ test("disclaimer and nine products on the home grid", async ({ page }) => {
   await expect(page.locator("article :is(h2,h3)")).toHaveCount(9);
 });
 
+test("home presents as a marketplace, not an adidas store", async ({ page }) => {
+  await page.goto("/");
+  const hero = page.getByRole("heading", { level: 1 });
+  await expect(hero).toContainText(/good stuff/i);
+  await expect(hero).toContainText(/low prices/i);
+  await expect(hero).not.toContainText(/adidas/i);
+  await expect(page).toHaveTitle(/The Marketplace/i);
+  await expect(page).not.toHaveTitle(/adidas/i);
+  await expect(page.getByRole("heading", { name: /three steps to buy/i })).toBeVisible();
+  await expect(page.getByText(/why is it cheaper than adidas/i)).toHaveCount(0);
+});
+
 test("sales are final and no returns copy", async ({ page }) => {
   for (const url of ["/product/adizero-evo-sl", "/delivery-and-payment", "/faq", "/about", "/how-it-works"]) {
     await page.goto(url);

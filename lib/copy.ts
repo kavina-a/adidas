@@ -1,5 +1,6 @@
 import { siteConfig } from "@/site.config";
 import { formatLKR, plural } from "./format";
+import type { Category } from "./schema";
 
 /**
  * Every visitor-facing string lives here so Sinhala and Tamil can be added later
@@ -8,7 +9,7 @@ import { formatLKR, plural } from "./format";
  */
 export const copy = {
   disclaimer:
-    "Independent reseller. Not affiliated with, authorised or endorsed by adidas AG. Adidas, the Trefoil and the Three Stripes are trademarks of adidas AG.",
+    "Independent reseller. Not affiliated with, authorised or endorsed by the brands whose products appear here.",
 
   nav: {
     home: "Home",
@@ -21,12 +22,13 @@ export const copy = {
   },
 
   hero: {
-    headline: ["Adidas,", "for less."],
-    promise: siteConfig.claimGenuine ? "Genuine Adidas. Sri Lankan prices." : "Adidas at Sri Lankan prices.",
+    headline: ["Good stuff,", "low prices."],
+    promise: "Quality pre-loved and new items, priced to be easy on the wallet.",
+    sub: "Great deals, honest listings, and a WhatsApp chat to buy. No accounts, no checkout.",
     shopNow: "Shop now",
     howItWorks: "How it works",
-    searchPlaceholder: "Search Samba, hoodie, black...",
-    outlineWord: "SAVE MORE",
+    searchPlaceholder: "Search shoes, hoodie, bag...",
+    outlineWord: "DEALS",
   },
 
   sections: {
@@ -35,14 +37,14 @@ export const copy = {
     justIn: "Just in",
     viewAll: "View all",
     trust: "Why buy here",
-    howSteps: "Three steps to your Adidas",
+    howSteps: "Three steps to buy",
     faq: "Quick answers",
     related: "You may also like",
     recent: "Recently viewed",
   },
 
   banner: {
-    eyebrow: "Real Adidas. Real savings.",
+    eyebrow: "Great deals. Quality finds.",
     upTo: (pct: number) => `UP TO ${pct}% OFF`,
     sub: "Compared with the original price",
     cta: "See the savings",
@@ -61,11 +63,11 @@ export const copy = {
   ],
 
   categories: {
-    shoes: { label: "Shoes", blurb: "Samba, Gazelle, runners" },
+    shoes: { label: "Shoes", blurb: "Runners, trainers, casuals" },
     clothing: { label: "Clothing", blurb: "Hoodies, tees, jackets" },
     bags: { label: "Bags", blurb: "Backpacks and more" },
     accessories: { label: "Accessories", blurb: "Caps, socks, extras" },
-  },
+  } satisfies Record<Category, { label: string; blurb: string }>,
   items: (n: number) => plural(n, "item"),
 
   shop: {
@@ -98,7 +100,7 @@ export const copy = {
       clear: "Clear filters",
       ask: "Tell me what you're looking for",
     },
-    askText: "an Adidas item",
+    askText: "an item",
   },
 
   card: {
@@ -126,7 +128,6 @@ export const copy = {
     addToList: "Add to my list",
     added: "Added",
     askWhatsApp: "Ask about this on WhatsApp",
-    viewOnAdidas: "View on adidas.com",
     save: "Save",
     saved: "Saved",
     compare: "Compare",
@@ -271,6 +272,7 @@ export const copy = {
       { href: "/recent", label: "Recently viewed" },
     ],
     photos: "Product photos are the seller's own.",
+    tagline: "Quality pre-loved and new items at friendly prices.",
   },
 
   notFound: { title: "That page isn't here", body: "The link may be old, or the item has sold and moved on.", cta: "Back to the shop" },
@@ -300,14 +302,14 @@ export const copy = {
       a: "Add items to your list, then tap Send on WhatsApp. Your list opens in WhatsApp ready to send. I reply to confirm stock, payment and delivery. There is no online checkout.",
     },
     {
-      q: "Why is it cheaper than Adidas?",
-      a: "I buy genuine Adidas in small lots and sell them here in Ratmalana. Each listing shows my price next to the original, with a link so you can check it yourself.",
+      q: "How are the prices so good?",
+      a: "I pick up quality pieces in small lots and price them to sell. Each listing shows my price next to the original, with a link when I have one so you can check it yourself.",
     },
     {
       q: "Are the items genuine?",
       a: siteConfig.claimGenuine
-        ? "Yes. Every item is genuine. Listings show condition and, where I have it, the style code so you can check it on adidas.com. Ask for extra photos any time."
-        : "Listings show condition and, where I have it, the style code so you can check it on adidas.com. Ask for extra photos any time.",
+        ? "Yes. Every item is genuine. Listings show condition and, where I have it, the style code so you can look it up. Ask for extra photos any time."
+        : "Listings show condition and, where I have it, the style code so you can look it up. Ask for extra photos any time.",
     },
     {
       q: "What if my size isn't listed?",

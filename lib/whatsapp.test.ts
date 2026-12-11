@@ -22,12 +22,12 @@ describe("buildMessage", () => {
       [
         "Hi Test Store! I'd like to order these:",
         "",
-        "1. Adidas Samba OG, Cloud White (UK 8) x1",
-        "   Rs 28,500  (Adidas price about Rs 36,000)",
+        "1. Samba OG, Cloud White (UK 8) x1",
+        "   Rs 28,500  (original about Rs 36,000)",
         "   https://shop.example/product/samba-og-cloud-white",
         "",
         "Total: Rs 28,500",
-        "You save about Rs 7,500 vs Adidas prices.",
+        "You save about Rs 7,500 vs the original price.",
         "",
         "Name: Nimal",
         "Delivery town: Kandy",
@@ -42,9 +42,9 @@ describe("buildMessage", () => {
       ...base,
       lines: [line(), line({ name: "Gazelle", slug: "gazelle", unitPrice: 33500, unitRetail: 40000 })],
     });
-    expect(msg).toContain("2. Adidas Gazelle, Cloud White (UK 8) x1");
+    expect(msg).toContain("2. Gazelle, Cloud White (UK 8) x1");
     expect(msg).toContain("Total: Rs 62,000");
-    expect(msg).toContain("You save about Rs 14,000 vs Adidas prices.");
+    expect(msg).toContain("You save about Rs 14,000 vs the original price.");
   });
 
   it("leaves name and town blank when not given", () => {
@@ -56,13 +56,13 @@ describe("buildMessage", () => {
   it("multiplies quantities and shows the unit price", () => {
     const msg = buildMessage({ ...base, lines: [line({ qty: 2 })] });
     expect(msg).toContain("x2");
-    expect(msg).toContain("Rs 57,000 (Rs 28,500 each)  (Adidas price about Rs 72,000)");
+    expect(msg).toContain("Rs 57,000 (Rs 28,500 each)  (original about Rs 72,000)");
     expect(msg).toContain("Total: Rs 57,000");
   });
 
-  it("omits the Adidas price and the saving line when we are not cheaper", () => {
+  it("omits the original price and the saving line when we are not cheaper", () => {
     const msg = buildMessage({ ...base, lines: [line({ showRetail: false, unitRetail: 28500 })] });
-    expect(msg).not.toContain("Adidas price about");
+    expect(msg).not.toContain("original about");
     expect(msg).not.toContain("You save");
   });
 
@@ -145,7 +145,7 @@ describe("planMessages", () => {
     expect(p.notice).toContain(`${p.batches.length} messages`);
     // every item appears exactly once across all messages
     const all = p.batches.map((b) => b.message).join("\n");
-    for (let i = 1; i <= 40; i++) expect(all.match(new RegExp(`Adidas Item ${i},`, "g"))).toHaveLength(1);
+    for (let i = 1; i <= 40; i++) expect(all.match(new RegExp(`Item ${i},`, "g"))).toHaveLength(1);
   });
 
   it("keeps per-batch totals that add up", () => {
@@ -166,6 +166,6 @@ describe("buildEnquiryMessage", () => {
     expect(buildEnquiryMessage("Test Store", "Samba in UK 11")).toContain("Samba in UK 11");
   });
   it("has a fallback when nothing was typed", () => {
-    expect(buildEnquiryMessage("Test Store", "  ")).toContain("an Adidas item");
+    expect(buildEnquiryMessage("Test Store", "  ")).toContain("an item");
   });
 });

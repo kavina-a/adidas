@@ -1,5 +1,6 @@
 import { z } from "zod";
 
+/** Add a key here (and a label in copy.categories) to introduce a new shop category. */
 export const CATEGORIES = ["shoes", "clothing", "bags", "accessories"] as const;
 export const GENDERS = ["men", "women", "unisex", "kids"] as const;
 export const CONDITIONS = ["new-with-tags", "new-no-tags", "like-new"] as const;
@@ -65,7 +66,7 @@ const SourceLinkSchema = z.object({
 const DubaiSchema = z.object({
   /** Official full (not sale) price in AED. Converted to LKR for the strikethrough. */
   priceAed: z.number().positive().nullable().optional(),
-  /** Official full (not sale) USD retail, when the adidas page is USD not AED. */
+  /** Official full (not sale) USD retail, when the original page is USD not AED. */
   priceUsd: z.number().positive().nullable().optional(),
   priceLkr: z.number().int().positive().nullable().optional(),
   sourceLinks: z.array(SourceLinkSchema).optional(),
@@ -77,6 +78,8 @@ export const ProductSchema = z.object({
     .string()
     .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "must be lowercase letters, numbers and dashes only"),
   name: z.string().min(2),
+  /** Item brand when known (e.g. "Adidas"). Site identity is never a brand name. */
+  brand: z.string().min(1).optional(),
   category: z.enum(CATEGORIES).optional(),
   gender: z.enum(GENDERS).optional(),
   line: z.string().min(1).optional(),

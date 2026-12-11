@@ -3,6 +3,7 @@
     "id": "M003",
     "slug": "ultrabounce-grey",
     "name": "Adidas Ultrabounce Running Shoes – Grey, UK 8.5 / US 9",
+    "brand": "Adidas",
     "status": "available",
     "addedAt": "2026-12-11",
     "images": [
@@ -53,6 +54,7 @@
     "id": "M006",
     "slug": "supernova-comfortglide",
     "name": "Adidas Supernova Comfortglide – Black/Grey, UK 7.5 – Brand New",
+    "brand": "Adidas",
     "status": "available",
     "addedAt": "2026-12-11",
     "images": [
@@ -118,6 +120,7 @@
     "id": "M007",
     "slug": "tiro-league-duffel",
     "name": "Adidas Tiro League Duffel Bag (Medium) – Brand New",
+    "brand": "Adidas",
     "status": "available",
     "addedAt": "2026-12-11",
     "images": [
@@ -172,6 +175,7 @@
     "id": "M008",
     "slug": "train-essentials-shorts",
     "name": "Adidas Train Essentials Woven Training Shorts – Black/White, Size L – Brand New",
+    "brand": "Adidas",
     "status": "available",
     "addedAt": "2026-12-11",
     "images": [
@@ -222,6 +226,7 @@
     "id": "M009",
     "slug": "tiro-23-league-shorts",
     "name": "Adidas Tiro 23 League Shorts – Team Navy Blue/White, Size L – Brand New",
+    "brand": "Adidas",
     "status": "available",
     "addedAt": "2026-12-11",
     "images": [
@@ -272,6 +277,7 @@
     "id": "M010",
     "slug": "aeroready-woven-shorts",
     "name": "Adidas AEROREADY Designed to Move Woven Sport Shorts – Crew Navy, Size L – Brand New",
+    "brand": "Adidas",
     "status": "available",
     "addedAt": "2026-12-11",
     "images": [
@@ -315,6 +321,7 @@
     "id": "M011",
     "slug": "tiro-24-jersey",
     "name": "Adidas Tiro 24 Jersey – Team Navy Blue/White, Size L – Brand New",
+    "brand": "Adidas",
     "status": "available",
     "addedAt": "2026-12-11",
     "images": [
@@ -359,6 +366,7 @@
     "id": "M012",
     "slug": "stadium-3-stripes-tee",
     "name": "Adidas Stadium 3-Stripes Tee – Women's – Black/Off White, Size M (x2) – Brand New",
+    "brand": "Adidas",
     "status": "available",
     "addedAt": "2026-12-11",
     "images": [
@@ -410,6 +418,7 @@
     "id": "FB-ADIZERO-EVO-SL",
     "slug": "adizero-evo-sl",
     "name": "Adidas Adizero Evo SL",
+    "brand": "Adidas",
     "status": "available",
     "addedAt": "2026-12-11",
     "images": [

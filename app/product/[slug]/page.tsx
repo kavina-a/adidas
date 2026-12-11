@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!p) return {};
   const c = toCardData(p);
   const saving = c.price.showStrike ? ` Save ${c.price.savingPct}%.` : "";
-  const title = p.colour ? `Adidas ${p.name}, ${p.colour}` : `Adidas ${p.name}`;
+  const title = p.colour ? `${p.name}, ${p.colour}` : p.name;
   const description = `${formatAskingPrice(p.priceLKR ?? null)}.${saving} ${p.description ?? ""}`.slice(0, 200);
   return {
     title,
@@ -76,7 +76,7 @@ export default async function ProductPage({ params }: Props) {
       description: p.description,
       sku: p.articleNo ?? p.id,
       color: p.colour,
-      brand: { "@type": "Brand", name: "Adidas" },
+      brand: p.brand ? { "@type": "Brand", name: p.brand } : undefined,
       image: p.images.map((i) => `${base}${i.src}`),
       itemCondition: p.condition?.toLowerCase().includes("new")
         ? "https://schema.org/NewCondition"

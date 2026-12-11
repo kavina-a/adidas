@@ -1,4 +1,4 @@
-import { formatLKR, withBrand } from "./format";
+import { formatLKR } from "./format";
 
 export interface MessageLine {
   name: string;
@@ -45,7 +45,7 @@ export function buildMessage(input: BuildInput): string {
   lines.forEach((l, i) => {
     const sizePart = l.size ? ` (${l.size})` : " (size to confirm)";
     const colourPart = l.colour ? `, ${l.colour}` : "";
-    out.push(`${i + 1}. ${withBrand(l.name)}${colourPart}${sizePart} x${l.qty}`);
+    out.push(`${i + 1}. ${l.name}${colourPart}${sizePart} x${l.qty}`);
     if (l.unitPrice == null) {
       unpriced += 1;
       out.push("   Price on request");
@@ -55,7 +55,7 @@ export function buildMessage(input: BuildInput): string {
       const lineRetail = l.unitRetail * l.qty;
       if (l.showRetail && lineRetail > lineTotal) saved += lineRetail - lineTotal;
       const each = l.qty > 1 ? ` (${formatLKR(l.unitPrice)} each)` : "";
-      const retail = l.showRetail ? `  (Adidas price about ${formatLKR(lineRetail)})` : "";
+      const retail = l.showRetail ? `  (original about ${formatLKR(lineRetail)})` : "";
       out.push(`   ${formatLKR(lineTotal)}${each}${retail}`);
     }
     if (includeUrls) out.push(`   ${productUrl(siteUrl, l.slug)}`);
@@ -67,7 +67,7 @@ export function buildMessage(input: BuildInput): string {
     out.push(`Total: ${formatLKR(total)}`);
     if (unpriced) out.push("Some items are price on request.");
   }
-  if (saved > 0) out.push(`You save about ${formatLKR(saved)} vs Adidas prices.`);
+  if (saved > 0) out.push(`You save about ${formatLKR(saved)} vs the original price.`);
   out.push("");
   out.push(`Name: ${input.name?.trim() ?? ""}`);
   out.push(`Delivery town: ${input.town?.trim() ?? ""}`);
@@ -173,6 +173,6 @@ export function planMessages(p: PlanInput): SendPlan {
 
 /** "Can't find it?" request that is not tied to any product. */
 export function buildEnquiryMessage(storeName: string, request: string): string {
-  const what = request.trim() || "an Adidas item";
+  const what = request.trim() || "an item";
   return `Hi ${storeName}! I'm looking for: ${what}.\nDo you have it, or something similar? Thank you!`;
 }

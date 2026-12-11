@@ -29,6 +29,7 @@ export default function Home() {
             <span className="text-accent-2">{copy.hero.headline[1]}</span>
           </h1>
           <p className="mt-4 max-w-md font-ui text-base font-semibold text-white/85 md:text-xl">{copy.hero.promise}</p>
+          <p className="mt-2 max-w-lg text-sm leading-relaxed text-white/70 md:text-base">{copy.hero.sub}</p>
           <SearchBox id="home-search" className="mt-6 max-w-lg" />
           <div className="mt-4 flex flex-wrap gap-3">
             <ButtonLink href="/shop" variant="light" size="lg">{copy.hero.shopNow}</ButtonLink>

@@ -18,11 +18,11 @@ const heebo = Heebo({ subsets: ["latin"], variable: "--font-heebo", display: "sw
 const bebas = Bebas_Neue({ subsets: ["latin"], weight: "400", variable: "--font-bebas", display: "swap" });
 const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakarta", display: "swap" });
 
-const description = `${siteConfig.storeName}: a small, changing selection of Adidas shoes, clothing and bags at Sri Lankan prices, with the official Adidas price shown next to ours. Order on WhatsApp.`;
+const description = `${siteConfig.storeName}: quality pre-loved and new items at friendly prices. Great deals, honest listings, order on WhatsApp.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.siteUrl),
-  title: { default: `${siteConfig.storeName} | Adidas at Sri Lankan prices`, template: `%s | ${siteConfig.storeName}` },
+  title: { default: `${siteConfig.storeName} | Quality finds, low prices`, template: `%s | ${siteConfig.storeName}` },
   description,
   applicationName: siteConfig.storeName,
   openGraph: { siteName: siteConfig.storeName, type: "website", locale: "en_LK", description },

@@ -4,7 +4,7 @@ import { formatLKR, formatMoney } from "./format";
 export type FxRates = Record<Currency, number>;
 
 export interface PriceInfo {
-  /** Official Adidas price converted to rupees (rounded). */
+  /** Original / comparison price converted to rupees (rounded). */
   retailLKR: number;
   /** retailLKR - our price. Can be zero or negative; never displayed when so. */
   savingLKR: number;
@@ -14,7 +14,7 @@ export interface PriceInfo {
   showBadge: boolean;
   /** Show the struck-through official price and "Save Rs X": only when we're actually cheaper. */
   showStrike: boolean;
-  /** "Adidas: $100 (about Rs 30,000)" or "Adidas: Rs 36,000". */
+  /** "Original: $100 (about Rs 30,000)" or "Original: Rs 36,000". */
   retailLabel: string;
   /** The official price in its own currency, e.g. "$100". */
   retailOriginal: string;
@@ -58,8 +58,8 @@ export function computePrice(input: PriceInput, fx: FxRates, badgeMinPct = DEFAU
   const retailOriginal = formatMoney(retail.amount, retail.currency);
   const retailLabel =
     retail.currency === "LKR"
-      ? `Adidas: ${formatLKR(retailLKR)}`
-      : `Adidas: ${retailOriginal} (about ${formatLKR(retailLKR)})`;
+      ? `Original: ${formatLKR(retailLKR)}`
+      : `Original: ${retailOriginal} (about ${formatLKR(retailLKR)})`;
   return { retailLKR, savingLKR, savingPct, showBadge, showStrike, retailLabel, retailOriginal };
 }
 

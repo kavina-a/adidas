@@ -1,6 +1,6 @@
-# Marketplace: Adidas resale storefront (Sri Lanka)
+# The Marketplace (Sri Lanka)
 
-A mobile-first online shop for a one-person reseller. Visitors browse, pick sizes, and land in WhatsApp with a ready-written message.
+A mobile-first shop for a one-person reseller of mixed, one-off stock. Visitors browse, pick sizes, and land in WhatsApp with a ready-written message.
 No checkout, no accounts, no backend. Next.js (App Router) + TypeScript (strict) + Tailwind, deployed to Vercel.
 
 ```bash
@@ -27,8 +27,8 @@ Set `"status": "sold"` (or `"reserved"`) on its block. Setting every size's `sto
 ### Change the number, prices and exchange rates
 Everything you decide is in `site.config.ts`: store name, `whatsappNumber` (94 + number without the leading 0, no plus), `fxRates`,
 delivery fees and days, payment methods, privacy text, reply time, `claimGenuine`. Item prices are `priceLKR` in `data/products.json`.
-Discounts are never typed in: the site works out the saving from the official Adidas price (`retail`) and yours.
-Re-check official prices every month: the build warns about prices checked more than 30 days ago.
+Discounts are never typed in: the site works out the saving from the original / comparison price (`retail`) and yours.
+Re-check original prices every month: the build warns about prices checked more than 30 days ago.
 
 ### Deploy to Vercel and connect a domain
 1. Push the project to a GitHub repo, then import it at vercel.com/new (framework is detected automatically).
@@ -62,7 +62,8 @@ dev: `vitest` (unit tests), `@playwright/test` (journeys), `sharp` (placeholder/
 Framer Motion was deliberately left out: CSS transitions cover every animation, and it keeps the first load light.
 
 ## Assumptions and notes
-- Photos: use only your own or ones you have rights to. Never hotlink or copy Adidas imagery (the schema rejects web image links).
+- Photos: use only your own or ones you have rights to. Never hotlink brand imagery (the schema rejects web image links).
+- Shop identity is "The Marketplace". Product names may still include a brand when that is what the item is.
 - No service worker, so a price is never served stale.
 - Analytics: custom events (`add_to_list`, `whatsapp_click`, ...) are sent with counts only, never names or message text. Vercel may only record custom events on a paid plan; page views work on free.
 - Vercel's free (Hobby) plan is for personal, non-commercial use under their terms. A shop that earns money should check that, or use a paid plan or another host.

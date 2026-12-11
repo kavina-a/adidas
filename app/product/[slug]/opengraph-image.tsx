@@ -55,7 +55,7 @@ export default async function OgImage({ params }: { params: Promise<{ slug: stri
                 You save {c.price.savingPct}%
               </div>
             ) : null}
-            <div style={{ display: "flex", fontSize: 18, color: "#8aa0a0", marginTop: 22 }}>Independent reseller. Not affiliated with adidas AG.</div>
+            <div style={{ display: "flex", fontSize: 18, color: "#8aa0a0", marginTop: 22 }}>Independent reseller. Not affiliated with the brands sold here.</div>
           </div>
         </div>
       </div>

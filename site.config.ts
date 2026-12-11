@@ -7,7 +7,7 @@ import type { Currency } from "@/lib/schema";
 export const siteConfig = {
   // ── Identity ────────────────────────────────────────────────────────────
   /** [YOU FILL] Your own store name. It must NOT contain "Adidas". */
-  storeName: "Marketplace",
+  storeName: "The Marketplace",
   /** Short form for tight spaces (top bar on small phones). */
   shortName: "Marketplace",
   /** [YOU FILL] Public site address. Set NEXT_PUBLIC_SITE_URL on Vercel. */
@@ -29,7 +29,7 @@ export const siteConfig = {
 
   // ── Money ───────────────────────────────────────────────────────────────
   /** [YOU FILL] How many rupees one unit of each currency is worth today. LKR is always 1. */
-  /** AED uses ~90.5 LKR, in line with the pack's adidas UAE conversions. */
+  /** AED uses ~90.5 LKR, in line with typical UAE retail conversions. */
   fxRates: { LKR: 1, USD: 300, GBP: 380, EUR: 330, INR: 3.6, AED: 90.5 } satisfies Record<Currency, number>,
   /** Warn at build time when an official price was last checked longer ago than this. */
   priceStaleDays: 30,
@@ -46,7 +46,7 @@ export const siteConfig = {
   genuineProof: [
     "Original packaging where the item has it",
     "Receipts on request",
-    "Style code on the item so you can check it on adidas.com",
+    "Style code on the item so you can look it up on the brand's site",
   ],
 
   // ── Owner ───────────────────────────────────────────────────────────────
@@ -55,7 +55,7 @@ export const siteConfig = {
     name: "Marketplace",
     /** [YOU FILL] Drop a photo at /public/about/owner.jpg and set this to "/about/owner.jpg". */
     photo: null as string | null,
-    bio: "Sold by Marketplace. Private seller in Ratmalana. Genuine Adidas, one-off stock, priced for Sri Lanka.",
+    bio: "Sold by The Marketplace. Private seller in Ratmalana. Quality pre-loved and new items, priced to sell.",
     /** [YOU FILL] */
     location: "Ratmalana, Sri Lanka",
     instagram: null as string | null,
