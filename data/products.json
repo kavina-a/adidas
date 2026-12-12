@@ -485,5 +485,43 @@
         }
       ]
     }
+  },
+  {
+    "id": "M016",
+    "slug": "comfort-flip-flop",
+    "name": "Adidas Comfort Flip Flop – Black, UK 8",
+    "brand": "Adidas",
+    "status": "available",
+    "addedAt": "2026-12-12",
+    "images": [
+      {
+        "src": "/products/comfort-flip-flop/m016.webp",
+        "alt": "Official adidas Comfort Flip-Flops, Core Black with Cloud White 3-Stripes, style EG2069"
+      }
+    ],
+    "sizes": [
+      {
+        "label": "UK 8 / US 8 / EU 42 / JP 265",
+        "uk": "8",
+        "us": "8",
+        "eu": "42",
+        "stock": 1
+      }
+    ],
+    "category": "shoes",
+    "colour": "Core Black / Cloud White / Core Black",
+    "articleNo": "EG2069",
+    "condition": "New with tags",
+    "description": "Brand new adidas Comfort Flip Flop in black, tags on and still wrapped. Soft cushioned footbed, size UK 8 / EU 42. Pickup in Ratmalana.",
+    "quantity": 1,
+    "priceLKR": 8000,
+    "dubai": {
+      "sourceLinks": [
+        {
+          "url": "https://www.adidas.com.sg/comfort-flip-flops/EG2069.html",
+          "label": "Check the original (adidas)"
+        }
+      ]
+    }
   }
 ]

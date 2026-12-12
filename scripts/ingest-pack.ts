@@ -53,6 +53,7 @@ const SLUGS: Record<string, string> = {
   M010: "aeroready-woven-shorts",
   M011: "tiro-24-jersey",
   M012: "stadium-3-stripes-tee",
+  M016: "comfort-flip-flop",
   "FB-ADIZERO-EVO-SL": "adizero-evo-sl",
 };
 
