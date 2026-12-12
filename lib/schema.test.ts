@@ -20,13 +20,28 @@ function sample(): Record<string, unknown> {
 }
 
 describe("catalogue", () => {
-  it("is valid, has ten real products, and no demo seed items", () => {
+  it("is valid, has fourteen real products, and no demo seed items", () => {
     const { products, errors } = validateProducts(raw);
     expect(errors).toEqual([]);
-    expect(products).toHaveLength(10);
+    expect(products).toHaveLength(14);
     expect(products.every((p) => !p._seed)).toBe(true);
     expect(new Set(products.map((p) => p.id))).toEqual(
-      new Set(["M003", "M006", "M007", "M008", "M009", "M010", "M011", "M012", "FB-ADIZERO-EVO-SL", "M016"]),
+      new Set([
+        "M003",
+        "M006",
+        "M007",
+        "M008",
+        "M009",
+        "M010",
+        "M011",
+        "M012",
+        "FB-ADIZERO-EVO-SL",
+        "M016",
+        "M017",
+        "M018",
+        "M019",
+        "M020",
+      ]),
     );
   });
 
@@ -52,6 +67,24 @@ describe("catalogue", () => {
     expect(flip.priceLKR).toBe(8000);
     expect(flip.images[0]?.src).toBe("/products/comfort-flip-flop/m016.webp");
     expect(flip.colour).toMatch(/Core Black/i);
+    const whiteShorts = products.find((p) => p.id === "M017")!;
+    expect(whiteShorts.slug).toBe("city-escape-shorts-white-jf3348");
+    expect(whiteShorts.articleNo).toBe("JF3348");
+    expect(whiteShorts.priceLKR).toBe(9500);
+    expect(whiteShorts.images[0]?.src).toBe("/products/city-escape-shorts-white-jf3348/m017.webp");
+    const blackShorts = products.find((p) => p.id === "M018")!;
+    expect(blackShorts.slug).toBe("city-escape-shorts-black");
+    expect(blackShorts.articleNo).toBeUndefined();
+    expect(blackShorts.priceLKR).toBe(9500);
+    expect(blackShorts.images[0]?.src).toBe("/products/city-escape-shorts-black/m018.webp");
+    const runIt = products.find((p) => p.id === "M019")!;
+    expect(runIt.slug).toBe("run-it-tee-white-in0075");
+    expect(runIt.articleNo).toBe("IN0075");
+    expect(runIt.priceLKR).toBe(8500);
+    const dtm = products.find((p) => p.id === "M020")!;
+    expect(dtm.slug).toBe("aeroready-designed-to-move-sport-tee-white-gm5509");
+    expect(dtm.articleNo).toBe("GM5509");
+    expect(dtm.priceLKR).toBe(6500);
   });
 });
 

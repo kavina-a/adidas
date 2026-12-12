@@ -523,5 +523,136 @@
         }
       ]
     }
+  },
+  {
+    "id": "M017",
+    "slug": "city-escape-shorts-white-jf3348",
+    "name": "Adidas City Escape Shorts – White, Size L – Brand New",
+    "brand": "Adidas",
+    "status": "available",
+    "addedAt": "2026-12-12",
+    "images": [
+      {
+        "src": "/products/city-escape-shorts-white-jf3348/m017.webp",
+        "alt": "Official adidas City Escape Shorts in white, style JF3348, laydown"
+      }
+    ],
+    "sizes": [
+      {
+        "label": "L",
+        "stock": 1
+      }
+    ],
+    "category": "clothing",
+    "colour": "White",
+    "articleNo": "JF3348",
+    "condition": "New with tags",
+    "description": "Brand new adidas City Escape shorts in white, tags on. Regular fit with an elastic drawcord waist and a zip pocket. Size L. Pickup in Ratmalana.",
+    "quantity": 1,
+    "priceLKR": 9500,
+    "dubai": {
+      "sourceLinks": [
+        {
+          "url": "https://www.adidas.ae/en/city-escape-shorts/JF3348.html",
+          "label": "Check the original (adidas UAE)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "M018",
+    "slug": "city-escape-shorts-black",
+    "name": "Adidas City Escape Shorts – Black, Size L – Brand New",
+    "brand": "Adidas",
+    "status": "available",
+    "addedAt": "2026-12-12",
+    "images": [
+      {
+        "src": "/products/city-escape-shorts-black/m018.webp",
+        "alt": "Official adidas City Escape Shorts in black, laydown"
+      }
+    ],
+    "sizes": [
+      {
+        "label": "L",
+        "stock": 1
+      }
+    ],
+    "category": "clothing",
+    "colour": "Black",
+    "condition": "New with tags",
+    "description": "Brand new adidas City Escape shorts in black, tags on. Regular fit with an elastic drawcord waist and a zip pocket. Size L. Pickup in Ratmalana.",
+    "quantity": 1,
+    "priceLKR": 9500
+  },
+  {
+    "id": "M019",
+    "slug": "run-it-tee-white-in0075",
+    "name": "Adidas Run It Tee – White, Size L – Brand New",
+    "brand": "Adidas",
+    "status": "available",
+    "addedAt": "2026-12-12",
+    "images": [
+      {
+        "src": "/products/run-it-tee-white-in0075/m019.webp",
+        "alt": "Official adidas Run It Tee in white, style IN0075"
+      }
+    ],
+    "sizes": [
+      {
+        "label": "L",
+        "stock": 1
+      }
+    ],
+    "category": "clothing",
+    "colour": "White",
+    "articleNo": "IN0075",
+    "condition": "New with tags",
+    "description": "Brand new adidas Run It tee in white, tags on. Lightweight AEROREADY fabric with reflective details. Size L. Pickup in Ratmalana.",
+    "quantity": 1,
+    "priceLKR": 8500,
+    "dubai": {
+      "sourceLinks": [
+        {
+          "url": "https://www.adidas.sa/en/run-it-tee/IN0075.html",
+          "label": "Check the original (adidas)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "M020",
+    "slug": "aeroready-designed-to-move-sport-tee-white-gm5509",
+    "name": "Adidas AEROREADY Designed to Move Sport Tee – White/Black, Size L – Brand New",
+    "brand": "Adidas",
+    "status": "available",
+    "addedAt": "2026-12-12",
+    "images": [
+      {
+        "src": "/products/aeroready-designed-to-move-sport-tee-white-gm5509/m020.webp",
+        "alt": "Official adidas AEROREADY Designed to Move Sport Tee in white/black, style GM5509, laydown"
+      }
+    ],
+    "sizes": [
+      {
+        "label": "L",
+        "stock": 1
+      }
+    ],
+    "category": "clothing",
+    "colour": "White/Black",
+    "articleNo": "GM5509",
+    "condition": "New with tags",
+    "description": "Brand new adidas AEROREADY Designed to Move Sport Tee in white/black, tags on. Moisture-managing AEROREADY, regular fit crewneck. Size L. Pickup in Ratmalana.",
+    "quantity": 1,
+    "priceLKR": 6500,
+    "dubai": {
+      "sourceLinks": [
+        {
+          "url": "https://www.adidas.com.au/aeroready-designed-to-move-sport-tee/GM5509.html",
+          "label": "Check the original (adidas Australia)"
+        }
+      ]
+    }
   }
 ]
