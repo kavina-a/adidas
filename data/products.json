@@ -560,32 +560,6 @@
     }
   },
   {
-    "id": "M018",
-    "slug": "city-escape-shorts-black",
-    "name": "Adidas City Escape Shorts – Black, Size L – Brand New",
-    "brand": "Adidas",
-    "status": "available",
-    "addedAt": "2026-12-12",
-    "images": [
-      {
-        "src": "/products/city-escape-shorts-black/m018.webp",
-        "alt": "Official adidas City Escape Shorts in black, laydown"
-      }
-    ],
-    "sizes": [
-      {
-        "label": "L",
-        "stock": 1
-      }
-    ],
-    "category": "clothing",
-    "colour": "Black",
-    "condition": "New with tags",
-    "description": "Brand new adidas City Escape shorts in black, tags on. Regular fit with an elastic drawcord waist and a zip pocket. Size L. Pickup in Ratmalana.",
-    "quantity": 1,
-    "priceLKR": 9500
-  },
-  {
     "id": "M019",
     "slug": "run-it-tee-white-in0075",
     "name": "Adidas Run It Tee – White, Size L – Brand New",

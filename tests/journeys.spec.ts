@@ -10,7 +10,7 @@ async function addFromProductPage(page: Page, slug: string) {
 
 test("browse, filter, add two items, send on WhatsApp", async ({ page }) => {
   await page.goto("/shop");
-  await expect(page.getByTestId("result-count")).toHaveText("14 items");
+  await expect(page.getByTestId("result-count")).toHaveText("13 items");
 
   await page.getByRole("button", { name: /^Filters/ }).click();
   await page.getByRole("button", { name: "Shoes", exact: true }).click();
@@ -97,11 +97,6 @@ test("gaps in the data are shown honestly", async ({ page }) => {
   await expect(page.getByTestId("price")).toHaveText("Rs 9,500");
   await expect(page.getByTestId("product-facts")).toContainText("JF3348");
 
-  await page.goto("/product/city-escape-shorts-black");
-  await expect(page.getByRole("heading", { level: 1, name: /City Escape Shorts – Black/i })).toBeVisible();
-  await expect(page.getByTestId("price")).toHaveText("Rs 9,500");
-  await expect(page.getByTestId("product-facts")).not.toContainText("JF3282");
-
   await page.goto("/product/run-it-tee-white-in0075");
   await expect(page.getByRole("heading", { name: /Run It Tee/i })).toBeVisible();
   await expect(page.getByTestId("price")).toHaveText("Rs 8,500");
@@ -129,7 +124,7 @@ test("compare three items and keep them after a reload", async ({ page }) => {
 
 test("a shared filtered URL opens the same view", async ({ page }) => {
   await page.goto("/shop?cat=clothing&sort=price-asc");
-  await expect(page.getByTestId("result-count")).toHaveText("9 items");
+  await expect(page.getByTestId("result-count")).toHaveText("8 items");
   const first = page.locator("article :is(h2,h3)").first();
   await expect(first).toContainText(/AEROREADY|Stadium 3-Stripes|Tiro 23 League Shorts|Train Essentials/);
 });
@@ -142,11 +137,20 @@ test("search finds by colour and shows a helpful empty state", async ({ page }) 
   await expect(page.getByRole("link", { name: /Tell me what you're looking for/ })).toHaveAttribute("href", /wa\.me\/94760796819/);
 });
 
-test("disclaimer and fourteen products on the home grid", async ({ page }) => {
+test("disclaimer and thirteen products on the home grid", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByTestId("disclaimer")).toContainText("Independent reseller. Not affiliated with");
   await page.goto("/shop");
-  await expect(page.locator("article :is(h2,h3)")).toHaveCount(14);
+  await expect(page.locator("article :is(h2,h3)")).toHaveCount(13);
+  await expect(page.getByText(/City Escape Shorts – Black/i)).toHaveCount(0);
+});
+
+test("removed black City Escape shorts slug 404s", async ({ page, request }) => {
+  const res = await request.get("/product/city-escape-shorts-black");
+  expect(res.status()).toBe(404);
+  await page.goto("/product/city-escape-shorts-black");
+  await expect(page.getByRole("heading", { name: /isn't here/i })).toBeVisible();
+  await expect(page.getByRole("link", { name: /back to the shop/i })).toBeVisible();
 });
 
 test("home presents as a marketplace, not an adidas store", async ({ page }) => {
