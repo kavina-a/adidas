@@ -20,13 +20,13 @@ function sample(): Record<string, unknown> {
 }
 
 describe("catalogue", () => {
-  it("is valid, has nine real products, and no demo seed items", () => {
+  it("is valid, has ten real products, and no demo seed items", () => {
     const { products, errors } = validateProducts(raw);
     expect(errors).toEqual([]);
-    expect(products).toHaveLength(9);
+    expect(products).toHaveLength(10);
     expect(products.every((p) => !p._seed)).toBe(true);
     expect(new Set(products.map((p) => p.id))).toEqual(
-      new Set(["M003", "M006", "M007", "M008", "M009", "M010", "M011", "M012", "FB-ADIZERO-EVO-SL"]),
+      new Set(["M003", "M006", "M007", "M008", "M009", "M010", "M011", "M012", "FB-ADIZERO-EVO-SL", "M016"]),
     );
   });
 
@@ -46,6 +46,12 @@ describe("catalogue", () => {
     expect(pair.quantity).toBe(2);
     expect(pair.bundlePriceLKR).toBeUndefined();
     expect(pair.priceLKR).toBe(7000);
+    const flip = products.find((p) => p.id === "M016")!;
+    expect(flip.slug).toBe("comfort-flip-flop");
+    expect(flip.articleNo).toBe("EG2069");
+    expect(flip.priceLKR).toBe(8000);
+    expect(flip.images[0]?.src).toBe("/products/comfort-flip-flop/m016.webp");
+    expect(flip.colour).toMatch(/Core Black/i);
   });
 });
 
