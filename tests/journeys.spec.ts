@@ -61,10 +61,9 @@ test("browse, filter, add two items, send on WhatsApp", async ({ page }) => {
 
 test("gaps in the data are shown honestly", async ({ page }) => {
   await page.goto("/product/ultrabounce-grey");
-  await expect(page.getByTestId("price")).toHaveText("Rs 10,000");
-  await expect(page.getByTestId("original-price")).toContainText("Rs 24,000");
-  await expect(page.getByTestId("original-price")).toContainText("$80");
-  await expect(page.getByText("-58%").first()).toBeVisible();
+  await expect(page.getByTestId("price")).toHaveText("Rs 13,000");
+  await expect(page.getByTestId("original-price")).toHaveCount(0);
+  await expect(page.getByText("-58%")).toHaveCount(0);
   await expect(page.getByTestId("original-links").getByRole("link")).toHaveAttribute(
     "href",
     "https://www.azadea.com/lb/en/buy-adidas-outlet-ultrabounce-shoes-grey/A9_HP5773_ONE.html",
@@ -73,8 +72,9 @@ test("gaps in the data are shown honestly", async ({ page }) => {
   await expect(page.locator("img").first()).toBeVisible();
 
   await page.goto("/product/adizero-evo-sl");
-  await expect(page.getByTestId("price")).toHaveText("Rs 40,000");
+  await expect(page.getByTestId("price")).toHaveText("Rs 37,000");
   await expect(page.getByTestId("negotiable")).toHaveText(/Negotiable/i);
+  await expect(page.getByTestId("original-price")).toHaveCount(0);
   await expect(page.getByRole("heading", { name: /Adizero Evo SL/i })).toBeVisible();
   await expect(page.getByRole("radio", { name: /UK 7 \/ US 7\.5/ })).toBeVisible();
   await expect(page.getByRole("radio", { name: /UK 10\.5 \/ US 11/ })).toBeVisible();
@@ -131,10 +131,14 @@ test("disclaimer and eleven products on the home and shop grids", async ({ page 
   await expect(page.getByTestId("disclaimer")).toContainText("Independent reseller. Not affiliated with");
   await expect(page.getByText(/Comfort Flip Flop/i)).toHaveCount(0);
   await expect(page.getByText(/City Escape Shorts/i)).toHaveCount(0);
+  await expect(page.locator("article").filter({ hasText: /Ultrabounce/ }).getByText("Rs 13,000")).toBeVisible();
+  await expect(page.locator("article").filter({ hasText: /Ultrabounce/ }).getByText("-58%")).toHaveCount(0);
   await page.goto("/shop");
   await expect(page.locator("article :is(h2,h3)")).toHaveCount(11);
   await expect(page.getByText(/Comfort Flip Flop/i)).toHaveCount(0);
   await expect(page.getByText(/City Escape Shorts/i)).toHaveCount(0);
+  await expect(page.locator("article").filter({ hasText: /Ultrabounce/ }).getByText("Rs 13,000")).toBeVisible();
+  await expect(page.locator("article").filter({ hasText: /Adizero Evo SL/ }).getByText("Rs 37,000")).toBeVisible();
 });
 
 test("removed sold product slugs 404", async ({ page, request }) => {

@@ -51,15 +51,17 @@ describe("catalogue", () => {
   it("keeps gaps instead of inventing data", () => {
     const { products } = validateProducts(raw);
     const ultrabounce = products.find((p) => p.id === "M003")!;
-    expect(ultrabounce.priceLKR).toBe(10000);
-    expect(ultrabounce.dubai?.priceUsd).toBe(80);
+    expect(ultrabounce.priceLKR).toBe(13000);
+    expect(ultrabounce.dubai?.priceUsd).toBeUndefined();
     expect(ultrabounce.dubai?.sourceLinks?.[0]?.url).toContain("HP5773");
     const adizero = products.find((p) => p.id === "FB-ADIZERO-EVO-SL")!;
     expect(adizero.articleNo).toBe("JH6206");
-    expect(adizero.priceLKR).toBe(40000);
+    expect(adizero.priceLKR).toBe(37000);
     expect(adizero.negotiable).toBe(true);
+    expect(adizero.dubai?.priceAed).toBeUndefined();
     expect(adizero.images).toHaveLength(7);
     expect(adizero.sizes).toHaveLength(2);
+    expect(adizero.sizes.map((s) => s.uk)).toEqual(["7", "10.5"]);
     const pair = products.find((p) => p.id === "M012")!;
     expect(pair.quantity).toBe(2);
     expect(pair.bundlePriceLKR).toBeUndefined();
