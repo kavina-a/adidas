@@ -20,10 +20,10 @@ function sample(): Record<string, unknown> {
 }
 
 describe("catalogue", () => {
-  it("is valid, has thirteen real products, and no demo seed items", () => {
+  it("is valid, has eleven real products, and no demo seed items", () => {
     const { products, errors } = validateProducts(raw);
     expect(errors).toEqual([]);
-    expect(products).toHaveLength(13);
+    expect(products).toHaveLength(11);
     expect(products.every((p) => !p._seed)).toBe(true);
     expect(new Set(products.map((p) => p.id))).toEqual(
       new Set([
@@ -36,12 +36,14 @@ describe("catalogue", () => {
         "M011",
         "M012",
         "FB-ADIZERO-EVO-SL",
-        "M016",
-        "M017",
         "M019",
         "M020",
       ]),
     );
+    expect(products.find((p) => p.id === "M016")).toBeUndefined();
+    expect(products.find((p) => p.slug === "comfort-flip-flop")).toBeUndefined();
+    expect(products.find((p) => p.id === "M017")).toBeUndefined();
+    expect(products.find((p) => p.slug === "city-escape-shorts-white-jf3348")).toBeUndefined();
     expect(products.find((p) => p.id === "M018")).toBeUndefined();
     expect(products.find((p) => p.slug === "city-escape-shorts-black")).toBeUndefined();
   });
@@ -62,18 +64,6 @@ describe("catalogue", () => {
     expect(pair.quantity).toBe(2);
     expect(pair.bundlePriceLKR).toBeUndefined();
     expect(pair.priceLKR).toBe(7000);
-    const flip = products.find((p) => p.id === "M016")!;
-    expect(flip.slug).toBe("comfort-flip-flop");
-    expect(flip.articleNo).toBe("EG2069");
-    expect(flip.priceLKR).toBe(8000);
-    expect(flip.images[0]?.src).toBe("/products/comfort-flip-flop/m016.webp");
-    expect(flip.colour).toMatch(/Core Black/i);
-    const whiteShorts = products.find((p) => p.id === "M017")!;
-    expect(whiteShorts.slug).toBe("city-escape-shorts-white-jf3348");
-    expect(whiteShorts.articleNo).toBe("JF3348");
-    expect(whiteShorts.priceLKR).toBe(9500);
-    expect(whiteShorts.quantity).toBe(1);
-    expect(whiteShorts.images[0]?.src).toBe("/products/city-escape-shorts-white-jf3348/m017.webp");
     const runIt = products.find((p) => p.id === "M019")!;
     expect(runIt.slug).toBe("run-it-tee-white-in0075");
     expect(runIt.articleNo).toBe("IN0075");
